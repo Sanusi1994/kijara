@@ -79,6 +79,14 @@ button{font-family:inherit;cursor:pointer}
  .location-university-copy strong{font-size:14px}
  .institution-seal{width:49px;height:49px}
 }
+.auth{max-width:650px;margin:auto;padding:24px 17px 32px;min-height:100vh}
+.auth h1{font-size:clamp(30px,7vw,40px);line-height:1.15;margin:0 0 12px}
+.auth .location-progress span{width:100%}
+.auth-summary{background:#EAF7EF;border:1px solid #BFE3CD;border-radius:15px;padding:16px;margin-bottom:22px}
+.auth-summary strong{display:block;font-size:16px}
+.auth-summary small{color:#64707C}
+.auth-switch{margin-top:18px;text-align:center;color:#64707C;font-size:14px}
+.auth-switch button{border:0;background:none;color:#078B59;font-weight:800;font-size:14px}
 </style>
 </head>
 <body>
@@ -267,8 +275,37 @@ function verification(){
  </section>`;
 }
 
-const pages={welcome,locationSetup,verification};
-function render(){
+function auth(){
+ return `<section class="auth">
+  <div class="location-brand">
+   <div class="location-brand-icon">${icon("graduation-cap")}</div>
+   <div><strong>KIJARA</strong><small>Learn · Connect · Rise</small></div>
+   <div class="location-step">4 of 4</div>
+  </div>
+  <div class="location-progress"><span></span></div>
+  <h1>Create your account</h1>
+  <p class="location-intro">One last step and your academic home is ready.</p>
+  <div class="auth-summary">
+   <strong>${esc(state.verifyName||"Your name")}</strong>
+   <small>${esc(state.joinRole)} · ${esc(state.joinUniversity)}, ${esc(state.joinCountry)}</small>
+  </div>
+  <div class="field">
+   <label>Email</label>
+   <input id="auth-email" type="email" placeholder="you@university.edu" autocomplete="email">
+  </div>
+  <div class="field">
+   <label>Password</label>
+   <input id="auth-password" type="password" placeholder="At least 8 characters" autocomplete="new-password">
+  </div>
+  <button class="location-continue" data-action="auth-submit">
+   Create account ${icon("arrow-right")}
+  </button>
+  <p class="auth-switch">Already on KIJARA? <button data-action="auth-signin">Sign in</button></p>
+  <button class="verify-back" data-view="verification">Back</button>
+ </section>`;
+}
+const pages={welcome,locationSetup,verification,auth};
+ function render(){
  const page=pages[state.view]||welcome;
  $("app").innerHTML=page();
 }
@@ -292,7 +329,16 @@ document.addEventListener("click",e=>{
   state.joinRole=$("verify-role").value;
   state.verifyAbout=$("verify-about").value.trim();
   if(!state.verifyName){notice("Enter your full name first",true);return;}
-  notice("Welcome, "+state.verifyName);
+    setView("auth");
+  return;
+ }
+  if(action==="auth-signin"){notice("Sign in screen is next");return;}
+ if(action==="auth-submit"){
+  const email=$("auth-email").value.trim();
+  const pass=$("auth-password").value;
+  if(!email.includes("@")){notice("Enter a valid email",true);return;}
+  if(pass.length<8){notice("Password needs at least 8 characters",true);return;}
+  notice("Account created. Welcome to KIJARA, "+state.verifyName);
   return;
  }
  if(action==="follow"){
