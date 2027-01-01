@@ -10,6 +10,304 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js">
 </script>
+  /* KIJARA ACADEMIC PROFILE — GREEN, GOLD AND CREAM */
+.lecturer-cover{
+ height:285px;
+ position:relative;
+ overflow:hidden;
+ background:
+ linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,45,29,.15)),
+ url("https://images.pexels.com/photos/32546593/pexels-photo-32546593.jpeg?auto=compress&cs=tinysrgb&w=1200")
+ center 48%/cover;
+}
+.lecturer-cover:after{
+ content:"";
+ position:absolute;
+ bottom:-1px;
+ left:0;
+ width:100%;
+ height:95px;
+ background:#08734c;
+ clip-path:polygon(0 30%,35% 75%,68% 65%,100% 0,100% 100%,0 100%);
+}
+.lecturer-cover:before{
+ content:"";
+ position:absolute;
+ z-index:1;
+ bottom:0;
+ width:100%;
+ height:75px;
+ background:#c6a45d;
+ clip-path:polygon(0 55%,35% 100%,68% 90%,100% 25%,100% 35%,68% 100%,35% 100%,0 65%);
+}
+.lecturer-cover .cover-back{
+ position:absolute;
+ top:18px;
+ left:18px;
+ z-index:3;
+ background:#fff;
+ color:#126b49;
+ border-radius:50%;
+ width:42px;
+ height:42px;
+ display:grid;
+ place-items:center;
+}
+.lecturer-cover-tools{
+ position:absolute;
+ z-index:3;
+ right:18px;
+ top:18px;
+ display:flex;
+ gap:10px;
+}
+.lecturer-cover-tools button{
+ width:42px;
+ height:42px;
+ border-radius:50%;
+ background:#fff;
+ color:#183a2e;
+ display:grid;
+ place-items:center;
+}
+.lecturer-profile{
+ position:relative;
+ z-index:2;
+ margin:-35px 0 0;
+ padding:0 19px 18px;
+ background:#fffefa;
+ border-radius:23px 23px 0 0;
+}
+.lecturer-avatar{
+ width:112px;
+ height:112px;
+ border-radius:50%;
+ object-fit:cover;
+ object-position:center 35%;
+ border:4px solid #fff;
+ margin-top:-57px;
+ position:relative;
+ z-index:3;
+ box-shadow:0 3px 12px #173b2b30;
+}
+.lecturer-name{
+ font-size:clamp(23px,4vw,29px);
+ font-weight:800;
+ color:#101b15;
+ margin:7px 0 3px;
+ display:flex;
+ align-items:center;
+ gap:7px;
+ flex-wrap:wrap;
+}
+.lecturer-verified{
+ color:#2196d2;
+ font-size:20px;
+}
+.lecturer-meta{
+ display:flex;
+ align-items:center;
+ gap:6px;
+ font-size:13px;
+ color:#64746a;
+ margin:6px 0;
+}
+.lecturer-meta svg{
+ width:17px;
+ height:17px;
+ color:#14845b;
+}
+.lecturer-meta strong{
+ color:#14845b;
+}
+.lecturer-stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ margin:22px 0 17px;
+}
+.lecturer-stats div{
+ text-align:center;
+ border-right:1px solid #e4e9e2;
+}
+.lecturer-stats div:last-child{
+ border:0;
+}
+.lecturer-stats strong{
+ display:block;
+ font-size:25px;
+ color:#111b15;
+ font-weight:800;
+}
+.lecturer-stats small{
+ font-size:12px;
+ color:#68756c;
+}
+.lecturer-actions{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin:17px 0 23px;
+}
+.lecturer-actions .btn{
+ border-radius:28px;
+ min-height:49px;
+ font-size:14px;
+ font-weight:700;
+}
+.lecturer-actions .btn:first-child{
+ background:#07845a;
+ color:white;
+}
+.lecturer-actions .btn.secondary{
+ background:#e3f3eb;
+ color:#073f2b;
+ border:1px solid #c5e3d2;
+}
+.lecturer-about h2,
+.lecturer-section h2{
+ font-size:17px;
+ font-weight:800;
+ color:#15251b;
+ margin:17px 0 9px;
+}
+.lecturer-about p{
+ font-size:13px;
+ line-height:1.55;
+ color:#26382d;
+ margin:5px 0;
+}
+.lecturer-office{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ font-size:12px;
+ color:#617066;
+ margin-top:9px;
+}
+.lecturer-office svg{
+ width:19px;
+ height:19px;
+ color:#07845a;
+}
+.course-chips,
+.research-chips{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ margin:10px 0 18px;
+}
+.course-chip{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ padding:10px 12px;
+ border:1px solid #cfe5d7;
+ background:#e4f4eb;
+ border-radius:12px;
+ color:#14764f;
+}
+.course-chip.purple{
+ background:#f0edfa;
+ border-color:#e2d9f1;
+ color:#674a9e;
+}
+.course-chip svg{
+ width:22px;
+ height:22px;
+}
+.course-chip strong{
+ display:block;
+ font-size:12px;
+}
+.course-chip small{
+ display:block;
+ font-size:11px;
+ color:#536a5b;
+ margin-top:2px;
+}
+.research-chip{
+ display:inline-flex;
+ align-items:center;
+ gap:6px;
+ background:#fff;
+ border:1px solid #e6e9e3;
+ border-radius:24px;
+ padding:8px 12px;
+ font-size:11px;
+ color:#26392e;
+}
+.research-chip svg{
+ width:16px;
+ height:16px;
+ color:#2680ae;
+}
+.lecturer-tabs{
+ display:flex;
+ justify-content:space-around;
+ gap:4px;
+ border-bottom:1px solid #e5e9e4;
+ margin:0 -19px;
+ padding:0 5px;
+}
+.lecturer-tabs button{
+ background:transparent;
+ color:#626d65;
+ padding:13px 10px 11px;
+ font-size:13px;
+ font-weight:700;
+ border-bottom:3px solid transparent;
+}
+.lecturer-tabs button.active{
+ color:#07845a;
+ border-color:#07845a;
+}
+.lecturer-feed{
+ background:#f7f8f3;
+ margin:0 -19px;
+ padding:13px 12px 25px;
+}
+.lecturer-feed .card{
+ margin-bottom:10px;
+ border-radius:13px;
+}
+.lecturer-post-image{
+ width:100%;
+ height:175px;
+ object-fit:cover;
+ border-radius:9px;
+ margin-top:10px;
+}
+.lecturer-post-actions{
+ display:flex;
+ align-items:center;
+ gap:19px;
+ padding-top:11px;
+ border-top:1px solid #e7eae5;
+ margin-top:10px;
+}
+.lecturer-post-actions button{
+ background:none;
+ display:flex;
+ align-items:center;
+ gap:5px;
+ color:#52675a;
+ font-size:12px;
+}
+.lecturer-post-actions button:first-child{
+ color:#df453f;
+}
+.lecturer-post-actions svg{
+ width:19px;
+ height:19px;
+}
+@media(max-width:520px){
+ .lecturer-cover{height:250px}
+ .lecturer-avatar{width:105px;height:105px}
+ .lecturer-profile{padding-left:15px;padding-right:15px}
+ .lecturer-feed{margin-left:-15px;margin-right:-15px}
+ .lecturer-tabs{margin-left:-15px;margin-right:-15px}
+ .lecturer-tabs button{font-size:12px;padding-left:7px;padding-right:7px}
+}
   <style>
 
 /* KIJARA — Report scam and organisation dashboard */
@@ -300,130 +598,224 @@ function opp(o){return `<article class="card"><div class="row" style="justify-co
 function learner(){return `<div class="content"><span class="eyebrow">YOUR KIJARA JOURNEY</span><h1 class="page-title">Good morning, Mariama 🌿</h1><p class="subtitle">Find your people. Grow your future.</p><article class="card"><div class="row"><span class="avatar">MJ</span><div class="grow"><strong>Mariama Jallow</strong><div class="muted">Computer Science · Student learner</div></div><span class="tag">Demo profile</span></div><div class="stats"><div><strong>42</strong><small>Connections</small></div><div><strong>12</strong><small>Posts</small></div><div><strong>3</strong><small>Spaces</small></div><div><strong>0/3</strong><small>Verified steps</small></div></div><p>Passionate about technology for good and stronger communities.</p></article><article class="card hero-card"><span class="eyebrow">GROW TOGETHER</span><h2>Your next chapter starts here.</h2><p>Opportunities, mentors and campus life in one place.</p>${btn("Explore opportunities →","view","campus","gold")}</article>${heading("Quick actions")}<div class="quick-grid"><button data-view="discover">${icon("compass")}Discover</button><button data-view="campus">${icon("briefcase-business")}Opportunities</button><button data-view="mentor">${icon("users")}Mentors</button></div>${heading("Explore Kijara")}<div class="quick-grid"><button data-view="verification">${icon("shield-check")}Verification</button><button data-view="notifications">${icon("bell")}Notifications</button><button data-view="tracker">${icon("list-checks")}Tracker</button><button data-view="department">${icon("building-2")}Department</button><button data-view="society">${icon("sprout")}Society</button><button data-view="report">${icon("shield-alert")}Report</button></div>${heading("From your campus","campus")}${post(state.posts[0])}${heading("Saved for later","campus")}${state.saved.size?`<p class="subtitle">${state.saved.size} saved item(s) waiting for you.</p>`:empty("Nothing saved yet","Tap a bookmark to keep something close.")}${heading("My notes","campus")}${btn("Open notes →","view","campus","secondary")}</div>`}
 function personRow(p){return `<article class="card row"><span class="avatar">${esc(p.initials)}</span><div class="grow"><strong>${esc(p.name)}</strong><div class="muted">${esc(p.role)}</div></div>${btn(active(state.connected,p.id)?"Connected ✓":"Connect","connect",p.id,"secondary")}</article>`}
 function mentor(){
- const tabs=["Posts","Courses","Research","About"];
+ const p=people[0];
  const tab=state.roleTab||"Posts";
 
- let tabContent="";
+ const tabs=["Posts","Courses","Research","About"];
+
+ let content="";
 
  if(tab==="Posts"){
-  tabContent=`
+  content=`
    <article class="card">
     <div class="row">
-     <span class="avatar">FJ</span>
+     <img
+      src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=100"
+      alt="Dr. Fatou Jallow"
+      style="width:39px;height:39px;border-radius:50%;object-fit:cover"
+     >
      <div class="grow">
       <strong>Dr. Fatou Jallow</strong>
       <div class="muted">5h · Brikama Campus</div>
      </div>
-     <button class="icon-button" data-action="share" data-id="fatou-post">${icon("more-horizontal")}</button>
+     <button class="icon-button" data-action="profile-menu" data-id="fatou">
+      ${icon("more-horizontal")}
+     </button>
     </div>
-    <p style="font-size:13px;margin-top:12px">
+
+    <p style="font-size:13px;line-height:1.5;margin-top:12px">
      Excited to share our latest paper on low-resource language models for Mandinka at the faculty seminar today! 🇬🇲
     </p>
-    <img class="lecturer-post-image" src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=900" alt="University lecturer discussing research with students" loading="lazy">
+
+    <img
+     class="lecturer-post-image"
+     src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=900"
+     alt="Academic lecturer discussing research with students"
+     loading="lazy"
+    >
+
     <div class="lecturer-post-actions">
-     <button data-action="like" data-id="fatou-post">${icon("heart")} 56</button>
-     <button data-action="comment" data-id="fatou-post">${icon("message-circle")} 12</button>
-     <button data-action="share" data-id="fatou-post">${icon("share-2")} 8</button>
-     <button data-action="save" data-id="fatou-post" style="margin-left:auto">${icon("bookmark")}</button>
+     <button data-action="like" data-id="fatou-post">
+      ${icon("heart")} ${active(state.liked,"fatou-post")?"57":"56"}
+     </button>
+
+     <button data-action="comment" data-id="fatou-post">
+      ${icon("message-circle")} 12
+     </button>
+
+     <button data-action="share" data-id="fatou-post">
+      ${icon("share-2")} 8
+     </button>
+
+     <button data-action="save" data-id="fatou-post" style="margin-left:auto">
+      ${icon("bookmark")}
+     </button>
     </div>
-   </article>`;
+
+    ${state.commentOpen==="fatou-post"?`
+     <form class="comment-form" data-post="fatou-post">
+      <input placeholder="Write a comment…" required>
+      <button class="btn" type="submit">Post</button>
+     </form>
+    `:""}
+
+    ${(state.comments["fatou-post"]||[]).map(c=>`
+     <p class="muted" style="margin-top:9px">${esc(c)}</p>
+    `).join("")}
+   </article>
+  `;
  }
 
  if(tab==="Courses"){
-  tabContent=`
+  content=`
    <article class="card">
-    <span class="eyebrow">TEACHING & LEARNING</span>
+    <span class="eyebrow">ACADEMIC TEACHING</span>
     <h3>Courses taught</h3>
+
     <div class="course-chips">
      <div class="course-chip">
       ${icon("database")}
-      <span><strong>CSC 301</strong><small>Databases</small></span>
+      <span>
+       <strong>CSC 301</strong>
+       <small>Databases</small>
+      </span>
      </div>
+
      <div class="course-chip purple">
       ${icon("code")}
-      <span><strong>CSC 402</strong><small>Software Engineering</small></span>
+      <span>
+       <strong>CSC 402</strong>
+       <small>Software Engineering</small>
+      </span>
      </div>
     </div>
-    <p>Course information is illustrative and can be connected to the university's academic systems.</p>
-   </article>`;
+
+    <p class="muted">
+     Computer Science · University of The Gambia
+    </p>
+   </article>
+  `;
  }
 
  if(tab==="Research"){
-  tabContent=`
+  content=`
    <article class="card">
     <span class="eyebrow">RESEARCH & INNOVATION</span>
     <h3>Research interests</h3>
+
     <div class="research-chips">
      <span class="research-chip">${icon("sparkles")} AI</span>
      <span class="research-chip">${icon("monitor")} EdTech</span>
-     <span class="research-chip">${icon("chart-no-axes-combined")} Data Science</span>
-     <span class="research-chip">${icon("languages")} African Languages</span>
+     <span class="research-chip">${icon("chart-no-axes-column-increasing")} Data Science</span>
     </div>
-    <h3>Current research</h3>
-    <p>Low-resource language models and artificial intelligence applications for African languages, including Mandinka.</p>
-   </article>`;
+
+    <h3>Research focus</h3>
+    <p>Artificial intelligence and low-resource language models, with a focus on African languages such as Mandinka.</p>
+
+    <h3 style="margin-top:17px">Academic interests</h3>
+    <p>Inclusive technology, language preservation and accessible digital education.</p>
+   </article>
+  `;
  }
 
  if(tab==="About"){
-  tabContent=`
+  content=`
    <article class="card">
     <span class="eyebrow">ACADEMIC PROFILE</span>
     <h3>About Dr. Fatou Jallow</h3>
     <p>Senior Lecturer in Computer Science at the University of The Gambia, Brikama Campus.</p>
-    <p>Teaching databases and software engineering, with research interests in African language AI.</p>
-    <h3 style="margin-top:18px">Professional information</h3>
+    <p>Teaching databases and software engineering. Research interests include African language AI.</p>
+
+    <div class="divider"></div>
+
+    <h3>Professional information</h3>
     <p><strong>Institution:</strong> University of The Gambia</p>
     <p><strong>Department:</strong> Computer Science</p>
     <p><strong>Position:</strong> Senior Lecturer</p>
     <p><strong>Campus:</strong> Brikama Campus</p>
     <p><strong>Office hours:</strong> Tuesday and Thursday, 2–4 pm</p>
-   </article>`;
+   </article>
+  `;
  }
 
  return `
  <div class="lecturer-cover">
-  <button class="cover-back" data-view="discover" aria-label="Back to discover">${icon("arrow-left")}</button>
+  <button class="cover-back" data-view="discover" aria-label="Back">
+   ${icon("arrow-left")}
+  </button>
+
   <div class="lecturer-cover-tools">
-   <button data-action="share" data-id="fatou-profile" aria-label="Share profile">${icon("share")}</button>
-   <button data-action="profile-menu" data-id="fatou-profile" aria-label="More profile options">${icon("more-horizontal")}</button>
+   <button data-action="share" data-id="fatou" aria-label="Share profile">
+    ${icon("share")}
+   </button>
+   <button data-action="profile-menu" data-id="fatou" aria-label="More options">
+    ${icon("more-horizontal")}
+   </button>
   </div>
  </div>
 
  <section class="lecturer-profile">
-  <img class="lecturer-avatar"
+
+  <img
+   class="lecturer-avatar"
    src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=300"
-   alt="Dr. Fatou Jallow profile portrait"
-   loading="lazy">
+   alt="Illustrative lecturer profile portrait"
+   loading="lazy"
+  >
 
   <h1 class="lecturer-name">
-   Dr. Fatou Jallow <span class="lecturer-verified" title="Verified profile">✦</span>
+   Dr. Fatou Jallow
+   <span class="lecturer-verified" title="Verified profile">✦</span>
   </h1>
 
   <div class="lecturer-meta">
-   <strong>${icon("graduation-cap")} UTG</strong> · Computer Science
+   ${icon("graduation-cap")}
+   <strong>UTG</strong> · Computer Science
   </div>
+
   <div class="lecturer-meta">
-   ${icon("map-pin")} Senior Lecturer · Brikama Campus
+   ${icon("map-pin")}
+   Senior Lecturer · Brikama Campus
   </div>
 
   <div class="lecturer-stats">
-   <div><strong>1.2k</strong><small>Followers</small></div>
-   <div><strong>84</strong><small>Posts</small></div>
-   <div><strong>12</strong><small>Courses</small></div>
+   <div>
+    <strong>1.2k</strong>
+    <small>Followers</small>
+   </div>
+   <div>
+    <strong>84</strong>
+    <small>Posts</small>
+   </div>
+   <div>
+    <strong>12</strong>
+    <small>Courses</small>
+   </div>
   </div>
 
   <div class="lecturer-actions">
-   <button class="btn" data-action="follow" data-id="fatou">
-    ${icon("user-round")} ${active(state.following,"fatou")?"Following":"Follow"}
-   </button>
-   <button class="btn secondary" data-action="message" data-id="fatou">
-    ${icon("message-square")} Message
-   </button>
+   ${btn(
+    active(state.following,"fatou")?"Following ✓":"Follow",
+    "follow",
+    "fatou"
+   )}
+
+   ${btn(
+    "▣ Message",
+    "message",
+    "fatou",
+    "secondary"
+   )}
   </div>
 
   <div class="lecturer-about">
    <h2>About</h2>
-   <p>Teaching databases and software engineering. Research in African language AI.</p>
+
+   <p>
+    Teaching databases and software engineering.
+    Research in African language AI.
+   </p>
+
    <div class="lecturer-office">
     ${icon("briefcase-business")}
     <span>Office hours: <strong>Tue and Thu 2–4pm</strong></span>
@@ -432,38 +824,53 @@ function mentor(){
 
   <div class="lecturer-section">
    <h2>Courses taught:</h2>
+
    <div class="course-chips">
     <div class="course-chip">
      ${icon("database")}
-     <span><strong>CSC 301</strong><small>Databases</small></span>
+     <span>
+      <strong>CSC 301</strong>
+      <small>Databases</small>
+     </span>
     </div>
+
     <div class="course-chip purple">
      ${icon("code")}
-     <span><strong>CSC 402</strong><small>Software Engineering</small></span>
+     <span>
+      <strong>CSC 402</strong>
+      <small>Software Engineering</small>
+     </span>
     </div>
    </div>
   </div>
 
   <div class="lecturer-section">
    <h2>Research interests:</h2>
+
    <div class="research-chips">
     <span class="research-chip">${icon("sparkles")} AI</span>
     <span class="research-chip">${icon("monitor")} EdTech</span>
-    <span class="research-chip">${icon("chart-no-axes-combined")} Data Science</span>
+    <span class="research-chip">${icon("chart-no-axes-column-increasing")} Data Science</span>
    </div>
   </div>
 
   <div class="lecturer-tabs">
    ${tabs.map(t=>`
-    <button class="${tab===t?"active":""}" data-profile-tab="${t}">${t}</button>
+    <button
+     class="${tab===t?"active":""}"
+     data-profile-tab="${t}">
+     ${t}
+    </button>
    `).join("")}
   </div>
 
   <div class="lecturer-feed">
-   ${tabContent}
+   ${content}
   </div>
- </section>`;
-}function savedContent(){const so=opportunities.filter(o=>state.saved.has(o.id)),sp=state.posts.filter(p=>state.saved.has(p.id));return so.map(opp).join("")+sp.map(post).join("")+(!so.length&&!sp.length?empty("Nothing saved yet","Save posts and opportunities to see them here."):"")}
+
+ </section>
+ `;
+}
 function campus(){const t=state.campusTab,tabs=["Feed","Opportunities","Notes","Saved"];let content="";if(t==="Feed")content=`${heading("Latest from campus")}${state.posts.map(post).join("")}`;if(t==="Opportunities")content=`<label class="search-field">${icon("search")}<span class="sr-only">Search opportunities</span><input id="search-input" type="search" placeholder="Search opportunities…" value="${esc(state.query)}"></label><div class="chips">${["All","Scholarship","Internship","Grant","Fellowship"].map(x=>`<button class="${state.filter===x?"active":""}" data-filter="${x}">${x}</button>`).join("")}</div>${opportunities.filter(o=>(!state.filter||state.filter==="All"||o.type===state.filter)&&`${o.title} ${o.org} ${o.place}`.toLowerCase().includes(state.query.toLowerCase())).map(opp).join("")||empty("No opportunities found","Try another search or category.")}`;if(t==="Notes")content=notesContent();if(t==="Saved")content=savedContent();return `<div class="content"><span class="eyebrow">THE KIJARA COMMUNITY</span><h1 class="page-title">Campus feed</h1><p class="subtitle">Conversations, opportunities and ideas from your community.</p><div class="tabs">${tabs.map(x=>`<button class="${t===x?"active":""}" data-campus-tab="${x}">${x}</button>`).join("")}</div>${content}</div>`}
 function institution(){const x=institutions.find(i=>i.id===state.institution)||institutions[0],tabs=["Feed",x.id==="knust"?"Colleges":"Faculties","Groups","Events","About"];let content="";if(state.institutionTab==="Feed")content=`<article class="card"><h3>Welcome to ${esc(x.short)}</h3><p>${esc(x.about)}</p><div class="stats"><div><strong>${x.students}</strong><small>Students</small></div><div><strong>${x.followers}</strong><small>Followers</small></div><div><strong>${x.groups}</strong><small>Groups</small></div></div>${btn("Explore campus feed","view","campus")}</article>${state.posts.slice(0,2).map(post).join("")}`;if(state.institutionTab==="Faculties"||state.institutionTab==="Colleges")content=`<h3>${state.institutionTab}</h3>${["Engineering","Science","Business and Public Administration","Arts and Social Sciences","Health Sciences"].map((n,i)=>`<article class="card row"><div class="grow"><strong>${n}</strong><div class="muted">Academic community · Demo content</div></div>${btn("Explore","view","department","secondary")}</article>`).join("")}`;if(state.institutionTab==="Groups")content=`${["Student Union","Technology & Innovation","Entrepreneurship Network","Green Campus Society"].map((n,i)=>`<article class="card row"><div class="grow"><strong>${n}</strong><div class="muted">Campus community</div></div>${btn(active(state.joined,"g"+i)?"Joined ✓":"Join","join","g"+i,"secondary")}</article>`).join("")}`;if(state.institutionTab==="Events")content=`${["Campus orientation and welcome","Research and innovation showcase","Community service day"].map((n,i)=>`<article class="card"><span class="tag gold">Campus event</span><h3>${n}</h3><p>Connect with students, staff and the wider community. Event information is illustrative.</p></article>`).join("")}`;if(state.institutionTab==="About")content=`<article class="card"><h3>About ${esc(x.name)}</h3><p>${esc(x.about)}</p><p>📍 ${esc(x.location)}</p><p>This institution page is a demonstration of KIJARA's institutional community experience.</p></article>`;return `<div class="profile-cover ${x.id==="knust"?"knust":""}"><button class="cover-back" data-view="discover" aria-label="Back">${icon("arrow-left")}</button></div><article class="profile-body"><span class="seal">${x.short}</span><span class="eyebrow">INSTITUTION COMMUNITY</span><h1>${esc(x.name)} <span class="verified">✦</span></h1><p>${esc(x.location)}</p><p>${esc(x.about)}</p><div class="actions">${btn(active(state.following,x.id)?"Following ✓":"Follow institution","follow",x.id)}${btn("Share","share",x.id,"secondary")}</div></article><div class="tabs institution-tabs">${tabs.map(t=>`<button class="${state.institutionTab===t?"active":""}" data-institution-tab="${t}">${t}</button>`).join("")}</div><div class="institution-content">${content}</div>`}
 function discover(){const tabs=["All","People","Institutions","Opportunities","Groups"];let content="";if(state.discoverTab==="All"||state.discoverTab==="People")content+=`${heading("People to connect")}${people.filter(p=>`${p.name} ${p.role}`.toLowerCase().includes(state.query.toLowerCase())).map(personRow).join("")}`;if(state.discoverTab==="All"||state.discoverTab==="Institutions")content+=`${heading("Institutions")}${institutions.filter(i=>`${i.name} ${i.location}`.toLowerCase().includes(state.query.toLowerCase())).map(i=>`<article class="card"><div class="row"><span class="seal">${i.short}</span><div class="grow"><strong>${esc(i.name)}</strong><div class="muted">${esc(i.location)}</div></div></div><p>${esc(i.about)}</p>${btn("View institution →","institution",i.id)}</article>`).join("")}`;if(state.discoverTab==="All"||state.discoverTab==="Opportunities")content+=`${heading("Opportunities")}${opportunities.filter(o=>`${o.title} ${o.org}`.toLowerCase().includes(state.query.toLowerCase())).map(opp).join("")}`;if(state.discoverTab==="All"||state.discoverTab==="Groups")content+=`${heading("Communities")}${["Green Campus Society","African Women in Technology","Student Entrepreneurs Network"].map((n,i)=>`<article class="card row"><div class="grow"><strong>${n}</strong><div class="muted">Community · Africa</div></div>${btn(active(state.joined,"d"+i)?"Joined ✓":"Join","join","d"+i,"secondary")}</article>`).join("")}`;return `<div class="content"><span class="eyebrow">EXPLORE ACROSS AFRICA</span><h1 class="page-title">Discover your community.</h1><p class="subtitle">Find people, institutions, groups and opportunities.</p><label class="search-field">${icon("search")}<span class="sr-only">Search Kijara</span><input id="search-input" type="search" placeholder="Search people, places, opportunities…" value="${esc(state.query)}"></label><div class="tabs">${tabs.map(t=>`<button class="${state.discoverTab===t?"active":""}" data-discover-tab="${t}">${t}</button>`).join("")}</div>${content}</div>`}
