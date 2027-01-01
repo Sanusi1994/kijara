@@ -611,16 +611,16 @@ document.addEventListener("click",e=>{
 const actionButton=e.target.closest("[data-action]");
  if(!actionButton)return;
  const action=actionButton.dataset.action,id=actionButton.dataset.id;
- if(action==="new-opportunity"){
-  notice("Opportunity creation will be connected to the organisation publishing service. if(action==="message"){
+  if(action==="new-opportunity"){
+  notice("Opportunity creation will be connected to the organisation publishing service.");
+  return;
+ }
+ if(action==="message"){
   notice("Messaging will be available when KIJARA's private messaging service is connected.");
   return;
  }
-
  if(action==="profile-menu"){
   notice("Profile options will be available in the full account system.");
-  return;
- }");
   return;
  }
  if(action==="enter"){
