@@ -2571,7 +2571,9 @@ document.addEventListener("submit",async e=>{
   }
  }
 });
-render();
+
+  const hashView=location.hash.slice(1);if(["learner","mentor","lecturer","campus","institution","discover","notifications","tracker","verification","department","society","employer","government","report","dashboard","course","foundation","messages","events","org-dashboard","privacy"].includes(hashView))state.view=hashView;
+  render();
 (async()=>{
  try{
   if(!window.dataSdk||typeof window.dataSdk.init!=="function")return;
