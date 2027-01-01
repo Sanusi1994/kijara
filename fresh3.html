@@ -1163,6 +1163,7 @@ function rolePage(){
 }
 
 const pages={course,foundation,verification,department,society,employer:rolePage,government:rolePage};
+ const hashView=location.hash.slice(1);if(pages[hashView])state.view=hashView;
 function render(){$("app").innerHTML=(pages[state.view]||course)();}
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-action]");if(!b)return;
