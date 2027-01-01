@@ -708,7 +708,7 @@ document.addEventListener("click",e=>{
    if(action==="open-menu"){state.menuOpen=true;render();return;}
   if(action==="close-menu"){state.menuOpen=false;render();return;}
   if(action==="go-view"){state.menuOpen=false;setView(id);return;}
-  if(action==="go-external"){state.menuOpen=false;state.externalFile=actionButton.dataset.file;state.externalTitle=id;setView("external");return;}
+    if(action==="go-external"){state.menuOpen=false;const routes={"🎓 Institution":"fresh2.html#institution","💬 Messages":"fresh2.html#messages","📅 Events":"fresh2.html#events","🏛️ Department":"fresh3.html#department","👥 Society":"fresh3.html#society","📚 Course CSC 301":"fresh3.html#course","🎓 Mastercard Foundation":"fresh3.html#foundation","💼 Employer · Andela":"fresh3.html#employer","🇬🇲 Government":"fresh3.html#government","🏢 Organisation":"fresh2.html#orgDashboard","🚨 Report Scam":"fresh2.html#reportPage","🛡️ Privacy & Safety":"fresh2.html#privacy","✅ Verification":"fresh3.html#verification","🧑🏾 Learner":"index.html#learner","👩🏾‍🏫 Lecturer":"index.html#lecturer","🤝 Alumni Mentor":"index.html#mentor","🏫 Campus Feed":"index.html#campus","🔎 Discover":"index.html#discover","📊 Dashboard":"index.html#dashboard"};state.externalFile=routes[id]||actionButton.dataset.file;state.externalTitle=id;setView("external");return;}
  if(action==="join-university"){state.joinUniversity=id;render();return;}
  if(action==="join-role"){state.joinRole=id;render();return;}
  if(action==="join-continue"){setView("verification");return;}
