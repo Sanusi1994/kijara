@@ -1653,6 +1653,379 @@ button{cursor:pointer}
 
 </div>
 </section>
+    
+<section class="hidden" id="screen-organisation">
+
+<style>
+#screen-organisation {
+    background:#faf9f3;
+    color:#173b2b;
+    min-height:100%;
+    padding-bottom:20px;
+}
+#screen-organisation * { box-sizing:border-box; }
+
+#screen-organisation .org-cover {
+    height:255px;
+    position:relative;
+    background:
+      linear-gradient(0deg,#06452dcc,transparent 65%),
+      url("https://images.pexels.com/photos/1438072/pexels-photo-1438072.jpeg")
+      center/cover;
+}
+#screen-organisation .org-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px;
+}
+#screen-organisation .org-top button {
+    width:38px;height:38px;
+    border:0;border-radius:50%;
+    background:#ffffffdf;color:#075638;
+    font-size:19px;
+}
+#screen-organisation .org-cover-label {
+    position:absolute;right:15px;bottom:15px;
+    color:white;background:#173b2bcc;
+    border:1px solid #ffffff80;
+    border-radius:20px;padding:7px 12px;
+    font-size:11px;
+}
+#screen-organisation .org-profile {
+    position:relative;
+    background:#fffefa;
+    margin-top:-2px;
+    border-radius:22px 22px 0 0;
+    padding:0 16px 15px;
+}
+#screen-organisation .org-logo {
+    width:108px;height:108px;
+    border-radius:50%;border:4px solid white;
+    background:white;display:grid;place-items:center;
+    margin-top:-42px;position:relative;
+    box-shadow:0 2px 12px #0002;
+}
+#screen-organisation .org-logo-inner {
+    width:83px;height:83px;
+    border:2px solid #d5b64c;border-radius:50%;
+    display:grid;place-items:center;text-align:center;
+    color:#111;font-size:10px;font-weight:800;line-height:1.2;
+}
+#screen-organisation .org-symbol {
+    display:flex;justify-content:center;margin-bottom:4px;
+}
+#screen-organisation .org-symbol span {
+    width:30px;height:30px;border-radius:50%;display:block;
+}
+#screen-organisation .org-symbol span:first-child {
+    background:#eb001b;margin-right:-8px;
+}
+#screen-organisation .org-symbol span:last-child {background:#f79e1b;}
+
+#screen-organisation .org-heading {
+    display:flex;justify-content:space-between;
+    align-items:center;gap:8px;flex-wrap:wrap;
+    margin-top:-70px;margin-left:120px;min-height:62px;
+}
+#screen-organisation .org-heading h1 {
+    color:#123d2c;font-size:18px;font-weight:850;margin:0;
+}
+#screen-organisation .org-verified {color:#1686d9;font-size:16px;}
+#screen-organisation .org-heading-actions {
+    display:flex;align-items:center;gap:8px;
+}
+#screen-organisation .org-follow {
+    background:#08794e;color:white;border:0;
+    border-radius:10px;padding:11px 15px;
+    font-size:12px;font-weight:800;
+}
+#screen-organisation .org-bell {
+    width:39px;height:39px;border-radius:50%;
+    background:white;color:#08794e;
+    border:1px solid #08794e;font-size:16px;
+}
+#screen-organisation .org-category {
+    display:inline-block;background:#f5efdb;
+    color:#97731c;padding:5px 9px;
+    border-radius:5px;font-size:11px;margin-top:8px;
+}
+#screen-organisation .org-description {
+    color:#5d665f;font-size:12px;margin:10px 0;
+}
+#screen-organisation .org-location {
+    color:#607267;font-size:11px;line-height:1.8;
+}
+#screen-organisation .org-location a {
+    color:#08794e;text-decoration:none;
+}
+#screen-organisation .org-stats {
+    display:grid;grid-template-columns:repeat(4,1fr);
+    background:#fffefa;border-top:1px solid #ecece5;
+    border-bottom:1px solid #ecece5;
+    padding:15px 3px;text-align:center;
+}
+#screen-organisation .org-stats div {
+    border-right:1px solid #e8e8e1;
+}
+#screen-organisation .org-stats div:last-child {border:0;}
+#screen-organisation .org-stats strong {
+    display:block;color:#08794e;font-size:19px;
+}
+#screen-organisation .org-stats span {
+    display:block;color:#555;font-size:10px;margin-top:3px;
+}
+#screen-organisation .org-tabs {
+    display:flex;overflow-x:auto;gap:23px;
+    padding:0 16px;background:#fffefa;
+    border-bottom:1px solid #e7e7df;
+    scrollbar-width:none;
+}
+#screen-organisation .org-tabs button {
+    border:0;background:none;color:#515b54;
+    white-space:nowrap;padding:15px 2px 12px;font-size:12px;
+}
+#screen-organisation .org-tabs button.active {
+    color:#08794e;border-bottom:3px solid #08794e;
+    font-weight:800;
+}
+#screen-organisation .org-content {padding:8px 14px;}
+#screen-organisation .org-opportunity {
+    display:grid;grid-template-columns:34% 1fr;
+    gap:12px;background:white;
+    border:1px solid #e8e8df;border-radius:13px;
+    padding:9px;margin:10px 0 15px;
+    box-shadow:0 2px 7px #00000008;
+}
+#screen-organisation .org-opportunity-image {
+    position:relative;min-height:155px;
+}
+#screen-organisation .org-opportunity-image img {
+    width:100%;height:100%;min-height:155px;
+    object-fit:cover;border-radius:9px;
+}
+#screen-organisation .org-tag {
+    position:absolute;left:6px;top:8px;
+    background:#08794e;color:white;
+    padding:5px 8px;border-radius:5px;font-size:9px;
+}
+#screen-organisation .org-level {
+    position:absolute;bottom:8px;left:6px;
+    background:#26362fdd;color:white;
+    padding:5px 8px;border-radius:5px;font-size:9px;
+}
+#screen-organisation .org-opportunity-info h3 {
+    font-size:14px;line-height:1.35;
+    color:#163c2d;margin:5px 0 7px;
+}
+#screen-organisation .org-opportunity-info p {
+    font-size:10px;color:#58645b;
+    margin:7px 0;line-height:1.5;
+}
+#screen-organisation .org-opportunity-bottom {
+    display:flex;justify-content:space-between;
+    align-items:center;gap:5px;margin-top:10px;
+}
+#screen-organisation .org-applicants {
+    color:#333;font-size:9px;
+}
+#screen-organisation .org-apply {
+    background:#08794e;color:white;border:0;
+    border-radius:8px;padding:9px 13px;
+    font-size:11px;font-weight:800;
+}
+#screen-organisation .org-impact {
+    background:#006747;color:white;
+    border-radius:13px;padding:17px;
+    margin:16px 0;position:relative;overflow:hidden;
+}
+#screen-organisation .org-impact-label {
+    color:#e7c65f;font-size:12px;
+}
+#screen-organisation .org-impact h2 {
+    font-size:22px;line-height:1.35;margin:8px 0;
+}
+#screen-organisation .org-impact h2 span {color:#e7c65f;}
+#screen-organisation .org-country-stats {
+    display:grid;grid-template-columns:repeat(5,1fr);
+    gap:4px;border-top:1px solid #ffffff50;
+    padding-top:12px;margin-top:12px;text-align:center;
+}
+#screen-organisation .org-country-stats div {
+    font-size:9px;color:white;
+}
+#screen-organisation .org-country-stats strong {
+    display:block;font-size:13px;margin-top:3px;
+}
+#screen-organisation .org-partners-title {
+    display:flex;justify-content:space-between;
+    align-items:center;margin:20px 4px 10px;
+}
+#screen-organisation .org-partners-title h3 {
+    font-size:15px;color:#152d22;margin:0;
+}
+#screen-organisation .org-partners-title button {
+    border:0;background:none;color:#08794e;
+    font-size:11px;font-weight:700;
+}
+#screen-organisation .org-partners {
+    display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+}
+#screen-organisation .org-partner {
+    background:white;border:1px solid #e8e8df;
+    border-radius:10px;padding:12px 5px;
+    text-align:center;min-height:75px;
+    display:flex;flex-direction:column;justify-content:center;
+}
+#screen-organisation .org-partner strong {
+    color:#075638;font-family:Georgia,serif;font-size:16px;
+}
+#screen-organisation .org-partner small {
+    color:#59655c;font-size:7px;margin-top:4px;
+}
+@media(max-width:380px) {
+    #screen-organisation .org-heading h1 {font-size:15px;}
+    #screen-organisation .org-opportunity {
+        grid-template-columns:32% 1fr;gap:8px;
+    }
+    #screen-organisation .org-opportunity-info h3 {font-size:12px;}
+}
+</style>
+
+<div class="org-cover">
+    <div class="org-top">
+        <button type="button" data-go="discover">‹</button>
+        <div>
+            <button type="button" aria-label="Share organisation">↗</button>
+            <button type="button" aria-label="More options">•••</button>
+        </div>
+    </div>
+    <div class="org-cover-label">◎ Cover photo</div>
+</div>
+
+<div class="org-profile">
+
+    <div class="org-logo">
+        <div class="org-logo-inner">
+            <div class="org-symbol"><span></span><span></span></div>
+            Mastercard<br>Foundation
+        </div>
+    </div>
+
+    <div class="org-heading">
+        <h1>Mastercard Foundation <span class="org-verified">●</span></h1>
+        <div class="org-heading-actions">
+            <button class="org-follow" type="button"
+                onclick="this.textContent=this.textContent==='Following'?'♙ Follow':'Following'">
+                ♙ Follow
+            </button>
+            <button class="org-bell" type="button" aria-label="Notifications">♧</button>
+        </div>
+    </div>
+
+    <span class="org-category">▥ Foundation</span>
+
+    <p class="org-description">
+        Education · Youth Empowerment · Africa
+    </p>
+
+    <div class="org-location">
+        ◉ Nairobi, Kenya · Global
+        &nbsp; 🌐
+        <a href="https://mastercardfdn.org" target="_blank">mastercardfdn.org</a>
+    </div>
+</div>
+
+<div class="org-stats">
+    <div><strong>128K</strong><span>Followers</span></div>
+    <div><strong>342</strong><span>Opportunities</span></div>
+    <div><strong>98K+</strong><span>Students Funded</span></div>
+    <div><strong>120+</strong><span>Partner Institutions</span></div>
+</div>
+
+<div class="org-tabs">
+    <button class="active" type="button">About</button>
+    <button type="button">Opportunities</button>
+    <button type="button">Programmes</button>
+    <button type="button">Partner Institutions</button>
+    <button type="button">Posts</button>
+</div>
+
+<div class="org-content">
+
+    <article class="org-opportunity">
+        <div class="org-opportunity-image">
+            <img src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg"
+                 alt="Student studying">
+            <span class="org-tag">Scholarship</span>
+            <span class="org-level">Undergraduate</span>
+        </div>
+        <div class="org-opportunity-info">
+            <h3>Mastercard Foundation Scholars Program 2025</h3>
+            <p>🎓 Full Scholarship · 2025 Intake</p>
+            <p>▦ Deadline: 15 March 2025</p>
+            <p>♙ Eligibility: African Students, 18–25, Financial Need</p>
+            <div class="org-opportunity-bottom">
+                <span class="org-applicants">128 applicants</span>
+                <button class="org-apply" type="button">Apply ›</button>
+            </div>
+        </div>
+    </article>
+
+    <article class="org-opportunity">
+        <div class="org-opportunity-image">
+            <img src="https://images.pexels.com/photos/8199562/pexels-photo-8199562.jpeg"
+                 alt="Student working on laptop">
+            <span class="org-tag">Scholarship</span>
+            <span class="org-level">Masters</span>
+        </div>
+        <div class="org-opportunity-info">
+            <h3>Leadership & STEM Scholarship for Africa 2025</h3>
+            <p>Masters · Fully Funded</p>
+            <p>▦ Deadline: 30 April 2025</p>
+            <p>♙ Eligibility: African Citizens, STEM Focus</p>
+            <div class="org-opportunity-bottom">
+                <span class="org-applicants">86 applicants</span>
+                <button class="org-apply" type="button">Apply ›</button>
+            </div>
+        </div>
+    </article>
+
+    <div class="org-impact">
+        <div class="org-impact-label">Impact</div>
+        <h2>98,000+ students funded <span>across Africa</span></h2>
+        <div class="org-country-stats">
+            <div>●<br>Rwanda<strong>24K</strong></div>
+            <div>●<br>Ghana<strong>21K</strong></div>
+            <div>●<br>Kenya<strong>19K</strong></div>
+            <div>●<br>Uganda<strong>17K</strong></div>
+            <div>●<br>Nigeria<strong>17K</strong></div>
+        </div>
+    </div>
+
+    <div class="org-partners-title">
+        <h3>Partner Institutions</h3>
+        <button type="button">See all ›</button>
+    </div>
+
+    <div class="org-partners">
+        <div class="org-partner">
+            <strong>UTG</strong>
+            <small>UNIVERSITY OF THE GAMBIA</small>
+        </div>
+        <div class="org-partner">
+            <strong>KNUST</strong>
+            <small>KWAME NKRUMAH UNIVERSITY</small>
+        </div>
+        <div class="org-partner">
+            <strong>UG</strong>
+            <small>UNIVERSITY OF GHANA</small>
+        </div>
+    </div>
+
+</div>
+</section>
+
 
     <section class="hidden" id="screen-verification"><div class="content"><div class="eyebrow">TRUST AND AUTHENTICITY</div><h1 class="page-title">Verify your account</h1><div class="card"><h3>Choose who you are</h3><p class="small muted">Select the account type that best describes you.</p><div class="field"><select id="accountType"><option>Student</option><option>Lecturer</option><option>Alumni</option><option>Organization</option><option>Institution</option><option>Employer</option><option>Government</option></select></div><div class="field"><label>Institution or organisation</label><input placeholder="Enter institution name"></div><div class="field"><label>Institutional email</label><input type="email" placeholder="name@institution.edu"></div><div class="field"><label>Student or staff ID (if applicable)</label><input placeholder="Enter identification number"></div><div class="field"><label>Verification document</label><input type="file"></div><button class="primary" id="verificationSubmit">Submit for verification</button><p class="small muted">Verification requests are subject to review. Never share your password or sensitive account credentials.</p></div></div></section>
 
