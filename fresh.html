@@ -136,9 +136,56 @@ function welcome(){
 }
 
 function locationSetup(){
- return `<section style="padding:40px 24px;text-align:center">
-  <h1>Location setup placeholder</h1>
-  <button data-view="welcome" style="padding:14px 26px;border:0;border-radius:99px;background:#D4A62A;color:#063B29;font-weight:700">Back to welcome</button>
+ const country=COUNTRIES.find(c=>c.name===state.joinCountry)||COUNTRIES[0];
+ const query=state.universityQuery.trim().toLowerCase();
+ const list=(UNIVERSITIES[state.joinCountry]||[]).filter(u=>
+  !query||u.name.toLowerCase().includes(query)||u.short.toLowerCase().includes(query));
+ return `<section class="location-setup">
+  <div class="location-brand">
+   <div class="location-brand-icon">${icon("graduation-cap")}</div>
+   <div><strong>KIJARA</strong><small>Learn · Connect · Rise</small></div>
+   <div class="location-step">2 of 4</div>
+  </div>
+  <div class="location-progress"><span></span></div>
+  <h1>Where do you study?</h1>
+  <p class="location-intro">Choose your country and institution so KIJARA can connect you with your academic community.</p>
+  <div class="location-country">
+   <span class="location-flag">${country.flag}</span>
+   <select id="join-country" aria-label="Country">
+    ${COUNTRIES.map(c=>`<option ${c.name===state.joinCountry?"selected":""}>${c.name}</option>`).join("")}
+   </select>
+   ${icon("chevron-down")}
+  </div>
+  <div class="location-search">
+   ${icon("search")}
+   <input id="university-search" placeholder="Search universities..." value="${esc(state.universityQuery)}">
+  </div>
+  <div class="location-universities">
+   ${list.length?list.map(u=>`
+    <button class="location-university ${state.joinUniversity===u.name?"selected":""}" data-action="join-university" data-id="${esc(u.name)}">
+     <span class="institution-seal">${u.short}</span>
+     <span class="location-university-copy">
+      <strong>${u.name}</strong>
+      <small>${u.short}</small>
+      <span>${u.type} · ${u.city}</span>
+     </span>
+     <span class="location-radio">${state.joinUniversity===u.name?icon("check"):""}</span>
+    </button>`).join("")
+   :`<div class="location-no-results"><strong>No institution found</strong><p>Try another search, or continue and add it later.</p></div>`}
+  </div>
+  <div class="location-role-section">
+   <h2>I am joining as</h2>
+   <div class="location-roles">
+    ${JOIN_ROLES.map(r=>`
+     <button class="location-role ${state.joinRole===r.name?"active":""}" data-action="join-role" data-id="${r.name}">
+      ${icon(r.icon)}${r.name}
+     </button>`).join("")}
+   </div>
+  </div>
+  <button class="location-continue" data-action="join-continue" ${state.joinUniversity?"":"disabled"}>
+   Continue ${icon("arrow-right")}
+  </button>
+  <p class="location-footnote"><span>🛡</span>Your institution helps verify your academic identity.</p>
  </section>`;
 }
 
