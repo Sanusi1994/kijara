@@ -1695,7 +1695,7 @@ function reportPage(){return `<div class="feature-head"><span class="eyebrow">RE
  const picker=$("screen-picker"),bottom=$("bottom-nav"),root=$("phone-inner");
  picker.innerHTML=screens.map(([id,label])=>`<button class="${state.view===id?"active":""}" data-view="${id}">${label}</button>`).join("");
  bottom.innerHTML=navItems().map(([id,label,ico])=>`<button class="${state.view===id?"active":""}" data-view="${id}">${icon(ico)}<span>${label}</span></button>`).join("");
-const pages={welcome,signin,privacy,learner,mentor,campus,institution,discover,notifications,tracker,verification,detail,department,society,employer:()=>rolePage("employer"),government:()=>rolePage("government"),report:reportPage,dashboard}; root.innerHTML=(state.view==="welcome"?"":header())+(pages[state.view]||learner)();
+const pages={welcome,signin,privacy,learner,mentor,lecturer,campus,institution,discover,notifications,tracker,verification,detail,department,society,employer:()=>rolePage("employer"),government:()=>rolePage("government"),report:reportPage,dashboard}; root.innerHTML=(state.view==="welcome"?"":header())+(pages[state.view]||learner)();
  if(window.lucide&&typeof window.lucide.createIcons==="function")window.lucide.createIcons();
 }
 function notice(message,error=false){const el=$("status");el.textContent=message;el.classList.toggle("error",error);clearTimeout(notice.timer);notice.timer=setTimeout(()=>{el.textContent="";el.classList.remove("error")},4200)}
