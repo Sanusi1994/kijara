@@ -1272,15 +1272,387 @@ button{cursor:pointer}
     </section>
 
     <section class="hidden" id="screen-institution">
-      <div class="profile-cover"></div><div class="content">
-        <div class="row"><div class="stat"><strong>UTG</strong></div><div><h1 class="page-title" style="font-size:20px;margin:0">University of The Gambia</h1><span class="pill">Verified Institution</span></div></div>
-        <p class="small muted">Public university · The Gambia</p>
-        <div class="grid2"><div class="stat"><strong>12,480</strong><span>Students</span></div><div class="stat"><strong>486</strong><span>Staff</span></div><div class="stat"><strong>8</strong><span>Faculties</span></div><div class="stat"><strong>25+</strong><span>Programmes</span></div></div>
-        <div class="tabs"><button class="active">About</button><button>Facilities</button><button>People</button><button>Announcements</button></div>
-        <div class="card"><h3>Faculties and Schools</h3><div class="item"><div class="stat">LAW</div><div class="item-main"><strong>Faculty of Law</strong><small>Academic programmes</small></div></div><div class="item"><div class="stat">EDU</div><div class="item-main"><strong>Faculty of Education</strong><small>Academic programmes</small></div></div><div class="item"><div class="stat">SAS</div><div class="item-main"><strong>School of Arts and Sciences</strong><small>Academic programmes</small></div></div></div>
-        <div class="card"><h3>Announcements</h3><p class="small">University news and official announcements will appear here.</p></div>
-      </div>
-    </section>
+
+<style>
+#screen-institution {
+    background:#faf9f3;
+    min-height:100%;
+    color:#173b2b;
+}
+
+#screen-institution .utg-cover {
+    height:210px;
+    position:relative;
+    background:
+      linear-gradient(0deg,#06452dcc,transparent 70%),
+      url("https://images.pexels.com/photos/207692/pexels-photo-207692.jpeg")
+      center/cover;
+}
+
+#screen-institution .utg-cover-actions {
+    display:flex;
+    justify-content:space-between;
+    padding:18px;
+}
+
+#screen-institution .utg-cover-actions button {
+    width:36px;
+    height:36px;
+    border:0;
+    border-radius:50%;
+    background:#ffffffed;
+    color:#08734a;
+    font-size:18px;
+}
+
+#screen-institution .utg-profile {
+    position:relative;
+    margin-top:-34px;
+    background:#fffefa;
+    border-radius:24px 24px 0 0;
+    padding:15px;
+}
+
+#screen-institution .utg-logo {
+    width:78px;
+    height:78px;
+    border:4px solid white;
+    border-radius:50%;
+    background:#075638;
+    color:#e5bf55;
+    display:grid;
+    place-items:center;
+    font-family:"Playfair Display",serif;
+    font-size:22px;
+    font-weight:800;
+    box-shadow:0 3px 12px #0002;
+    margin-top:-53px;
+}
+
+#screen-institution .utg-title {
+    font-size:21px;
+    font-weight:800;
+    margin:9px 0 4px;
+    color:#111;
+}
+
+#screen-institution .utg-verified {
+    color:#1686d9;
+    font-size:16px;
+}
+
+#screen-institution .utg-location {
+    color:#718477;
+    font-size:11px;
+}
+
+#screen-institution .utg-stats {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    margin:22px 0 17px;
+    text-align:center;
+}
+
+#screen-institution .utg-stats div {
+    border-right:1px solid #e4e6df;
+}
+
+#screen-institution .utg-stats div:last-child {
+    border:0;
+}
+
+#screen-institution .utg-stats strong {
+    display:block;
+    font-size:21px;
+    color:#111;
+}
+
+#screen-institution .utg-stats span {
+    font-size:10px;
+    color:#718477;
+}
+
+#screen-institution .utg-actions {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+#screen-institution .utg-join,
+#screen-institution .utg-follow {
+    padding:12px;
+    border-radius:25px;
+    font-weight:800;
+    font-size:12px;
+}
+
+#screen-institution .utg-join {
+    background:#08794e;
+    color:white;
+    border:0;
+}
+
+#screen-institution .utg-follow {
+    background:white;
+    color:#08794e;
+    border:1px solid #08794e;
+}
+
+#screen-institution .utg-tabs {
+    display:flex;
+    overflow-x:auto;
+    gap:20px;
+    border-bottom:1px solid #e6e9e1;
+    margin-top:17px;
+}
+
+#screen-institution .utg-tabs button {
+    white-space:nowrap;
+    padding:12px 3px;
+    border:0;
+    background:none;
+    color:#64746a;
+    font-size:11px;
+}
+
+#screen-institution .utg-tabs button.active {
+    color:#08794e;
+    font-weight:800;
+    border-bottom:3px solid #08794e;
+}
+
+#screen-institution .utg-post {
+    background:white;
+    border:1px solid #e8e9e1;
+    border-radius:13px;
+    padding:12px;
+    margin:12px 0;
+}
+
+#screen-institution .utg-post-header {
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+#screen-institution .utg-post-header strong {
+    font-size:11px;
+}
+
+#screen-institution .utg-post-header small {
+    display:block;
+    color:#718477;
+    font-size:9px;
+}
+
+#screen-institution .utg-post p {
+    font-size:11px;
+    line-height:1.6;
+}
+
+#screen-institution .utg-post img {
+    width:100%;
+    height:115px;
+    object-fit:cover;
+    border-radius:9px;
+}
+
+#screen-institution .utg-post-tools {
+    display:flex;
+    justify-content:space-between;
+    padding-top:10px;
+}
+
+#screen-institution .utg-post-tools button {
+    border:0;
+    background:none;
+    color:#52665a;
+    font-size:10px;
+}
+
+#screen-institution .utg-faculties {
+    background:white;
+    border:1px solid #e8e9e1;
+    border-radius:12px;
+    padding:12px;
+    margin-top:10px;
+}
+
+#screen-institution .utg-faculties h3 {
+    font-size:12px;
+}
+
+#screen-institution .utg-faculty-list {
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+}
+
+#screen-institution .utg-faculty {
+    padding:8px 10px;
+    border-radius:18px;
+    background:#edf2f8;
+    font-size:9px;
+    color:#31577a;
+}
+
+#screen-institution .utg-faculty:nth-child(2) {
+    background:#f2eafa;
+    color:#70439a;
+}
+
+#screen-institution .utg-faculty:nth-child(3) {
+    background:#fff0d1;
+    color:#89621b;
+}
+
+#screen-institution .utg-faculty:nth-child(4) {
+    background:#e4f3e9;
+    color:#23734b;
+}
+
+#screen-institution .utg-faculty:nth-child(5) {
+    background:#fbe6ec;
+    color:#a43c59;
+}
+</style>
+
+<div class="utg-cover">
+    <div class="utg-cover-actions">
+        <button type="button" data-go="discover">‹</button>
+        <div>
+            <button type="button" aria-label="Share institution">↗</button>
+            <button type="button" aria-label="More options">•••</button>
+        </div>
+    </div>
+</div>
+
+<div class="utg-profile">
+
+    <div class="utg-logo">UTG</div>
+
+    <h1 class="utg-title">
+        University of The Gambia
+        <span class="utg-verified">●</span>
+    </h1>
+
+    <div class="utg-location">
+        🎓 UTG · Brikama, The Gambia
+    </div>
+
+    <div class="utg-stats">
+        <div>
+            <strong>12.4k</strong>
+            <span>Students</span>
+        </div>
+        <div>
+            <strong>3.1k</strong>
+            <span>Alumni</span>
+        </div>
+        <div>
+            <strong>420</strong>
+            <span>Lecturers</span>
+        </div>
+    </div>
+
+    <div class="utg-actions">
+        <button class="utg-join" type="button"
+                onclick="this.textContent=this.textContent==='✓ Joined'?'Join':'✓ Joined'">
+            ♙ Join
+        </button>
+
+        <button class="utg-follow" type="button"
+                onclick="this.textContent=this.textContent==='Following'?'＋ Follow':'Following'">
+            ＋ Follow
+        </button>
+    </div>
+
+    <div class="utg-tabs">
+        <button class="active" type="button">Feed</button>
+        <button type="button">Faculties</button>
+        <button type="button">Groups</button>
+        <button type="button">Events</button>
+        <button type="button">About</button>
+    </div>
+
+    <article class="utg-post">
+
+        <div class="utg-post-header">
+            <div class="utg-logo"
+                 style="width:39px;height:39px;margin:0;font-size:11px;border-width:2px">
+                UTG
+            </div>
+
+            <div>
+                <strong>University of The Gambia <span style="color:#1686d9">●</span></strong>
+                <small>2h · Official Announcement</small>
+            </div>
+        </div>
+
+        <p>
+            <strong>Second semester registration closes Friday</strong><br>
+            All continuing students are reminded to complete course
+            registration and fee payment by Friday, 5PM at the Registry,
+            Brikama Campus.
+        </p>
+
+        <img
+          src="https://images.pexels.com/photos/207692/pexels-photo-207692.jpeg"
+          alt="University campus">
+
+        <div class="utg-post-tools">
+            <button type="button" onclick="this.style.color='#dc4650'">❤️ 342</button>
+            <button type="button">◯ 58</button>
+            <button type="button">↗ 41</button>
+            <button type="button">♧</button>
+        </div>
+
+        <div class="utg-faculties">
+            <h3>Faculties:</h3>
+            <div class="utg-faculty-list">
+                <span class="utg-faculty">⚗ Science</span>
+                <span class="utg-faculty">▣ Business</span>
+                <span class="utg-faculty">⚖ Law</span>
+                <span class="utg-faculty">▤ Education</span>
+                <span class="utg-faculty">✚ Medicine</span>
+            </div>
+        </div>
+
+    </article>
+
+    <article class="utg-post">
+
+        <div class="utg-post-header">
+            <img class="avatar"
+                 src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg"
+                 alt="Amadou Sarr">
+
+            <div>
+                <strong>Amadou Sarr</strong>
+                <small>3h · Computer Science · Year 3</small>
+            </div>
+        </div>
+
+        <p>
+            Great turnout at the UTG Science Fair today!
+            Proud of our team from Faculty of Science. 🇬🇲
+        </p>
+
+        <img
+          src="https://images.pexels.com/photos/1181533/pexels-photo-1181533.jpeg"
+          alt="Students collaborating">
+
+        <div class="utg-post-tools">
+            <button type="button" onclick="this.style.color='#dc4650'">❤️ 89</button>
+            <button type="button">◯ 12</button>
+            <button type="button">↗ 6</button>
+            <button type="button">♧</button>
+        </div>
+
+    </article>
+
+</div>
+</section>
 
     <section class="hidden" id="screen-notifications"><div class="content"><div class="eyebrow">YOUR UPDATES</div><h1 class="page-title">Notifications</h1><div class="tabs"><button class="active">All</button><button>Mentions</button><button>Opportunities</button><button>Institutions</button></div>
       <div class="card"><div class="item"><div class="stat">M</div><div class="item-main"><strong>Scholarship deadline approaching</strong><small>Review your application and check the official deadline.</small></div><span class="pill">New</span></div><div class="item"><div class="stat">UTG</div><div class="item-main"><strong>UTG Official Announcement</strong><small>University announcements and notices.</small></div></div><div class="item"><div class="stat">✉</div><div class="item-main"><strong>New message</strong><small>You have a new message in your inbox.</small></div></div></div>
