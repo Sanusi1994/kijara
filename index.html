@@ -1118,7 +1118,11 @@ const screens=[
  ["government","Government"],
  ["report","Report Scam"],
  ["dashboard","Dashboard"],
- ["org-dashboard","Organisation Dashboard"]
+ ["org-dashboard","Organisation Dashboard"],
+   ["course","Course Community"],
+ ["foundation","Mastercard Foundation"],
+ ["messages","Messages"],
+ ["events","Events"]
 ];const people=[{id:"awa",name:"Awa Ceesay",role:"Product designer · Alumni mentor",initials:"AC"},{id:"musa",name:"Musa Jallow",role:"Climate researcher · Alumni mentor",initials:"MJ"},{id:"fatou",name:"Fatou Bah",role:"Policy analyst · Alumni mentor",initials:"FB"}];
 const opportunities=[{id:"o1",title:"Gambian Scholars Programme 2026",org:"Gambia Education Fund",type:"Scholarship",place:"The Gambia",tag:"Closing soon",description:"Support for students pursuing higher education and community leadership."},{id:"o2",title:"Junior Product Design Intern",org:"Baobab Studio",type:"Internship",place:"Remote",tag:"New",description:"Create thoughtful digital experiences alongside an experienced design team."},{id:"o3",title:"Community Leadership Grant",org:"Future Roots Foundation",type:"Grant",place:"Banjul",tag:"Closing soon",description:"Funding for student-led ideas with lasting local impact."},{id:"o4",title:"Graduate Research Fellowship",org:"Kijara Research Network",type:"Fellowship",place:"Hybrid · Banjul",tag:"Open",description:"Join a cross-disciplinary research cohort working on community-led solutions."}];
   const posts=[
@@ -2289,11 +2293,26 @@ function dashboard(){
 function dashboard(){return `<div class="content"><span class="eyebrow">COMMUNITY OPERATIONS</span><h1 class="page-title">KIJARA dashboard</h1><p class="subtitle">A prototype overview of community activity and safety workflows.</p><div class="dashboard-grid">${[["12.4k","Learners"],["3.1k","Connections"],["42","Communities"],["0","Pending reports"]].map(x=>`<article class="card"><strong>${x[0]}</strong><div class="muted">${x[1]}</div></article>`).join("")}</div>${heading("Moderation and safety")}<article class="card"><h3>Report handling</h3><p>Reports should be reviewed by authorised moderators using a documented process. This dashboard currently shows sample information only.</p>${btn("Open report form","view","report","secondary")}</article>${heading("Institution network")}<article class="card"><h3>Institution communities</h3><p>Explore participating institution demo pages.</p>${btn("View institutions","view","discover")}</article></div>`}
   function navItems(){return [["learner","Home","house"],["campus","Campus","newspaper"],["discover","Discover","compass"],["notifications","Alerts","bell"],["mentor","Mentors","users"]]}
 function reportPage(){return `<div class="feature-head"><span class="eyebrow">REPORT A CONCERN</span><h1 class="page-title">Report scam</h1><p>Help keep Kijara safe.</p></div><div class="feature-content"><article class="card"><h3>Report a concern</h3><p>This reporting flow is being completed.</p>${btn("Back to welcome","view","welcome","secondary")}</article></div>`}
+  function externalPage(file,title){
+ return `
+ <div style="margin:-1px">
+  <iframe
+   src="${file}"
+   title="${title}"
+   style="display:block;width:100%;height:calc(100dvh - 150px);min-height:640px;border:0;background:#FAF9F3">
+  </iframe>
+ </div>`;
+}
+function course(){return externalPage("fresh3.html","Course Community");}
+function foundation(){return externalPage("fresh3.html","Mastercard Foundation");}
+function messages(){return externalPage("fresh2.html","Messages");}
+function events(){return externalPage("fresh2.html","Events");}
+function orgDashboard(){return externalPage("fresh2.html","Organisation Dashboard");}
   function render(){
  const picker=$("screen-picker"),bottom=$("bottom-nav"),root=$("phone-inner");
  picker.innerHTML=screens.map(([id,label])=>`<button class="${state.view===id?"active":""}" data-view="${id}">${label}</button>`).join("");
  bottom.innerHTML=navItems().map(([id,label,ico])=>`<button class="${state.view===id?"active":""}" data-view="${id}">${icon(ico)}<span>${label}</span></button>`).join("");
-const pages={welcome,signin,privacy,learner,mentor,lecturer,campus,institution,discover,notifications,tracker,verification,detail,department,society,employer:()=>rolePage("employer"),government:()=>rolePage("government"),report:reportPage,dashboard}; root.innerHTML=(state.view==="welcome"?"":header())+(pages[state.view]||learner)();
+const pages={welcome,signin,privacy,learner,mentor,lecturer,campus,institution,discover,notifications,tracker,verification,detail,department,society,employer:()=>rolePage("employer"),government:()=>rolePage("government"),report:reportPage,dashboard,course,foundation,messages,events,"org-dashboard":orgDashboard}; root.innerHTML=(state.view==="welcome"?"":header())+(pages[state.view]||learner)();
  if(window.lucide&&typeof window.lucide.createIcons==="function")window.lucide.createIcons();
 }
 function notice(message,error=false){const el=$("status");el.textContent=message;el.classList.toggle("error",error);clearTimeout(notice.timer);notice.timer=setTimeout(()=>{el.textContent="";el.classList.remove("error")},4200)}
