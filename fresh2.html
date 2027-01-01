@@ -122,6 +122,60 @@ button{font-family:inherit;cursor:pointer}
 .check-mark svg{width:21px;height:21px}
 .chevron{color:#8A949E}
 .chevron svg{width:20px;height:20px}
+.inst-cover{height:190px;border-radius:0 0 22px 22px;background:linear-gradient(160deg,#7EC8E3 0%,#2E9E6B 55%,#075638 100%);position:relative;overflow:hidden}
+.inst-cover::after{content:"UNIVERSITY OF THE GAMBIA";position:absolute;right:14px;top:34px;color:#fff;font-weight:900;font-size:15px;line-height:1.25;text-align:right;text-shadow:0 2px 8px #00000060}
+.inst-cover-btns{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;z-index:2}
+.inst-cover-btns .right{display:flex;gap:9px}
+.round-btn{width:42px;height:42px;border-radius:50%;border:0;background:#fffffff2;color:#26364C;display:grid;place-items:center;box-shadow:0 4px 12px #00000025}
+.round-btn svg{width:21px;height:21px}
+.inst-head{display:flex;gap:14px;align-items:flex-end;margin-top:-46px;padding:0 17px;position:relative;z-index:2}
+.inst-logo{width:92px;height:92px;border-radius:50%;background:#075638;border:4px solid #fff;color:#F5C542;display:grid;place-items:center;font-size:34px;flex:none;box-shadow:0 6px 16px #00000025}
+.inst-head h1{font-size:21px;margin:0;line-height:1.25}
+.inst-head small{color:#64707C;font-size:13px}
+.inst-head b{color:#078B59}
+.verified-dot{color:#1D9BF0}
+.inst-stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:20px 17px 16px}
+.inst-stats strong{display:block;font-size:20px}
+.inst-stats small{color:#64707C;font-size:12px}
+.inst-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:0 17px}
+.join-btn,.follow-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:99px;font-size:15px;font-weight:800}
+.join-btn{border:0;background:#078B59;color:#fff}
+.follow-btn{border:2px solid #159B65;background:#fff;color:#078B59}
+.join-btn svg,.follow-btn svg{width:19px;height:19px}
+.inst-tabs{display:flex;gap:22px;padding:18px 17px 0;border-bottom:1px solid #EAEAE5;overflow-x:auto;scrollbar-width:none}
+.inst-tabs button{border:0;background:none;padding:0 0 12px;font-size:15px;font-weight:600;color:#64707C;white-space:nowrap;border-bottom:3px solid transparent}
+.inst-tabs button.active{color:#078B59;border-bottom-color:#078B59}
+.inst-body{padding:16px 17px 110px;max-width:650px;margin:auto}
+.post-card{background:#fff;border:1px solid #EAEAE5;border-radius:16px;padding:15px;margin-bottom:14px;box-shadow:0 4px 13px #00000008}
+.pinned{color:#078B59;font-size:12px;font-weight:700;margin-bottom:11px}
+.post-author{display:flex;align-items:center;gap:11px}
+.post-author .avatar{width:42px;height:42px;font-size:15px}
+.post-author strong{display:block;font-size:14px}
+.post-author small{color:#64707C;font-size:12px}
+.post-menu{margin-left:auto;border:0;background:none;color:#64707C}
+.post-menu svg{width:20px;height:20px}
+.post-card h3{font-size:16px;margin:13px 0 7px}
+.post-card p{font-size:14px;line-height:1.55;color:#33475B;margin:0}
+.post-image{height:150px;border-radius:13px;margin-top:13px;display:grid;place-items:center;color:#fff;font-size:38px;background:linear-gradient(150deg,#7EC8E3,#2E9E6B 60%,#075638)}
+.post-image.fair{background:linear-gradient(150deg,#F5C542,#E07B39 60%,#8E4A1F)}
+.post-actions{display:flex;align-items:center;gap:22px;margin-top:13px;color:#4B5A68;font-size:13px;font-weight:600}
+.post-actions button{border:0;background:none;display:flex;align-items:center;gap:6px;color:inherit;font:inherit;padding:0}
+.post-actions svg{width:20px;height:20px}
+.post-actions .liked{color:#E0245E}
+.save-btn{margin-left:auto}
+.faculty-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+.faculty-chip{display:flex;align-items:center;gap:7px;border:0;border-radius:99px;padding:9px 14px;font-size:13px;font-weight:700}
+.faculty-chip svg{width:16px;height:16px}
+.chip-blue{background:#E3EFFC;color:#1D6FB8}
+.chip-purple{background:#EFE7FB;color:#6D3FC0}
+.chip-gold{background:#FBF0D3;color:#9A6B00}
+.chip-green{background:#EAF7EF;color:#078B59}
+.chip-pink{background:#FCE7F0;color:#C2185B}
+.skeleton{height:120px;border-radius:16px;background:linear-gradient(90deg,#ECEEE9,#F7F8F5,#ECEEE9);margin-bottom:14px}
+.empty-card{text-align:center;background:#fff;border:1px solid #EAEAE5;border-radius:16px;padding:28px 18px}
+.empty-card h3{margin:0 0 7px}
+.empty-card p{color:#64707C;font-size:13px}
+.retry-btn{border:0;background:#078B59;color:#fff;font-weight:800;padding:13px 26px;border-radius:99px;margin-top:14px}
 </style>
 </head>
 <body>
@@ -140,8 +194,21 @@ const state={
  phoneVisible:true,
  profileVisibility:"Institution",
  opportunityAlerts:true,
- language:"English"
+ language:"English",
+ institution:"utg",
+ institutionTab:"Feed",
+ loading:false,
+ loadError:false,
+ joined:false,
+ following:false,
+ likedPosts:{},
+ savedPosts:{}
 };
+
+const institutions=[
+ {id:"utg",name:"University of The Gambia",short:"UTG",place:"Brikama, The Gambia",students:"12.4k",alumni:"3.1k",lecturers:"420",logo:"🎓"},
+ {id:"ucad",name:"Université Cheikh Anta Diop",short:"UCAD",place:"Dakar, Senegal",students:"80k",alumni:"25k",lecturers:"1.8k",logo:"🏛️"}
+];
 
 const ICONS={
 "arrow-left":'<path d="M19 12H5"/><path d="m11 18-6-6 6-6"/>',
@@ -170,7 +237,16 @@ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12
 check:'<path d="m4 12.5 5 5L20 6.5"/>',
 "chevron-right":'<path d="m9 6 6 6-6 6"/>',
 compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/>',
-briefcase:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 13h18"/>'
+briefcase:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 13h18"/>',
+share:'<path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>',
+"user-plus":'<circle cx="10" cy="8" r="4"/><path d="M3 21c.8-4 3.6-6 7-6 1.2 0 2.3.2 3.3.7M18 15v6M15 18h6"/>',
+heart:'<path d="M12 20.5S3 15 3 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.3C21 15 12 20.5 12 20.5Z"/>',
+bookmark:'<path d="M6 3h12v18l-6-4.5L6 21Z"/>',
+"flask-conical":'<path d="M10 3h4M11 3v6L5.5 19a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3L13 9V3"/><path d="M8 15h8"/>',
+"briefcase-business":'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 13h18M12 12v3"/>',
+scale:'<path d="M12 3v18M7 21h10M12 6H5m7 0h7"/><path d="m5 6-2.5 6a3.5 3.5 0 0 0 5 0Zm14 0-2.5 6a3.5 3.5 0 0 0 5 0Z"/>',
+"book-open":'<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2Z"/><path d="M12 6v14"/>',
+cross:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/>'
 };
 function icon(name){
  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||""}</svg>`;
@@ -187,6 +263,21 @@ function notice(msg,isError){
  notice.t=setTimeout(()=>n.style.display="none",2800);
 }
 function setView(view){state.view=view;render();window.scrollTo(0,0);}
+function empty(title,text){
+ return `<div class="empty-card"><h3>${title}</h3><p>${text}</p></div>`;
+}
+function btn(label,action,id){
+ return `<div style="text-align:center"><button class="retry-btn" data-action="${action}" data-id="${id||""}">${label}</button></div>`;
+}
+function postActions(id,likes,comments,shares){
+ const liked=state.likedPosts[id],saved=state.savedPosts[id];
+ return `<div class="post-actions">
+  <button class="${liked?"liked":""}" data-action="inst-like" data-id="${id}">${icon("heart")} ${likes+(liked?1:0)}</button>
+  <button data-action="inst-comment">${icon("message-circle")} ${comments}</button>
+  <button data-action="inst-share">${icon("share")} ${shares}</button>
+  <button class="save-btn ${saved?"liked":""}" data-action="inst-save" data-id="${id}">${icon("bookmark")}</button>
+ </div>`;
+}
 
 function reportPage(){
  const reasons=[
@@ -369,14 +460,104 @@ function privacy(){
  </div>
  <nav class="bottom-nav">
   <button data-action="settings-back">${icon("home")}<span>Home</span></button>
-  <button data-action="settings-soon">${icon("compass")}<span>Explore</span></button>
+  <button data-action="settings-explore">${icon("compass")}<span>Explore</span></button>
   <button data-action="settings-soon"><span class="nav-create">${icon("plus")}</span></button>
   <button data-action="settings-soon">${icon("briefcase")}<span>Opportunities</span></button>
   <button class="active">${icon("user-round")}<span>Profile</span></button>
  </nav>`;
 }
 
-const pages={reportPage,orgDashboard,privacy};
+function institution(){
+ const x=institutions.find(i=>i.id===state.institution)||institutions[0];
+ const isUTG=x.id==="utg";
+ const tabs=["Feed",isUTG?"Faculties":"Colleges","Groups","Events","About"];
+ const faculties=[
+  {name:"Science",icon:"flask-conical",color:"blue"},
+  {name:"Business",icon:"briefcase-business",color:"purple"},
+  {name:"Law",icon:"scale",color:"gold"},
+  {name:"Education",icon:"book-open",color:"green"},
+  {name:"Medicine",icon:"cross",color:"pink"}
+ ];
+ let content="";
+ if(state.loading){
+  content=`<div class="skeleton"></div><div class="skeleton"></div>`;
+ }else if(state.loadError){
+  content=`${empty("Content unavailable","This section could not load.")}${btn("Try again","retry","institution")}`;
+ }else if(state.institutionTab==="Feed"){
+  content=`
+  <article class="post-card">
+   <div class="pinned">📌 Pinned</div>
+   <div class="post-author">
+    <span class="avatar">${x.logo}</span>
+    <div><strong>${x.name} <span class="verified-dot">✔</span></strong><small>2h · Official Announcement</small></div>
+    <button class="post-menu" data-action="inst-menu">${icon("more-horizontal")}</button>
+   </div>
+   <h3>Second semester registration closes Friday</h3>
+   <p>All continuing students are reminded to complete course registration and fee payment by Friday, 5PM at the Registry, Brikama Campus.</p>
+   <div class="post-image">🏫🌴</div>
+   ${postActions("utg-official-announcement",342,58,41)}
+  </article>
+  <article class="post-card">
+   <strong>Faculties:</strong>
+   <div class="faculty-chips">
+    ${faculties.map(f=>`<button class="faculty-chip chip-${f.color}" data-action="inst-faculty" data-id="${f.name}">${icon(f.icon)} ${f.name}</button>`).join("")}
+   </div>
+  </article>
+  <article class="post-card">
+   <div class="post-author">
+    <span class="avatar">AS</span>
+    <div><strong>Amadou Sarr</strong><small>3h · Computer Science · Year 3</small></div>
+    <button class="post-menu" data-action="inst-menu">${icon("more-horizontal")}</button>
+   </div>
+   <p style="margin-top:13px">Great turnout at the UTG Science Fair today!<br>Proud of our team from Faculty of Science. 🇬🇲🇬🇲</p>
+   <div class="post-image fair">🔬👩🏾‍🔬👨🏾‍🔬</div>
+   ${postActions("amadou-science-fair",89,12,6)}
+  </article>`;
+ }else{
+  content=empty(state.institutionTab,"This section is coming next.");
+ }
+ return `
+ <div style="max-width:650px;margin:auto">
+  <div class="inst-cover">
+   <div class="inst-cover-btns">
+    <button class="round-btn" data-action="inst-back" aria-label="Back">${icon("arrow-left")}</button>
+    <div class="right">
+     <button class="round-btn" data-action="inst-share" aria-label="Share">${icon("share")}</button>
+     <button class="round-btn" data-action="inst-menu" aria-label="More options">${icon("more-horizontal")}</button>
+    </div>
+   </div>
+  </div>
+  <div class="inst-head">
+   <span class="inst-logo">${x.logo}</span>
+   <div>
+    <h1>${x.name} <span class="verified-dot">✔</span></h1>
+    <small>🎓 <b>${x.short}</b> · ${x.place}</small>
+   </div>
+  </div>
+  <div class="inst-stats">
+   <div><strong>${x.students}</strong><small>Students</small></div>
+   <div><strong>${x.alumni}</strong><small>Alumni</small></div>
+   <div><strong>${x.lecturers}</strong><small>Lecturers</small></div>
+  </div>
+  <div class="inst-actions">
+   <button class="join-btn" data-action="inst-join">${icon("user-plus")} ${state.joined?"Joined":"Join"}</button>
+   <button class="follow-btn" data-action="inst-follow">${icon("user-plus")} ${state.following?"Following":"Follow"}</button>
+  </div>
+  <div class="inst-tabs">
+   ${tabs.map(t=>`<button class="${state.institutionTab===t?"active":""}" data-action="inst-tab" data-id="${t}">${t}</button>`).join("")}
+  </div>
+  <div class="inst-body">${content}</div>
+ </div>
+ <nav class="bottom-nav">
+  <button data-action="inst-back">${icon("home")}<span>Home</span></button>
+  <button class="active">${icon("compass")}<span>Explore</span></button>
+  <button data-action="inst-soon"><span class="nav-create">${icon("plus")}</span></button>
+  <button data-action="inst-soon">${icon("users")}<span>Groups</span></button>
+  <button data-action="inst-profile">${icon("user-round")}<span>Profile</span></button>
+ </nav>`;
+}
+
+const pages={reportPage,orgDashboard,privacy,institution};
 function render(){
  const page=pages[state.view]||reportPage;
  $("app").innerHTML=page();
@@ -406,9 +587,20 @@ document.addEventListener("click",e=>{
  if(action==="org-tab"){state.orgTab=id;render();return;}
  if(action==="org-bell"||action==="org-all"||action==="org-post"){notice("Coming next");return;}
  if(action==="settings-back"){setView("orgDashboard");return;}
+ if(action==="settings-explore"){setView("institution");return;}
  if(action==="settings-visibility"){state.profileVisibility=id;render();return;}
  if(action==="settings-language"){state.language=id;render();notice("Language: "+id);return;}
  if(action==="settings-messages"||action==="settings-soon"){notice("Coming next");return;}
+ if(action==="inst-back"){setView("orgDashboard");return;}
+ if(action==="inst-profile"){setView("privacy");return;}
+ if(action==="inst-tab"){state.institutionTab=id;render();return;}
+ if(action==="inst-join"){state.joined=!state.joined;render();notice(state.joined?"Welcome to UTG":"Left UTG");return;}
+ if(action==="inst-follow"){state.following=!state.following;render();notice(state.following?"Following UTG":"Unfollowed UTG");return;}
+ if(action==="inst-like"){state.likedPosts[id]=!state.likedPosts[id];render();return;}
+ if(action==="inst-save"){state.savedPosts[id]=!state.savedPosts[id];render();notice(state.savedPosts[id]?"Saved":"Removed from saved");return;}
+ if(action==="inst-faculty"){notice(id+" faculty coming next");return;}
+ if(action==="retry"){state.loadError=false;render();return;}
+ if(action==="inst-share"||action==="inst-menu"||action==="inst-comment"||action==="inst-soon"){notice("Coming next");return;}
 });
 document.addEventListener("input",e=>{
  if(e.target.id==="report-details"){
