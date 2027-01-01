@@ -418,7 +418,24 @@
 .lecturer-post-actions button{background:none;display:flex;align-items:center;gap:5px;color:#617768;font-size:12px}
 .lecturer-post-actions svg{width:18px;height:18px}
 @media(max-width:800px){.lecturer-cover{height:235px}.lecturer-profile{padding-left:15px;padding-right:15px}.lecturer-avatar{width:92px;height:92px}.lecturer-feed{margin-left:-15px;margin-right:-15px}.lecturer-tabs{margin-left:-15px;margin-right:-15px}}
-/* KIJARA verification experience */
+/* Profile head: avatar left, name beside it */
+.lecturer-avatar{float:left;margin:-53px 14px 6px 0}
+.lecturer-name{padding-top:14px;font-size:23px}
+.lecturer-stats{clear:both}
+/* Mentor profile */
+.mentor-actions{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;margin-bottom:22px}
+.mentor-actions .btn{border-radius:30px;padding:12px 6px;font-size:14px}
+.mentor-actions .btn.mentor-outline{background:#fff;border:1.5px solid var(--green);color:var(--green)}
+.mentor-chips{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0 18px}
+.mentor-chip{display:inline-flex;align-items:center;gap:7px;background:#e8f5ed;border:1px solid #d7e8dc;color:#1b6d4b;border-radius:24px;padding:8px 13px;font-size:12px;font-weight:600}
+.mentor-chip.blue{background:#e9f2fa;border-color:#d3e4f2;color:#2f6d9e}
+.mentor-chip.purple{background:#f1edfa;border-color:#e2d8f1;color:#6649a3}
+.mentor-chip.green{background:#e8f5ed}
+.mentor-chip svg{width:15px;height:15px}
+.mentor-offer{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0;background:#fff}
+.mentor-offer svg{width:22px;height:22px;color:var(--green)}
+.mentor-offer small{display:block;color:var(--muted);margin-top:3px;line-height:1.45}
+    /* KIJARA verification experience */
 .verify-shell{max-width:620px;margin:0 auto}
 .verify-brand{display:flex;align-items:center;gap:9px;color:var(--forest);font:700 22px "Playfair Display",serif;margin-bottom:24px}
 .verify-brand .brand-mark{width:31px;height:31px}
@@ -962,11 +979,11 @@ function post(p){const comments=state.comments[p.id]||[];return `<article class=
 function opp(o){return `<article class="card"><div class="row" style="justify-content:space-between"><span class="tag gold">${esc(o.type)}</span><span class="tag">${esc(o.tag)}</span></div><h3 style="margin-top:12px">${esc(o.title)}</h3><p>${esc(o.org)} · ${esc(o.place)}</p><p>${esc(o.description)}</p><div class="actions">${btn("View details →","detail",o.id)}${btn(active(state.saved,o.id)?"Saved ✓":"Save","save",o.id,"secondary")}</div></article>`}
 function learner(){return `<div class="content"><span class="eyebrow">YOUR KIJARA JOURNEY</span><h1 class="page-title">Good morning, Mariama 🌿</h1><p class="subtitle">Find your people. Grow your future.</p><article class="card"><div class="row"><span class="avatar">MJ</span><div class="grow"><strong>Mariama Jallow</strong><div class="muted">Computer Science · Student learner</div></div><span class="tag">Demo profile</span></div><div class="stats"><div><strong>42</strong><small>Connections</small></div><div><strong>12</strong><small>Posts</small></div><div><strong>3</strong><small>Spaces</small></div><div><strong>0/3</strong><small>Verified steps</small></div></div><p>Passionate about technology for good and stronger communities.</p></article><article class="card hero-card"><span class="eyebrow">GROW TOGETHER</span><h2>Your next chapter starts here.</h2><p>Opportunities, mentors and campus life in one place.</p>${btn("Explore opportunities →","view","campus","gold")}</article>${heading("Quick actions")}<div class="quick-grid"><button data-view="discover">${icon("compass")}Discover</button><button data-view="campus">${icon("briefcase-business")}Opportunities</button><button data-view="mentor">${icon("users")}Mentors</button></div>${heading("Explore Kijara")}<div class="quick-grid"><button data-view="verification">${icon("shield-check")}Verification</button><button data-view="notifications">${icon("bell")}Notifications</button><button data-view="tracker">${icon("list-checks")}Tracker</button><button data-view="department">${icon("building-2")}Department</button><button data-view="society">${icon("sprout")}Society</button><button data-view="report">${icon("shield-alert")}Report</button></div>${heading("From your campus","campus")}${post(state.posts[0])}${heading("Saved for later","campus")}${state.saved.size?`<p class="subtitle">${state.saved.size} saved item(s) waiting for you.</p>`:empty("Nothing saved yet","Tap a bookmark to keep something close.")}${heading("My notes","campus")}${btn("Open notes →","view","campus","secondary")}</div>`}
 function personRow(p){return `<article class="card row"><span class="avatar">${esc(p.initials)}</span><div class="grow"><strong>${esc(p.name)}</strong><div class="muted">${esc(p.role)}</div></div>${btn(active(state.connected,p.id)?"Connected ✓":"Connect","connect",p.id,"secondary")}</article>`}
-function mentor(){
+function lecturer(){
  const p=people[0];
- const tab=state.roleTab||"Posts";
+  const tabs=["Posts","Courses","Research","About"];
 
- const tabs=["Posts","Courses","Research","About"];
+ const tab=tabs.includes(state.roleTab)?state.roleTab:"Posts";
 
  let content="";
 
@@ -1216,6 +1233,313 @@ function mentor(){
     <span class="research-chip">${icon("sparkles")} AI</span>
     <span class="research-chip">${icon("monitor")} EdTech</span>
     <span class="research-chip">${icon("chart-no-axes-column-increasing")} Data Science</span>
+   </div>
+  </div>
+
+  <div class="lecturer-tabs">
+   ${tabs.map(t=>`
+    <button
+     class="${tab===t?"active":""}"
+     data-profile-tab="${t}">
+     ${t}
+    </button>
+   `).join("")}
+  </div>
+
+  <div class="lecturer-feed">
+   ${content}
+  </div>
+
+ </section>
+ `;
+}
+function mentor(){
+  const tabs=["Posts","Mentorship","Jobs","About"];
+ const tab=tabs.includes(state.roleTab)?state.roleTab:"Posts";
+
+ let content="";
+
+ if(tab==="Posts"){
+  content=`
+   <article class="card">
+    <div class="row">
+     <img
+      src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=100"
+      alt="Mariama Bah"
+      style="width:39px;height:39px;border-radius:50%;object-fit:cover"
+     >
+     <div class="grow">
+      <strong>Mariama Bah</strong>
+      <div class="muted">2h · Banjul / Remote</div>
+     </div>
+     <button class="icon-button" data-action="profile-menu" data-id="mariama">
+      ${icon("more-horizontal")}
+     </button>
+    </div>
+
+    <p style="font-size:13px;line-height:1.5;margin-top:12px">
+     Grateful to be back at UTG today mentoring final-year students on building portfolios that get interviews! 🇬🇲 🇬🇲
+    </p>
+
+    <img
+     class="lecturer-post-image"
+     src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=900"
+     alt="Mentor helping university students develop their professional skills"
+     loading="lazy"
+    >
+
+    <div class="lecturer-post-actions">
+     <button data-action="like" data-id="mariama-post">
+      ${icon("heart")} ${active(state.liked,"mariama-post")?"129":"128"}
+     </button>
+
+     <button data-action="comment" data-id="mariama-post">
+      ${icon("message-circle")} 24
+     </button>
+
+     <button data-action="share" data-id="mariama-post">
+      ${icon("share-2")} 17
+     </button>
+
+     <button data-action="save" data-id="mariama-post" style="margin-left:auto">
+      ${icon("bookmark")}
+     </button>
+    </div>
+
+    ${state.commentOpen==="mariama-post"?`
+     <form class="comment-form" data-post="mariama-post">
+      <input placeholder="Write a comment…" required>
+      <button class="btn" type="submit">Post</button>
+     </form>
+    `:""}
+
+    ${(state.comments["mariama-post"]||[]).map(c=>`
+     <p class="muted" style="margin-top:9px">${esc(c)}</p>
+    `).join("")}
+   </article>
+  `;
+ }
+
+ if(tab==="Mentorship"){
+  content=`
+   <article class="card">
+    <span class="eyebrow">MENTORSHIP PROGRAMME</span>
+    <h3>Mentorship offerings</h3>
+
+    <div class="mentor-offer">
+     ${icon("heart-handshake")}
+     <div class="grow">
+      <strong>Career mentorship</strong>
+      <small>Guidance for students entering the technology industry.</small>
+     </div>
+     <span class="tag">Available</span>
+    </div>
+
+    <div class="mentor-offer">
+     ${icon("briefcase-business")}
+     <div class="grow">
+      <strong>Internship referrals</strong>
+      <small>Career opportunities and professional referrals.</small>
+     </div>
+     <span class="tag">Available</span>
+    </div>
+
+    <div class="mentor-offer">
+     ${icon("file-text")}
+     <div class="grow">
+      <strong>CV reviews</strong>
+      <small>Feedback on CVs and professional applications.</small>
+     </div>
+     <span class="tag">Available</span>
+    </div>
+
+    <button class="btn wide" data-action="mentor-request" data-id="mariama">
+     Request mentorship ${icon("arrow-right")}
+    </button>
+   </article>
+  `;
+ }
+
+ if(tab==="Jobs"){
+  content=`
+   <article class="card">
+    <span class="eyebrow">CAREER OPPORTUNITIES</span>
+    <h3>Professional opportunities</h3>
+
+    <div class="mentor-offer">
+     ${icon("briefcase-business")}
+     <div class="grow">
+      <strong>Junior Software Engineer</strong>
+      <small>Technology · Remote · Opportunity shared by mentor</small>
+     </div>
+     <span class="tag">Explore</span>
+    </div>
+
+    <div class="mentor-offer">
+     ${icon("code")}
+     <div class="grow">
+      <strong>Frontend Developer Internship</strong>
+      <small>Web development · Remote</small>
+     </div>
+     <span class="tag">Explore</span>
+    </div>
+
+    <p class="muted">
+     These are illustrative opportunities, not confirmed vacancies.
+    </p>
+   </article>
+  `;
+ }
+
+ if(tab==="About"){
+  content=`
+   <article class="card">
+    <span class="eyebrow">ALUMNI PROFILE</span>
+    <h3>About Mariama Bah</h3>
+
+    <p>
+     UTG Computer Science graduate. I mentor final-year students
+     into technology careers and help emerging professionals
+     develop confidence, technical skills and career direction.
+    </p>
+
+    <h3 style="margin-top:18px">Professional information</h3>
+    <p><strong>Institution:</strong> University of The Gambia</p>
+    <p><strong>Qualification:</strong> Computer Science</p>
+    <p><strong>Graduation:</strong> Class of 2021</p>
+    <p><strong>Profession:</strong> Software Engineer</p>
+    <p><strong>Organisation:</strong> Andela</p>
+    <p><strong>Location:</strong> Banjul / Remote</p>
+
+    <h3 style="margin-top:18px">Skills</h3>
+    <div class="mentor-chips">
+     <span class="mentor-chip">${icon("atom")} React</span>
+     <span class="mentor-chip">${icon("briefcase-business")} Product</span>
+     <span class="mentor-chip">${icon("compass")} Career Advice</span>
+    </div>
+   </article>
+  `;
+ }
+
+ return `
+ <div class="lecturer-cover">
+  <button class="cover-back" data-view="discover" aria-label="Back">
+   ${icon("arrow-left")}
+  </button>
+
+  <div class="lecturer-cover-tools">
+   <button data-action="share" data-id="mariama" aria-label="Share profile">
+    ${icon("share")}
+   </button>
+   <button data-action="profile-menu" data-id="mariama" aria-label="More options">
+    ${icon("more-horizontal")}
+   </button>
+  </div>
+ </div>
+
+ <section class="lecturer-profile mentor-profile">
+
+  <img
+   class="lecturer-avatar"
+   src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=300"
+   alt="Illustrative Mariama Bah profile portrait"
+   loading="lazy"
+  >
+
+  <h1 class="lecturer-name">
+   Mariama Bah
+   <span class="lecturer-verified" title="Demo verified profile">✦</span>
+  </h1>
+
+  <div class="lecturer-meta">
+   ${icon("graduation-cap")}
+   <strong>UTG Alumni</strong> · Class of 2021
+  </div>
+
+  <div class="lecturer-meta">
+   ${icon("map-pin")}
+   Software Engineer at Andela · Banjul / Remote
+  </div>
+
+  <div class="lecturer-stats">
+   <div>
+    <strong>3.4k</strong>
+    <small>Followers</small>
+   </div>
+   <div>
+    <strong>156</strong>
+    <small>Posts</small>
+   </div>
+   <div>
+    <strong>48</strong>
+    <small>Mentees</small>
+   </div>
+  </div>
+
+  <div class="mentor-actions">
+   ${btn(
+    active(state.following,"mariama")?"Following ✓":"Follow",
+    "follow",
+    "mariama"
+   )}
+
+   ${btn(
+    "▣ Message",
+    "message",
+    "mariama",
+    "secondary"
+   )}
+
+   ${btn(
+    "♧ Mentor",
+    "mentor-request",
+    "mariama",
+    "mentor-outline"
+   )}
+  </div>
+
+  <div class="lecturer-about">
+   <h2>About</h2>
+
+   <p>
+    UTG Computer Science graduate. I mentor final year
+    students into tech careers.
+   </p>
+  </div>
+
+  <div class="lecturer-section">
+   <h2>Skills:</h2>
+
+   <div class="mentor-chips">
+    <span class="mentor-chip blue">
+     ${icon("atom")} React
+    </span>
+
+    <span class="mentor-chip purple">
+     ${icon("briefcase-business")} Product
+    </span>
+
+    <span class="mentor-chip green">
+     ${icon("compass")} Career Advice
+    </span>
+   </div>
+  </div>
+
+  <div class="lecturer-section">
+   <h2>Offering:</h2>
+
+   <div class="mentor-chips">
+    <span class="mentor-chip green">
+     ${icon("heart-handshake")} Mentorship
+    </span>
+
+    <span class="mentor-chip blue">
+     ${icon("briefcase-business")} Internship referrals
+    </span>
+
+    <span class="mentor-chip purple">
+     ${icon("file-text")} CV reviews
+    </span>
    </div>
   </div>
 
