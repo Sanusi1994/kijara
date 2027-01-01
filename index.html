@@ -629,6 +629,26 @@ document.addEventListener("click",e=>{
 const actionButton=e.target.closest("[data-action]");
  if(!actionButton)return;
  const action=actionButton.dataset.action,id=actionButton.dataset.id;
+  if(action==="forgot-password"){
+ notice("Password recovery will be available when account authentication is connected.");
+ return;
+}
+
+if(action==="google-signin"){
+ notice("Google sign-in requires a connected authentication service.",true);
+ return;
+}
+
+if(action==="create-account"){
+ state.verificationStep=0;
+ setView("verification");
+ return;
+}
+
+if(action==="save-settings"){
+ notice("Settings preview saved for this demo session.");
+ return;
+}
   if(action==="new-opportunity"){
   notice("Opportunity creation will be connected to the organisation publishing service.");
   return;
