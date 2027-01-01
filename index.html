@@ -1048,8 +1048,38 @@ body{background:var(--cream);font-size:14px;line-height:1.5}a:focus-visible,sele
   padding-top:35px;
  }
  .splash-dots{
-  margin-top:55px;
+  margin-top:34px;
  }
+}
+  /* KIJARA STUDENT PROFILE */
+.student-profile .lecturer-actions{
+ grid-template-columns:1fr 1fr;
+}
+
+.student-profile .lecturer-about p{
+ color:#25392e;
+ font-size:13px;
+ line-height:1.55;
+}
+
+.student-profile .lecturer-meta strong{
+ color:#14845b;
+}
+
+.student-profile .lecturer-stats{
+ margin-top:22px;
+}
+
+.student-profile .lecturer-tabs{
+ background:#fffefa;
+}
+
+.student-profile .lecturer-feed{
+ background:#fffefa;
+}
+
+.student-profile .lecturer-avatar{
+ object-position:center 30%;
 }
   </style>
 </head>
@@ -1270,8 +1300,283 @@ return `<section style="min-height:100svh;background:#FAF9F3;padding:48px 24px;t
 function privacy(){return `<div class="feature-head"><span class="eyebrow">KIJARA TRUST CENTRE</span><h1 class="page-title">Privacy &amp; trust</h1><p>Your identity, information and community deserve care.</p></div><div class="feature-content"><article class="card"><h3>Designed around trust</h3><p>KIJARA is intended to connect people and institutions while giving members clear ways to manage their participation and report harmful activity.</p></article><article class="card"><h3>Demo environment</h3><p>This version uses illustrative profiles and sample content. It does not create real accounts, authenticate identities or provide live identity verification.</p></article><article class="card"><h3>Community safety</h3><p>Use the reporting flow to preview how a member could raise a concern. The demo submission requires an available connected data service and may not be enabled.</p>${btn("Report a concern","view","report","secondary")}</article><article class="card"><h3>Identity verification</h3><p>Verification is shown as a prototype workflow. Do not submit sensitive identity documents or personal information in this demo.</p>${btn("Explore verification","view","verification")}</article>${btn("Back to welcome","view","welcome","secondary")}</div>`}
 function post(p){const comments=state.comments[p.id]||[];return `<article class="card"><div class="row"><span class="seal">${esc(p.initials)}</span><div class="grow"><strong>${esc(p.author)}</strong> <span class="verified" title="Illustrative demo profile">✦</span><div class="muted">${esc(p.time)}</div></div><button class="icon-button" data-action="share" data-id="${p.id}" aria-label="Share post">${icon("more-horizontal")}</button></div><h3 style="margin-top:12px">${esc(p.title)}</h3><p>${esc(p.text)}</p>${p.image?`<img class="post-image" src="${esc(p.image)}" alt="${esc(p.alt||"Community post image")}" loading="lazy">`:""}<div class="post-tools"><button class="${active(state.liked,p.id)?"pressed":""}" data-action="like" data-id="${p.id}" aria-pressed="${active(state.liked,p.id)}">${icon("heart")} ${p.likes+(active(state.liked,p.id)?1:0)}</button><button data-action="comment" data-id="${p.id}">${icon("message-circle")} ${comments.length}</button><button data-action="share" data-id="${p.id}">${icon("share-2")} Share</button><button data-action="save" data-id="${p.id}" aria-label="${active(state.saved,p.id)?"Unsave":"Save"} post" aria-pressed="${active(state.saved,p.id)}">${icon("bookmark")}</button></div>${comments.map(c=>`<div class="comment">${esc(c)}</div>`).join("")}${state.commentOpen===p.id?`<form class="comment-form" data-post="${p.id}"><label class="sr-only" for="comment-${p.id}">Write a comment</label><input id="comment-${p.id}" required maxlength="300" placeholder="Add a comment…"><button class="btn" type="submit">Post</button></form>`:""}</article>`}
 function opp(o){return `<article class="card"><div class="row" style="justify-content:space-between"><span class="tag gold">${esc(o.type)}</span><span class="tag">${esc(o.tag)}</span></div><h3 style="margin-top:12px">${esc(o.title)}</h3><p>${esc(o.org)} · ${esc(o.place)}</p><p>${esc(o.description)}</p><div class="actions">${btn("View details →","detail",o.id)}${btn(active(state.saved,o.id)?"Saved ✓":"Save","save",o.id,"secondary")}</div></article>`}
-function learner(){return `<div class="content"><span class="eyebrow">YOUR KIJARA JOURNEY</span><h1 class="page-title">Good morning, Mariama 🌿</h1><p class="subtitle">Find your people. Grow your future.</p><article class="card"><div class="row"><span class="avatar">MJ</span><div class="grow"><strong>Mariama Jallow</strong><div class="muted">Computer Science · Student learner</div></div><span class="tag">Demo profile</span></div><div class="stats"><div><strong>42</strong><small>Connections</small></div><div><strong>12</strong><small>Posts</small></div><div><strong>3</strong><small>Spaces</small></div><div><strong>0/3</strong><small>Verified steps</small></div></div><p>Passionate about technology for good and stronger communities.</p></article><article class="card hero-card"><span class="eyebrow">GROW TOGETHER</span><h2>Your next chapter starts here.</h2><p>Opportunities, mentors and campus life in one place.</p>${btn("Explore opportunities →","view","campus","gold")}</article>${heading("Quick actions")}<div class="quick-grid"><button data-view="discover">${icon("compass")}Discover</button><button data-view="campus">${icon("briefcase-business")}Opportunities</button><button data-view="mentor">${icon("users")}Mentors</button></div>${heading("Explore Kijara")}<div class="quick-grid"><button data-view="verification">${icon("shield-check")}Verification</button><button data-view="notifications">${icon("bell")}Notifications</button><button data-view="tracker">${icon("list-checks")}Tracker</button><button data-view="department">${icon("building-2")}Department</button><button data-view="society">${icon("sprout")}Society</button><button data-view="report">${icon("shield-alert")}Report</button></div>${heading("From your campus","campus")}${post(state.posts[0])}${heading("Saved for later","campus")}${state.saved.size?`<p class="subtitle">${state.saved.size} saved item(s) waiting for you.</p>`:empty("Nothing saved yet","Tap a bookmark to keep something close.")}${heading("My notes","campus")}${btn("Open notes →","view","campus","secondary")}</div>`}
-function personRow(p){return `<article class="card row"><span class="avatar">${esc(p.initials)}</span><div class="grow"><strong>${esc(p.name)}</strong><div class="muted">${esc(p.role)}</div></div>${btn(active(state.connected,p.id)?"Connected ✓":"Connect","connect",p.id,"secondary")}</article>`}
+function learner(){
+ const tab=state.roleTab==="Overview"?"Posts":state.roleTab;
+ const tabs=["Posts","Notes","Groups","About"];
+
+ let content="";
+
+ if(tab==="Posts"){
+  content=`
+   <article class="card">
+    <div class="row">
+     <div class="avatar">SC</div>
+     <div class="grow">
+      <strong>Sanusi Camara</strong>
+      <div class="muted">2h · Brikama Campus</div>
+     </div>
+     <button class="icon-button" data-action="profile-menu" data-id="sanusi">
+      ${icon("more-horizontal")}
+     </button>
+    </div>
+
+    <p style="font-size:13px;line-height:1.5;margin-top:12px">
+     Great session at the Innovation Hub today! Working on our AI project for campus solutions. 💻 🇲🇽
+    </p>
+
+    <img
+     class="lecturer-post-image"
+     src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=900"
+     alt="University students collaborating on a technology project"
+     loading="lazy"
+    >
+
+    <div class="lecturer-post-actions">
+     <button data-action="like" data-id="sanusi-post">
+      ${icon("heart")} ${active(state.liked,"sanusi-post")?"25":"24"}
+     </button>
+
+     <button data-action="comment" data-id="sanusi-post">
+      ${icon("message-circle")} 6
+     </button>
+
+     <button data-action="share" data-id="sanusi-post">
+      ${icon("share-2")} 3
+     </button>
+
+     <button data-action="save" data-id="sanusi-post" style="margin-left:auto">
+      ${icon("bookmark")}
+     </button>
+    </div>
+
+    ${state.commentOpen==="sanusi-post"?`
+     <form class="comment-form" data-post="sanusi-post">
+      <input placeholder="Write a comment…" required>
+      <button class="btn" type="submit">Post</button>
+     </form>
+    `:""}
+
+    ${(state.comments["sanusi-post"]||[]).map(c=>`
+     <p class="muted" style="margin-top:9px">${esc(c)}</p>
+    `).join("")}
+   </article>
+  `;
+ }
+
+ if(tab==="Notes"){
+  content=`
+   <article class="card">
+    <span class="eyebrow">STUDENT NOTES</span>
+    <h3>My learning notes</h3>
+    <p>Keep your academic ideas, project thoughts and learning reflections together.</p>
+    <button class="btn wide" data-view="notes">
+     Open my notes ${icon("arrow-right")}
+    </button>
+   </article>
+  `;
+ }
+
+ if(tab==="Groups"){
+  content=`
+   <article class="card">
+    <span class="eyebrow">CAMPUS COMMUNITY</span>
+    <h3>Groups and communities</h3>
+
+    <div class="mentor-offer">
+     ${icon("code")}
+     <div class="grow">
+      <strong>UTG Developers Community</strong>
+      <small>Programming, collaboration and technology projects.</small>
+     </div>
+     <span class="tag">Explore</span>
+    </div>
+
+    <div class="mentor-offer">
+     ${icon("brain")}
+     <div class="grow">
+      <strong>Artificial Intelligence Society</strong>
+      <small>AI learning, research and innovation.</small>
+     </div>
+     <span class="tag">Explore</span>
+    </div>
+
+    <div class="mentor-offer">
+     ${icon("users")}
+     <div class="grow">
+      <strong>Computer Science Students</strong>
+      <small>Academic support and student discussions.</small>
+     </div>
+     <span class="tag">Explore</span>
+    </div>
+   </article>
+  `;
+ }
+
+ if(tab==="About"){
+  content=`
+   <article class="card">
+    <span class="eyebrow">STUDENT PROFILE</span>
+    <h3>About Sanusi Camara</h3>
+
+    <p>
+     Building KIJARA. Interested in artificial intelligence,
+     technology, research and creating solutions for campus communities.
+    </p>
+
+    <h3 style="margin-top:18px">Education</h3>
+    <p><strong>Institution:</strong> University of The Gambia</p>
+    <p><strong>Department:</strong> Computer Science</p>
+    <p><strong>Expected class:</strong> 2028</p>
+    <p><strong>Campus:</strong> Brikama Campus</p>
+
+    <h3 style="margin-top:18px">Skills</h3>
+    <div class="mentor-chips">
+     <span class="mentor-chip blue">${icon("file-code")} JavaScript</span>
+     <span class="mentor-chip purple">${icon("palette")} UI Design</span>
+     <span class="mentor-chip green">${icon("search")} Research</span>
+    </div>
+
+    <h3 style="margin-top:18px">Looking for</h3>
+    <div class="mentor-chips">
+     <span class="mentor-chip green">${icon("briefcase-business")} Internship</span>
+     <span class="mentor-chip green">${icon("users")} Study group</span>
+    </div>
+   </article>
+  `;
+ }
+
+ return `
+ <div class="lecturer-cover">
+  <button class="cover-back" data-view="discover" aria-label="Back">
+   ${icon("arrow-left")}
+  </button>
+
+  <div class="lecturer-cover-tools">
+   <button data-action="share" data-id="sanusi" aria-label="Share profile">
+    ${icon("share")}
+   </button>
+   <button data-action="profile-menu" data-id="sanusi" aria-label="More options">
+    ${icon("more-horizontal")}
+   </button>
+  </div>
+ </div>
+
+ <section class="lecturer-profile student-profile">
+
+  <img
+   class="lecturer-avatar"
+   src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=300"
+   alt="Illustrative student profile portrait"
+   loading="lazy"
+  >
+
+  <h1 class="lecturer-name">
+   Sanusi Camara
+   <span class="lecturer-verified" title="Demo verified profile">✦</span>
+  </h1>
+
+  <div class="lecturer-meta">
+   ${icon("graduation-cap")}
+   <strong>UTG</strong> · Computer Science
+  </div>
+
+  <div class="lecturer-meta">
+   ${icon("map-pin")}
+   Class of 2028 · Brikama Campus
+  </div>
+
+  <div class="lecturer-stats">
+   <div>
+    <strong>248</strong>
+    <small>Following</small>
+   </div>
+   <div>
+    <strong>512</strong>
+    <small>Followers</small>
+   </div>
+   <div>
+    <strong>36</strong>
+    <small>Posts</small>
+   </div>
+  </div>
+
+  <div class="lecturer-actions">
+   ${btn(
+    active(state.following,"sanusi")?"Following ✓":"Follow",
+    "follow",
+    "sanusi"
+   )}
+
+   ${btn(
+    "▣ Message",
+    "message",
+    "sanusi",
+    "secondary"
+   )}
+  </div>
+
+  <div class="lecturer-about">
+   <h2>About</h2>
+
+   <p>
+    Building KIJARA. Interested in AI 🌱
+   </p>
+
+   <div class="lecturer-office">
+    ${icon("briefcase-business")}
+    <span>Open to opportunities <strong style="color:#07845A">●</strong></span>
+   </div>
+  </div>
+
+  <div class="lecturer-section">
+   <h2>Skills</h2>
+
+   <div class="mentor-chips">
+    <span class="mentor-chip blue">
+     ${icon("file-code")} JavaScript
+    </span>
+
+    <span class="mentor-chip purple">
+     ${icon("palette")} UI Design
+    </span>
+
+    <span class="mentor-chip blue">
+     ${icon("search")} Research
+    </span>
+   </div>
+  </div>
+
+  <div class="lecturer-section">
+   <h2>Looking for:</h2>
+
+   <div class="mentor-chips">
+    <span class="mentor-chip green">
+     ${icon("briefcase-business")} Internship
+    </span>
+
+    <span class="mentor-chip green">
+     ${icon("users")} Study group
+    </span>
+   </div>
+  </div>
+
+  <div class="lecturer-tabs">
+   ${tabs.map(t=>`
+    <button
+     class="${tab===t?"active":""}"
+     data-profile-tab="${t}">
+     ${t}
+    </button>
+   `).join("")}
+  </div>
+
+  <div class="lecturer-feed">
+   ${content}
+  </div>
+
+ </section>
+ `;
+}function personRow(p){return `<article class="card row"><span class="avatar">${esc(p.initials)}</span><div class="grow"><strong>${esc(p.name)}</strong><div class="muted">${esc(p.role)}</div></div>${btn(active(state.connected,p.id)?"Connected ✓":"Connect","connect",p.id,"secondary")}</article>`}
 function lecturer(){
  const p=people[0];
   const tabs=["Posts","Courses","Research","About"];
