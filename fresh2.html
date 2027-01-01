@@ -460,6 +460,7 @@ function events(){
  <button data-action="event-profile">${icon("user-round")}<span>Profile</span></button></nav>`;
 }
 const pages={reportPage,orgDashboard,privacy,institution,messages,events};
+ const hashView=location.hash.slice(1);if(pages[hashView])state.view=hashView;
 function render(){$("app").innerHTML=(pages[state.view]||reportPage)();}
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-action]");if(!b)return;
