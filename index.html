@@ -2305,7 +2305,208 @@ button{cursor:pointer}
 
     <section class="hidden" id="screen-dashboard"><div class="content"><div class="eyebrow">ORGANISATION OVERVIEW</div><h1 class="page-title">Dashboard</h1><div class="card hero-card"><h2>Good morning</h2><p class="small">Organisation management and impact overview.</p><button class="secondary">Post new opportunity</button></div><div class="grid2"><div class="stat"><strong>1,240</strong><span>Applicants</span></div><div class="stat"><strong>480</strong><span>Shortlisted</span></div><div class="stat"><strong>6.4K</strong><span>Views</span></div><div class="stat"><strong>98K+</strong><span>Students reached</span></div></div><div class="card"><h3>Analytics by country</h3><div class="item"><strong class="small">Gambia</strong><div style="height:7px;background:var(--leaf);border-radius:9px;flex:1"><div style="width:32%;height:7px;background:var(--green);border-radius:9px"></div></div><span class="small">32%</span></div><div class="item"><strong class="small">Ghana</strong><div style="height:7px;background:var(--leaf);border-radius:9px;flex:1"><div style="width:28%;height:7px;background:var(--green);border-radius:9px"></div></div><span class="small">28%</span></div><div class="item"><strong class="small">Nigeria</strong><div style="height:7px;background:var(--leaf);border-radius:9px;flex:1"><div style="width:24%;height:7px;background:var(--green);border-radius:9px"></div></div><span class="small">24%</span></div></div><div class="card"><h3>Manage scholarships</h3><p class="small muted">Create, review and manage scholarship programmes.</p></div></div></section>
 
-    <section class="hidden" id="screen-messages"><div class="content"><div class="eyebrow">PRIVATE CONVERSATIONS</div><h1 class="page-title">Messages</h1><div class="field"><input placeholder="Search conversations..."></div><div class="card"><div class="item"><img class="avatar" src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg" alt="Person"><div class="item-main"><strong>Aisha Bah</strong><small>Thanks for sharing the notes!</small></div><span class="small muted">9:41</span></div><div class="item"><img class="avatar" src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg" alt="Person"><div class="item-main"><strong>Kwame Mensah</strong><small>Let's discuss the research project.</small></div><span class="small muted">Yesterday</span></div><div class="item"><img class="avatar" src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg" alt="Person"><div class="item-main"><strong>Fatou Jallow</strong><small>Thank you for your mentorship.</small></div><span class="small muted">Monday</span></div></div><p class="small muted">Live private messaging will be connected to the Supabase messaging service in the backend integration stage.</p></div></section>
+    
+function learner(){
+    const homePosts = [
+        {
+            id:"home-knust",
+            institution:"Kwame Nkrumah University of Science & Technology",
+            initials:"K",
+            institutionMeta:"KNUST · Kumasi",
+            country:"🇬🇭 Ghana",
+            author:"Kwabena Mensah",
+            authorInitials:"KM",
+            role:"Mechanical Engineering · Year 3",
+            time:"2h",
+            text:"Our solar prototype is finally ready! ☀️ Built it with my team to power rural classrooms here in Kumasi. Proud of what African engineering can do. 💡 🇬🇭",
+            image:"https://images.pexels.com/photos/3862132/pexels-photo-3862132.jpeg",
+            alt:"Engineering students working on a solar energy project",
+            likes:248,
+            comments:36,
+            shares:18
+        },
+        {
+            id:"home-nairobi",
+            institution:"University of Nairobi",
+            initials:"UON",
+            institutionMeta:"UoN · Nairobi",
+            country:"🇰🇪 Kenya",
+            author:"Achieng Otieno",
+            authorInitials:"AO",
+            role:"Climate Researcher · PhD",
+            time:"5h",
+            text:"New findings from our field study on climate resilience in the Lake Victoria Basin 🌍 Data from 12 counties shows community-led adaptation is working. Full paper linked below.",
+            image:"https://images.pexels.com/photos/247763/pexels-photo-247763.jpeg",
+            alt:"Green landscape and wetland in East Africa",
+            likes:189,
+            comments:27,
+            shares:21
+        },
+        {
+            id:"home-uct",
+            institution:"University of Cape Town",
+            initials:"UCT",
+            institutionMeta:"UCT · Cape Town",
+            country:"🇿🇦 South Africa",
+            author:"Thandiwe Nkosi",
+            authorInitials:"TN",
+            role:"Alumna · Class of 2022",
+            time:"8h",
+            text:"What an incredible weekend at the Pan-African Hackathon 2025! 🚀 300+ innovators, 54 countries, one vision: tech for Africa's future. Cape Town, you showed up!",
+            image:"https://images.pexels.com/photos/2774556/pexels-photo-2774556.jpeg",
+            alt:"Technology conference and innovation event",
+            likes:312,
+            comments:48,
+            shares:35
+        },
+        {
+            id:"home-ucad",
+            institution:"Cheikh Anta Diop University",
+            initials:"UCAD",
+            institutionMeta:"UCAD · Dakar",
+            country:"🇸🇳 Senegal",
+            author:"Fatou Diop",
+            authorInitials:"FD",
+            role:"Étudiante · Licence 2",
+            time:"1d",
+            text:"Journée de recherche à la bibliothèque de l'UCAD 🇸🇳 Travailler sur l'histoire africaine et partager nos savoirs, c'est notre fierté.",
+            image:"https://images.pexels.com/photos/ библиотека/pexels-photo- библиотека.jpeg",
+            alt:"University library and student research",
+            likes:156,
+            comments:19,
+            shares:12
+        }
+    ];
+
+    function homePost(p){
+        const comments = state.comments[p.id] || [];
+
+        return `
+        <article class="card canva-card home-post">
+
+            <div class="home-institution-row">
+                <div class="home-institution-logo">${esc(p.initials)}</div>
+
+                <div class="grow">
+                    <strong>${esc(p.institution)}</strong>
+                    <span class="verified" title="Illustrative demo badge">✦</span>
+                    <small>${esc(p.institutionMeta)}</small>
+                </div>
+
+                <span class="home-country">${esc(p.country)}</span>
+
+                <button class="icon-button canva-button"
+                    data-action="share" data-id="${esc(p.id)}"
+                    aria-label="More post options">•••</button>
+            </div>
+
+            <div class="home-author-row">
+                <span class="avatar">${esc(p.authorInitials)}</span>
+                <div class="grow">
+                    <strong>${esc(p.author)}</strong>
+                    <small>${esc(p.role)}</small>
+                </div>
+                <span class="muted">${esc(p.time)}</span>
+            </div>
+
+            <p class="home-post-text">${esc(p.text)}</p>
+
+            <img class="home-post-image"
+                src="${esc(p.image)}"
+                alt="${esc(p.alt)}"
+                loading="lazy">
+
+            <div class="post-tools home-post-tools">
+                <button class="${active(state.liked,p.id)?"pressed":""} canva-button"
+                    data-action="like" data-id="${esc(p.id)}"
+                    aria-pressed="${active(state.liked,p.id)}">
+                    ${icon("heart")}
+                    ${p.likes+(active(state.liked,p.id)?1:0)}
+                </button>
+
+                <button class="canva-button"
+                    data-action="comment" data-id="${esc(p.id)}">
+                    ${icon("message-circle")}
+                    ${p.comments+comments.length}
+                </button>
+
+                <button class="canva-button"
+                    data-action="share" data-id="${esc(p.id)}">
+                    ${icon("share-2")}
+                    ${p.shares}
+                </button>
+
+                <button class="canva-button"
+                    data-action="save" data-id="${esc(p.id)}"
+                    aria-label="Save post">
+                    ${icon("bookmark")}
+                </button>
+            </div>
+
+            ${comments.map(c=>`<div class="comment">${esc(c)}</div>`).join("")}
+
+            ${state.commentOpen===p.id?`
+                <form class="comment-form" data-post="${esc(p.id)}">
+                    <label class="sr-only" for="comment-${esc(p.id)}">Write a comment</label>
+                    <input id="comment-${esc(p.id)}" required maxlength="300"
+                        placeholder="Add a comment…">
+                    <button class="btn canva-button" type="submit">Post</button>
+                </form>
+            `:""}
+
+        </article>`;
+    }
+
+    return `
+    <div class="home-feed">
+
+        <header class="home-brand-header">
+            <div class="home-brand">
+                <div class="home-brand-icon">${icon("graduation-cap")}</div>
+                <div>
+                    <strong>Kijara</strong>
+                    <small>Learn. Connect. Grow.</small>
+                </div>
+            </div>
+
+            <div class="home-header-actions">
+                <button class="icon-button canva-button"
+                    data-view="discover" aria-label="Search">
+                    ${icon("search")}
+                </button>
+                <button class="icon-button canva-button"
+                    data-view="notifications" aria-label="Notifications">
+                    ${icon("bell")}
+                </button>
+            </div>
+        </header>
+
+        <div class="home-feed-filters">
+            <button class="home-filter" data-view="institution">
+                ${icon("landmark")} My University
+            </button>
+
+            <button class="home-filter" data-view="discover">
+                🇬🇲 Gambia
+            </button>
+
+            <button class="home-filter active" data-view="campus">
+                🌍 Africa
+            </button>
+        </div>
+
+        <div class="home-post-list">
+            ${homePosts.map(homePost).join("")}
+        </div>
+
+        <div class="home-feed-footer">
+            You're connected to the KIJARA African community.
+        </div>
+
+    </div>`;
+}
+
+  <section class="hidden" id="screen-messages"><div class="content"><div class="eyebrow">PRIVATE CONVERSATIONS</div><h1 class="page-title">Messages</h1><div class="field"><input placeholder="Search conversations..."></div><div class="card"><div class="item"><img class="avatar" src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg" alt="Person"><div class="item-main"><strong>Aisha Bah</strong><small>Thanks for sharing the notes!</small></div><span class="small muted">9:41</span></div><div class="item"><img class="avatar" src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg" alt="Person"><div class="item-main"><strong>Kwame Mensah</strong><small>Let's discuss the research project.</small></div><span class="small muted">Yesterday</span></div><div class="item"><img class="avatar" src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg" alt="Person"><div class="item-main"><strong>Fatou Jallow</strong><small>Thank you for your mentorship.</small></div><span class="small muted">Monday</span></div></div><p class="small muted">Live private messaging will be connected to the Supabase messaging service in the backend integration stage.</p></div></section>
 
     <nav class="bottom-nav">
       <button class="active" data-go="feed"><i data-lucide="home"></i>Home</button>
