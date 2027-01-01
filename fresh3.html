@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KIJARA Fresh 3</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#FAF9F3;color:#102B4A}
+button{font-family:inherit;cursor:pointer}
+#notice{position:fixed;left:16px;right:16px;bottom:96px;z-index:99;background:#063B29;color:#fff;padding:14px 16px;border-radius:14px;text-align:center;font-size:14px;display:none}
+.content{max-width:650px;margin:auto;padding:14px 17px 130px}
+.course-top{display:flex;align-items:center;justify-content:space-between}
+.back-btn{width:42px;height:42px;border:0;background:none;color:#26364C;display:grid;place-items:center}
+.back-btn svg{width:26px;height:26px}
+.course-badge{width:48px;height:48px;border-radius:11px;background:#075638;color:#fff;display:grid;place-items:center;font-size:24px;margin-right:auto;margin-left:4px}
+.more-btn{width:44px;height:44px;border-radius:50%;border:1px solid #EAEAE5;background:#fff;color:#26364C;display:grid;place-items:center}
+.more-btn svg{width:22px;height:22px}
+.course-title{font-size:42px;margin:14px 0 0;line-height:1.05}
+.course-subtitle{font-size:27px;margin:4px 0 8px}
+.course-place{color:#33475B;font-size:14px;display:flex;align-items:center;gap:5px}
+.course-place svg{width:16px;height:16px;color:#078B59}
+.members-card{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #EAEAE5;border-radius:16px;padding:14px;margin:18px 0;box-shadow:0 4px 13px #00000008}
+.face-stack{display:flex}
+.face-stack span{width:38px;height:38px;border-radius:50%;background:#F2C49B;border:2.5px solid #fff;display:grid;place-items:center;font-size:17px;margin-left:-11px}
+.face-stack span:first-child{margin-left:0}
+.face-stack .more-faces{background:#EDF1EA;color:#4B5A68;font-size:12px;font-weight:700}
+.members-card small{display:block;color:#33475B;font-size:13px;margin-top:8px}
+.join-course{margin-left:auto;border:0;background:#078B59;color:#fff;font-weight:800;font-size:15px;padding:12px 24px;border-radius:99px;white-space:nowrap}
+.join-course.joined{background:#EAF7EF;color:#078B59}
+.course-tabs{display:flex;gap:8px;border-bottom:1px solid #EAEAE5;overflow-x:auto;scrollbar-width:none;padding-bottom:10px}
+.course-tabs button{border:0;background:none;padding:9px 15px;border-radius:99px;font-size:15px;font-weight:600;color:#64707C;white-space:nowrap}
+.course-tabs button.active{background:#078B59;color:#fff}
+.kj-course-search{display:flex;align-items:center;gap:10px;background:#EFF1EC;border-radius:13px;padding:0 14px;min-height:50px;color:#64707C;margin:16px 0}
+.kj-course-search svg{width:20px;height:20px;flex:none}
+.kj-course-search input{flex:1;border:0;background:none;outline:none;font:inherit;font-size:14px;color:#102B4A}
+.note-card{display:flex;gap:14px;background:#fff;border:1px solid #EAEAE5;border-radius:16px;padding:15px;margin-bottom:14px;box-shadow:0 4px 13px #00000008}
+.pdf-icon{width:54px;height:64px;border:1.5px solid #EAEAE5;border-radius:8px;display:grid;place-items:center;flex:none;background:#fff}
+.pdf-icon span{background:#D92D20;color:#fff;font-size:12px;font-weight:900;padding:4px 7px;border-radius:4px}
+.note-copy{flex:1;min-width:0}
+.note-copy h3{margin:2px 0 6px;font-size:16px}
+.note-copy small{color:#64707C;font-size:13px}
+.low-data{background:#EAF7EF;color:#078B59;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;margin-left:7px;white-space:nowrap}
+.uploader{display:flex;align-items:center;gap:8px;margin-top:11px;color:#64707C;font-size:12.5px}
+.uploader .avatar{width:28px;height:28px;font-size:11px}
+.avatar{border-radius:50%;background:#087B4D;color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.note-side{display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.save-note{border:0;background:none;color:#26364C;padding:2px}
+.save-note svg{width:21px;height:21px}
+.save-note.saved{color:#078B59}
+.download-note{width:40px;height:40px;border-radius:50%;border:0;background:#EAF7EF;color:#078B59;display:grid;place-items:center}
+.download-note svg{width:20px;height:20px}
+.empty-card{text-align:center;background:#fff;border:1px solid #EAEAE5;border-radius:16px;padding:28px 18px}
+.empty-card h3{margin:0 0 7px}.empty-card p{color:#64707C;font-size:13px}
+.upload-fab{position:fixed;right:18px;bottom:104px;z-index:60;display:flex;align-items:center;gap:0;border:0;background:none;padding:0}
+.upload-fab span{background:#075638;color:#fff;font-size:13px;font-weight:700;padding:9px 14px;border-radius:9px;margin-right:-8px}
+.upload-fab i{width:58px;height:58px;border-radius:50%;background:#078B59;color:#fff;display:grid;place-items:center;font-style:normal;box-shadow:0 8px 20px #078b5950}
+.upload-fab svg{width:27px;height:27px}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #EAEAE5;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:50}
+.bottom-nav button{border:0;background:none;display:grid;place-items:center;gap:3px;color:#8A949E;font-size:11px;font-weight:600;padding:6px}
+.bottom-nav svg{width:23px;height:23px}.bottom-nav button.active{color:#078B59}
+.nav-create{width:50px;height:50px;border-radius:50%;background:#078B59;color:#fff;display:grid;place-items:center;margin-top:-16px}
+.nav-create svg{width:25px;height:25px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="notice"></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const screens=[
+["welcome","Splash / Privacy"],["learner","Student / Learner"],["mentor","Alumni Mentor"],
+["campus","Campus Feed"],["institution","Institution"],["discover","Discover & Search"],
+["messages","Messages"],["events","Events"],["course","Course Community"],["society","Society"],
+["notifications","Notifications"],["tracker","Tracker"],["verification","Verification Flow"],
+["department","Department"],["employer","Employer"],["government","Government"],
+["report","Report Scam"],["dashboard","Dashboard"]];
+const state={
+ view:"course",
+ groupTab:"Posts",
+ courseTab:"Notes",
+ courseQuery:"",
+ courseJoined:false,
+ savedNotes:{},
+ courseNotes:[
+  {id:"cn1",title:"Week 5 Normalization Notes",size:"2.4 MB",downloads:312,uploader:"Aisha Bah",initials:"AB",date:"2 days ago"},
+  {id:"cn2",title:"Past Questions 2023–2025",size:"5.1 MB",downloads:189,uploader:"Modou Jallow",initials:"MJ",date:"1 week ago"},
+  {id:"cn3",title:"ER Diagrams Cheat Sheet",size:"850 KB",downloads:421,uploader:"Fatou Njie",initials:"FN",date:"3 days ago",lowData:true}
+ ]
+};
+const ICONS={
+"chevron-left":'<path d="m15 6-6 6 6 6"/>',
+"more-horizontal":'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+"map-pin":'<path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>',
+bookmark:'<path d="M6 3h12v18l-6-4.5L6 21Z"/>',
+download:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+home:'<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22v-8h6v8"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5a3.5 3.5 0 0 1 0 6.6M17.5 15.3c2 .6 3.5 2.2 4 4.7"/>',
+briefcase:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 13h18"/>',
+"user-round":'<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/>'
+};
+function icon(name){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||""}</svg>`;}
+function notice(msg){const n=$("notice");n.textContent=msg;n.style.display="block";clearTimeout(notice.t);notice.t=setTimeout(()=>n.style.display="none",2800);}
+function empty(title,text){return `<div class="empty-card"><h3>${title}</h3><p>${text}</p></div>`;}
+
+function course(){
+ const tabs=["Discussion","Notes","Assignments","Members"];
+ const notes=state.courseNotes.filter(n=>
+  n.title.toLowerCase().includes(state.courseQuery.toLowerCase())||
+  n.uploader.toLowerCase().includes(state.courseQuery.toLowerCase())
+ );
+ let content="";
+ if(state.courseTab==="Notes"){
+  content=`
+   <div class="kj-course-search">
+    ${icon("search")}
+    <input id="course-search" type="search" placeholder="Search notes..." value="${esc(state.courseQuery)}">
+   </div>
+   ${notes.length?notes.map(n=>`
+   <article class="note-card">
+    <div class="pdf-icon"><span>PDF</span></div>
+    <div class="note-copy">
+     <h3>${n.title}</h3>
+     <small>${n.size} · ${n.downloads} downloads</small>
+     ${n.lowData?`<span class="low-data">🍃 Low data</span>`:""}
+     <div class="uploader">
+      <span class="avatar">${n.initials}</span>
+      Uploaded by ${n.uploader} · ${n.date}
+     </div>
+    </div>
+    <div class="note-side">
+     <button class="save-note ${state.savedNotes[n.id]?"saved":""}" data-action="note-save" data-id="${n.id}" aria-label="Save note">${icon("bookmark")}</button>
+     <button class="download-note" data-action="note-download" data-id="${n.id}" aria-label="Download note">${icon("download")}</button>
+    </div>
+   </article>`).join(""):empty("No notes found","Try another search.")}`;
+ }else{
+  content=`<div style="margin-top:16px">${empty(state.courseTab,"This section is coming next.")}</div>`;
+ }
+ return `
+ <div class="content">
+  <div class="course-top">
+   <button class="back-btn" data-action="course-back" aria-label="Back">${icon("chevron-left")}</button>
+   <span class="course-badge">🎓</span>
+   <button class="more-btn" data-action="soon" aria-label="More options">${icon("more-horizontal")}</button>
+  </div>
+  <h1 class="course-title">CSC 301</h1>
+  <h2 class="course-subtitle">Database Systems</h2>
+  <div class="course-place">${icon("map-pin")} UTG Computer Science</div>
+  <div class="members-card">
+   <div>
+    <div class="face-stack">
+     <span>👩🏾</span><span>🧑🏾</span><span>👩🏿</span><span>🧑🏿</span><span>👨🏾</span><span>🧑🏾</span>
+     <span class="more-faces">+243</span>
+    </div>
+    <small>248 students, 1 lecturer</small>
+   </div>
+   <button class="join-course ${state.courseJoined?"joined":""}" data-action="course-join">
+    ${state.courseJoined?"✓ Joined":"Join ?"}
+   </button>
+  </div>
+  <div class="course-tabs">
+   ${tabs.map(t=>`<button class="${state.courseTab===t?"active":""}" data-action="course-tab" data-id="${t}">${t}</button>`).join("")}
+  </div>
+  ${content}
+ </div>
+ <button class="upload-fab" data-action="note-upload"><span>Upload notes</span><i>${icon("plus")}</i></button>
+ <nav class="bottom-nav">
+  <button data-action="soon">${icon("home")}<span>Home</span></button>
+  <button class="active">${icon("users")}<span>Groups</span></button>
+  <button data-action="note-upload"><span class="nav-create">${icon("plus")}</span></button>
+  <button data-action="soon">${icon("briefcase")}<span>Opportunities</span></button>
+  <button data-action="soon">${icon("user-round")}<span>Profile</span></button>
+ </nav>`;
+}
+
+const pages={course};
+function render(){$("app").innerHTML=(pages[state.view]||course)();}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-action]");if(!b)return;
+ const action=b.dataset.action,id=b.dataset.id;
+ if(action==="soon"||action==="course-back"){notice("Coming next");return;}
+ if(action==="course-tab"){state.courseTab=id;render();return;}
+ if(action==="course-join"){
+  state.courseJoined=!state.courseJoined;render();
+  notice(state.courseJoined?"Joined CSC 301":"Left CSC 301");return;
+ }
+ if(action==="note-save"){
+  state.savedNotes[id]=!state.savedNotes[id];render();
+  notice(state.savedNotes[id]?"Note saved":"Removed from saved");return;
+ }
+ if(action==="note-download"){
+  const n=state.courseNotes.find(x=>x.id===id);
+  if(n)n.downloads++;
+  render();notice("Downloading "+n.title);return;
+ }
+ if(action==="note-upload"){
+  state.courseTab="Notes";
+  state.courseNotes.unshift({
+   id:"cn"+Date.now(),title:"My Uploaded Notes",size:"1.2 MB",downloads:0,
+   uploader:"You",initials:"YO",date:"Just now",lowData:true
+  });
+  render();notice("Notes uploaded");return;
+ }
+});
+document.addEventListener("input",e=>{
+ if(e.target.id==="course-search"){
+  state.courseQuery=e.target.value;
+  const pos=e.target.selectionStart;render();
+  const input=$("course-search");input.focus();input.setSelectionRange(pos,pos);
+ }
+});
+render();
+</script>
+</body>
+</html>
