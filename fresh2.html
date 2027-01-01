@@ -97,6 +97,31 @@ button{font-family:inherit;cursor:pointer}
 .bottom-nav button.active{color:#078B59}
 .nav-create{width:50px;height:50px;border-radius:50%;background:#078B59;color:#fff;display:grid;place-items:center;margin-top:-16px;box-shadow:0 8px 18px #078b5940}
 .nav-create svg{width:25px;height:25px}
+.settings-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.settings-topbar h1{font-size:19px;margin:0;color:#075638}
+.settings-topbar span{width:42px}
+.settings-section h2{font-size:12px;letter-spacing:1.5px;color:#B07D2B;margin:22px 0 11px}
+.settings-card{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #EAEAE5;border-radius:15px;padding:14px;margin-bottom:10px;width:100%;text-align:left;color:#102B4A}
+.settings-icon{width:42px;height:42px;border-radius:50%;background:#EAF7EF;color:#078B59;display:grid;place-items:center;flex:none}
+.settings-icon svg{width:21px;height:21px}
+.settings-copy{flex:1}
+.settings-copy strong{display:block;font-size:14px}
+.settings-copy small{color:#64707C;font-size:12px}
+.settings-switch{position:relative;flex:none}
+.settings-switch input{display:none}
+.settings-switch span{display:block;width:54px;height:31px;border-radius:99px;background:#D8DDD9;transition:.2s;position:relative}
+.settings-switch span::after{content:"";position:absolute;top:3px;left:3px;width:25px;height:25px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px #00000030}
+.settings-switch input:checked+span{background:#078B59}
+.settings-switch input:checked+span::after{left:26px}
+.radio-dot{width:22px;height:22px;border-radius:50%;border:2px solid #C9D1CC;flex:none;display:grid;place-items:center}
+.settings-card.selected{border-color:#159B65;background:#F2FAF5}
+.settings-card.selected .radio-dot{border-color:#078B59}
+.settings-card.selected .radio-dot::after{content:"";width:11px;height:11px;border-radius:50%;background:#078B59}
+.lang-code{background:#EDF1EA;color:#4B5A68;font-size:11px;font-weight:800;padding:4px 8px;border-radius:7px}
+.check-mark{color:#078B59}
+.check-mark svg{width:21px;height:21px}
+.chevron{color:#8A949E}
+.chevron svg{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -111,7 +136,11 @@ const state={
  reportReason:"Fake scholarship asking for money",
  reportDetails:"",
  blockUser:true,
- orgTab:"Overview"
+ orgTab:"Overview",
+ phoneVisible:true,
+ profileVisibility:"Institution",
+ opportunityAlerts:true,
+ language:"English"
 };
 
 const ICONS={
@@ -132,7 +161,16 @@ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.
 chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
 home:'<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22v-8h6v8"/>',
 award:'<circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/>',
-plus:'<path d="M12 5v14M5 12h14"/>'
+plus:'<path d="M12 5v14M5 12h14"/>',
+smartphone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/>',
+eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+landmark:'<path d="M3 21h18M4 18h16M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 3 3 8h18Z"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',
+"message-circle":'<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/>',
+check:'<path d="m4 12.5 5 5L20 6.5"/>',
+"chevron-right":'<path d="m9 6 6 6-6 6"/>',
+compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/>',
+briefcase:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 13h18"/>'
 };
 function icon(name){
  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||""}</svg>`;
@@ -167,19 +205,14 @@ function reportPage(){
   </div>
   <div class="warning-card">
    <span class="warning-icon">${icon("shield-alert")}</span>
-   <div>
-    <strong>Unverified Scholarship Post</strong>
-    <p>This post has not been verified by Kijara. Be cautious before you apply or share any payment information.</p>
-   </div>
+   <div><strong>Unverified Scholarship Post</strong>
+   <p>This post has not been verified by Kijara. Be cautious before you apply or share any payment information.</p></div>
    <span class="flagged">● Flagged</span>
   </div>
   <div class="reported-post">
    <div class="post-thumb">🎓<br>FULLY FUNDED SCHOLARSHIP 2025</div>
-   <div>
-    <h2>Fully Funded Mastercard Foundation Scholarship 2025</h2>
-    <small>Mastercard Foundation ?</small>
-    <small>Posted 2h ago · Abuja, Nigeria</small>
-   </div>
+   <div><h2>Fully Funded Mastercard Foundation Scholarship 2025</h2>
+   <small>Mastercard Foundation ?</small><small>Posted 2h ago · Abuja, Nigeria</small></div>
    <span class="unverified">Unverified</span>
   </div>
   <h2 class="report-question">Why are you reporting this?</h2>
@@ -234,11 +267,8 @@ function orgDashboard(){
   </div>
   <div class="org-card">
    <span class="org-logo">🔴🟠</span>
-   <div>
-    <h2>Mastercard Foundation</h2>
-    <small>Education · Pan-African</small>
-    <span class="verified-badge">✓ Verified Organization</span>
-   </div>
+   <div><h2>Mastercard Foundation</h2><small>Education · Pan-African</small>
+   <span class="verified-badge">✓ Verified Organization</span></div>
   </div>
   <div class="org-stats">
    <div class="org-stat">${icon("file-text")}<strong>12</strong><small>Active Posts</small></div>
@@ -269,11 +299,84 @@ function orgDashboard(){
   <button data-action="org-all">${icon("users")}<span>Groups</span></button>
   <button data-action="org-post"><span class="nav-create">${icon("plus")}</span></button>
   <button class="active">${icon("award")}<span>Opportunities</span></button>
-  <button data-action="org-all">${icon("user-round")}<span>Profile</span></button>
+  <button data-action="org-profile">${icon("user-round")}<span>Profile</span></button>
  </nav>`;
 }
 
-const pages={reportPage,orgDashboard};
+function privacy(){
+ const visibility=[
+  {value:"Institution",description:"Visible to members of your institution",icon:"landmark"},
+  {value:"Africa",description:"Visible to verified users across Africa",icon:"globe"},
+  {value:"Public",description:"Anyone can discover your profile",icon:"globe"}
+ ];
+ const languages=[
+  {value:"English",code:"EN"},
+  {value:"Français",code:"FR"},
+  {value:"العربية",code:"AR"},
+  {value:"Português",code:"PT"}
+ ];
+ return `
+ <div class="content kijara-settings" style="padding-bottom:110px">
+  <div class="settings-topbar">
+   <button class="icon-button" data-action="settings-back" aria-label="Back">${icon("arrow-left")}</button>
+   <h1>Settings and Privacy</h1><span></span>
+  </div>
+  <section class="settings-section">
+   <h2>PRIVACY</h2>
+   <article class="settings-card">
+    <div class="settings-icon">${icon("smartphone")}</div>
+    <div class="settings-copy"><strong>Who can see my phone number</strong><small>Control who views your contact</small></div>
+    <label class="settings-switch"><input type="checkbox" id="phone-visibility" ${state.phoneVisible?"checked":""}><span></span></label>
+   </article>
+   <article class="settings-card settings-profile-visibility">
+    <div class="settings-icon">${icon("eye")}</div>
+    <div class="settings-copy"><strong>Profile Visibility</strong><small>Choose who can see your profile</small></div>
+    <span class="check-mark">${icon("check")}</span>
+   </article>
+   ${visibility.map(v=>`
+   <button class="settings-card ${state.profileVisibility===v.value?"selected":""}" data-action="settings-visibility" data-id="${v.value}">
+    <div class="settings-icon">${icon(v.icon)}</div>
+    <div class="settings-copy"><strong>${v.value}</strong><small>${v.description}</small></div>
+    <span class="radio-dot"></span>
+   </button>`).join("")}
+  </section>
+  <section class="settings-section">
+   <h2>MESSAGE PERMISSIONS</h2>
+   <button class="settings-card" data-action="settings-messages">
+    <div class="settings-icon">${icon("message-circle")}</div>
+    <div class="settings-copy"><strong>Who can message me</strong><small>Everyone · Institution · Connections</small></div>
+    <span class="chevron">${icon("chevron-right")}</span>
+   </button>
+  </section>
+  <section class="settings-section">
+   <h2>NOTIFICATIONS</h2>
+   <article class="settings-card">
+    <div class="settings-icon">${icon("bell")}</div>
+    <div class="settings-copy"><strong>Opportunity alerts</strong><small>Scholarships, jobs & events</small></div>
+    <label class="settings-switch"><input type="checkbox" id="opportunity-alerts" ${state.opportunityAlerts?"checked":""}><span></span></label>
+   </article>
+  </section>
+  <section class="settings-section">
+   <h2>LANGUAGE</h2>
+   ${languages.map(l=>`
+   <button class="settings-card ${state.language===l.value?"selected":""}" data-action="settings-language" data-id="${l.value}">
+    <span class="radio-dot"></span>
+    <div class="settings-copy"><strong>${l.value}</strong></div>
+    <span class="lang-code">${l.code}</span>
+    ${state.language===l.value?`<span class="check-mark">${icon("check")}</span>`:""}
+   </button>`).join("")}
+  </section>
+ </div>
+ <nav class="bottom-nav">
+  <button data-action="settings-back">${icon("home")}<span>Home</span></button>
+  <button data-action="settings-soon">${icon("compass")}<span>Explore</span></button>
+  <button data-action="settings-soon"><span class="nav-create">${icon("plus")}</span></button>
+  <button data-action="settings-soon">${icon("briefcase")}<span>Opportunities</span></button>
+  <button class="active">${icon("user-round")}<span>Profile</span></button>
+ </nav>`;
+}
+
+const pages={reportPage,orgDashboard,privacy};
 function render(){
  const page=pages[state.view]||reportPage;
  $("app").innerHTML=page();
@@ -299,13 +402,28 @@ document.addEventListener("click",e=>{
   return;
  }
  if(action==="org-back"){setView("reportPage");return;}
+ if(action==="org-profile"){setView("privacy");return;}
  if(action==="org-tab"){state.orgTab=id;render();return;}
  if(action==="org-bell"||action==="org-all"||action==="org-post"){notice("Coming next");return;}
+ if(action==="settings-back"){setView("orgDashboard");return;}
+ if(action==="settings-visibility"){state.profileVisibility=id;render();return;}
+ if(action==="settings-language"){state.language=id;render();notice("Language: "+id);return;}
+ if(action==="settings-messages"||action==="settings-soon"){notice("Coming next");return;}
 });
 document.addEventListener("input",e=>{
  if(e.target.id==="report-details"){
   state.reportDetails=e.target.value;
   $("report-count").textContent=e.target.value.length;
+ }
+});
+document.addEventListener("change",e=>{
+ if(e.target.id==="phone-visibility"){
+  state.phoneVisible=e.target.checked;
+  notice(state.phoneVisible?"Phone number visible":"Phone number hidden");
+ }
+ if(e.target.id==="opportunity-alerts"){
+  state.opportunityAlerts=e.target.checked;
+  notice(state.opportunityAlerts?"Opportunity alerts on":"Opportunity alerts off");
  }
 });
 render();
