@@ -332,8 +332,7 @@ function setView(view){
  render();
  window.scrollTo(0,0);
 }
-window.addEventListener("popstate",e=>{if(e.state&&pages[e.state.view]){state.view=e.state.view;state.externalFile=e.state.externalFile||state.externalFile;state.externalTitle=e.state.externalTitle||state.externalTitle;window._fromHistory=true;render();window.scrollTo(0,0);window._fromHistory=false;}});
- function header(){
+window.addEventListener("popstate",e=>{if(e.state&&pages[e.state.view]){state.view=e.state.view;state.externalFile=e.state.externalFile||state.externalFile;state.externalTitle=e.state.externalTitle||state.externalTitle;try{localStorage.setItem("kijaraPage",JSON.stringify({view:state.view,externalFile:state.externalFile,externalTitle:state.externalTitle}));}catch(err){}render();window.scrollTo(0,0);}}); function header(){
  return `<header class="phone-header kijara-feed-header">
   <div class="brand"><span class="brand-mark">K</span>Kijara</div>
   <div class="header-tools">
