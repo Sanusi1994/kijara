@@ -327,11 +327,13 @@ function notice(msg,isError){
 }
 function setView(view){
  state.view=view;
+  if(!window._fromHistory)history.pushState({view:state.view,externalFile:state.externalFile,externalTitle:state.externalTitle},"");
   try{localStorage.setItem("kijaraPage",JSON.stringify({view:state.view,externalFile:state.externalFile,externalTitle:state.externalTitle}));}catch(e){}
  render();
  window.scrollTo(0,0);
 }
-function header(){
+window.addEventListener("popstate",e=>{if(e.state&&pages[e.state.view]){state.view=e.state.view;state.externalFile=e.state.externalFile||state.externalFile;state.externalTitle=e.state.externalTitle||state.externalTitle;window._fromHistory=true;render();window.scrollTo(0,0);window._fromHistory=false;}});
+ function header(){
  return `<header class="phone-header kijara-feed-header">
   <div class="brand"><span class="brand-mark">K</span>Kijara</div>
   <div class="header-tools">
@@ -699,6 +701,7 @@ function profile(){return placeholder("Profile","profile");}
 
 const pages={welcome,locationSetup,verification,auth,home,discover,notifications,tracker,profile,external};
  try{const saved=JSON.parse(localStorage.getItem("kijaraPage")||"null");if(saved&&pages[saved.view]){state.view=saved.view;state.externalFile=saved.externalFile||state.externalFile;state.externalTitle=saved.externalTitle||state.externalTitle;}}catch(e){}
+ history.replaceState({view:state.view,externalFile:state.externalFile,externalTitle:state.externalTitle},"");
 function render(){
  const page=pages[state.view]||welcome;
  $("app").innerHTML=page();
