@@ -638,6 +638,7 @@ function tracker(){
    <h2>All Kijara Screens</h2>
    <p>Everything joined in one place.</p>
 
+   <input id="menu-search" placeholder="🔍 Search screens..." oninput="const q=this.value.toLowerCase();document.querySelectorAll('.menu-grid').forEach(g=>{let any=false;g.querySelectorAll('button').forEach(b=>{const show=b.textContent.toLowerCase().includes(q);b.style.display=show?'':'none';if(show)any=true});g.style.display=any?'':'none';if(g.previousElementSibling&&g.previousElementSibling.tagName==='H3')g.previousElementSibling.style.display=any?'':'none'})" style="width:100%;padding:12px 14px;margin:10px 0 4px;border-radius:12px;border:1px solid #ddd;font-size:16px;box-sizing:border-box">
    <h3>HOME</h3>
 <div class="menu-grid">
  ${own("home","🏠 Home Feed","Posts from your community")}
