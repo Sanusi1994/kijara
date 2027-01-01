@@ -9,32 +9,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
-<style>
-:root{--forest:#053b2b;--deep:#032c20;--green:#086744;--leaf:#e9f2e5;--gold:#c5a458;--cream:#f8f7ee;--paper:#fffefa;--ink:#173b2b;--muted:#718477;--line:#dce7d9}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--forest);color:var(--ink);font-family:"DM Sans",sans-serif}button,input,select,textarea{font-family:"DM Sans",sans-serif;font-size:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button{border:0}[hidden]{display:none!important}
-.stage{min-height:100vh;padding:24px 22px 54px;position:relative;overflow:hidden;background:radial-gradient(circle at 88% 85%,#18553c 0,transparent 27%),radial-gradient(circle at 7% 25%,#104933 0,transparent 28%),var(--forest)}
-.stage:before,.stage:after{content:"";position:fixed;pointer-events:none;width:230px;height:470px;right:-95px;bottom:-100px;background:#b6a76616;clip-path:ellipse(20% 50%);transform:rotate(-37deg)}.stage:after{right:auto;left:-110px;bottom:15%;transform:rotate(38deg);background:#a4bd8715}
-.masthead{text-align:center;color:var(--gold);position:relative;z-index:1;margin-bottom:18px}.masthead strong{display:block;font:700 32px "Playfair Display",serif;letter-spacing:3px;line-height:1}.masthead span{display:block;color:#e8e8ce;font-size:11px;margin:5px 0 2px}.masthead small{display:block;font-size:7px;letter-spacing:2px;font-weight:800}
-.screen-picker{max-width:900px;margin:0 auto 22px;display:flex;justify-content:center;flex-wrap:wrap;gap:7px;position:relative;z-index:2}.screen-picker button{background:#ffffff16;color:#e8f1e5;border:1px solid #ffffff2b;border-radius:30px;padding:8px 12px;font-size:11px;font-weight:800}.screen-picker button.active{background:var(--gold);color:var(--deep);border-color:var(--gold)}
-.phone{width:min(100%,420px);min-height:760px;margin:auto;background:var(--cream);border:7px solid #e8e4d5;border-radius:39px;box-shadow:0 30px 85px #001b145c,0 0 0 2px #667c66;overflow:hidden;position:relative;z-index:1}.phone:before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:90px;height:17px;border-radius:0 0 14px 14px;background:#13251f;z-index:10}.phone-inner{min-height:746px;padding-bottom:75px}.phone-header{height:61px;padding:23px 17px 8px;display:flex;align-items:center;justify-content:space-between;background:var(--paper);border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:5px;color:var(--forest);font:700 21px "Playfair Display",serif}.brand-mark{width:21px;height:21px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;background:var(--forest);color:var(--gold);font-size:15px;font-style:italic}.header-tools{display:flex;gap:6px}.icon-button{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--leaf);color:var(--forest)}svg{width:16px;height:16px}.icon-button svg{width:15px;height:15px}
-.content{padding:16px}.eyebrow{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#9a7e3b;font-weight:800}.page-title{font-size:25px;letter-spacing:-1.1px;line-height:1.1;margin:4px 0 5px;color:var(--forest)}.subtitle{font-size:10px;color:var(--muted);line-height:1.45;margin:0 0 16px}.section-heading{display:flex;align-items:center;justify-content:space-between;margin:19px 0 9px}.section-heading h2{font-size:13px;margin:0}.text-button{color:var(--green);background:none;font-size:10px;font-weight:800;padding:4px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:13px;margin-bottom:9px;box-shadow:0 4px 14px #113d270a}.card h3{font-size:12px;margin:0 0 5px}.card p{font-size:10px;line-height:1.5;margin:5px 0;color:#546e5e}.row{display:flex;align-items:center;gap:9px}.grow{flex:1;min-width:0}.muted{color:var(--muted);font-size:9px}.avatar,.seal{width:35px;height:35px;border-radius:50%;background:#dfeadb;color:var(--forest);display:grid;place-items:center;font-size:11px;font-weight:800;flex:none;border:2px solid white}.seal{background:var(--forest);color:var(--gold);border-color:#d1b86f;font-family:"Playfair Display",serif}.verified{color:#438f9c;font-size:11px}.tag{display:inline-block;padding:4px 7px;background:var(--leaf);border-radius:20px;color:var(--green);font-size:8px;font-weight:800}.tag.gold{background:#f7edd0;color:#906c21}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.btn{background:var(--green);color:white;border-radius:8px;padding:8px 11px;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:5px}.btn.secondary{background:white;border:1px solid #b6d2bb;color:var(--green)}.btn.gold{background:var(--gold);color:var(--deep)}.btn svg{width:13px;height:13px}.wide{width:100%}.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}.stats div{text-align:center;border-right:1px solid var(--line)}.stats div:last-child{border:0}.stats strong{display:block;font-size:15px;color:var(--forest)}.stats small{font-size:8px;color:var(--muted)}
-.hero-card{background:linear-gradient(125deg,#06422e,#0a6845);color:white;position:relative;overflow:hidden}.hero-card:after{content:"";position:absolute;width:110px;height:210px;right:-43px;bottom:-94px;background:#b9ab6860;clip-path:ellipse(20% 50%);transform:rotate(-35deg)}.hero-card h2{font:700 20px "Playfair Display",serif;margin:6px 0}.hero-card p{color:#e5f2e6}.hero-card .btn{position:relative;z-index:1}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.quick-grid button{padding:11px 5px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--forest);font-size:9px;font-weight:800;display:grid;justify-items:center;gap:6px}.quick-grid svg{color:var(--green);width:19px;height:19px}
-.post-image,.cover-image{display:block;width:100%;height:137px;object-fit:cover;border-radius:10px;margin:9px 0}.post-tools{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:8px;margin-top:9px}.post-tools button{background:none;color:#617768;display:inline-flex;align-items:center;gap:3px;font-size:9px;padding:2px}.post-tools button.pressed{color:#b96a55}.post-tools button:last-child{margin-left:auto}.post-tools svg{width:14px;height:14px}.comment{padding:7px;background:var(--leaf);border-radius:8px;font-size:9px;margin-top:6px}.comment-form{display:flex;gap:5px;margin-top:8px}.comment-form input{min-width:0;flex:1}.comment-form .btn{padding:7px}
-.tabs{display:flex;gap:4px;overflow:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:12px 0}.tabs button{white-space:nowrap;background:none;color:var(--muted);padding:9px 8px;font-size:9px;font-weight:800;border-bottom:2px solid transparent}.tabs button.active{color:var(--green);border-color:var(--green)}.chips{display:flex;flex-wrap:wrap;gap:5px;margin:11px 0}.chips button{background:#edf4e8;border:1px solid #d4e4cf;color:#386348;border-radius:20px;padding:6px 9px;font-size:9px;font-weight:700}.chips button.active{background:var(--green);color:white}.search-field{position:relative;display:block}.search-field svg{position:absolute;left:12px;top:11px;color:var(--muted)}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:white;color:var(--ink);font-size:11px}textarea{min-height:74px;resize:vertical}.search-field input{padding-left:35px;border-radius:22px}.label{display:block;font-size:10px;font-weight:800;margin:12px 0 5px}.mini-list{display:grid;gap:7px}.mini-list .card{margin:0}.country-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.country-grid button{background:white;border:1px solid var(--line);border-radius:11px;padding:9px;text-align:left;font-size:10px;color:var(--forest);font-weight:800}.country-grid small{display:block;color:var(--muted);font-weight:400;font-size:8px}
-.profile-cover{height:150px;position:relative;background:linear-gradient(90deg,#0b4531aa,#0c55335a),url("https://images.pexels.com/photos/32546593/pexels-photo-32546593.jpeg?auto=compress&cs=tinysrgb&w=800&h=350&fit=crop") center/cover}.profile-cover.mentor{background:linear-gradient(90deg,#073a2a99,#07513655),url("https://images.pexels.com/photos/6146973/pexels-photo-6146973.jpeg?auto=compress&cs=tinysrgb&w=800&h=350&fit=crop") center/cover}.profile-cover.knust{background:linear-gradient(90deg,#073a2a88,#07513644),url("https://images.pexels.com/photos/37469055/pexels-photo-37469055.jpeg?auto=compress&cs=tinysrgb&w=800&h=350&fit=crop") center/cover}.cover-back{position:absolute;top:12px;left:12px;background:#fffefaeb;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;color:var(--forest)}.profile-body{margin:-27px 13px 0;position:relative;background:white;border:1px solid var(--line);border-radius:14px;padding:12px}.profile-body>.seal,.profile-body>.avatar{width:52px;height:52px;margin-top:-32px;margin-bottom:7px;box-shadow:0 2px 9px #123c2833}.profile-body h1{font-size:17px;line-height:1.18;margin:3px 0}.profile-body p{font-size:10px;color:var(--muted);line-height:1.5;margin:6px 0}.institution-tabs{margin:14px 13px}.institution-content{padding:0 13px 12px}
-.bottom-nav{position:absolute;bottom:0;left:0;right:0;height:67px;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:5;padding:7px 4px 10px}.bottom-nav button{background:none;color:#829287;min-width:55px;font-size:8px;font-weight:800;display:grid;justify-items:center;align-content:center;gap:3px}.bottom-nav button.active{color:var(--green)}.bottom-nav svg{width:18px;height:18px}.empty{text-align:center;padding:25px 15px;color:var(--muted)}.empty svg{width:25px;height:25px;color:var(--green)}.empty h3{margin:7px 0 3px;color:var(--ink)}.status{font-size:10px;color:var(--green);font-weight:700;margin:0 16px}.status:not(:empty){padding:9px;background:var(--leaf);border-radius:9px;margin-top:8px}.status.error{background:#fae9e4;color:#9b4138}.skeleton{height:72px;border-radius:12px;margin:10px 0;background:linear-gradient(100deg,#e6ede2 20%,#fff 45%,#e6ede2 75%);background-size:200% 100%;animation:shine 1.1s infinite}@keyframes shine{to{background-position-x:-200%}}
-.welcome-screen{background:radial-gradient(circle at 20% 75%,#1c5d3e,transparent 40%),var(--deep);min-height:746px;color:#f8f2db;padding:85px 24px 90px;position:relative;overflow:hidden;text-align:center}.welcome-screen:after{content:"";position:absolute;width:170px;height:330px;right:-85px;bottom:-75px;background:#a6ad7038;clip-path:ellipse(20% 50%);transform:rotate(-40deg)}.welcome-emblem{width:95px;height:95px;display:grid;place-items:center;margin:10px auto 15px;border:1px solid var(--gold);border-radius:27px;color:var(--gold);font:italic 70px "Playfair Display",serif;box-shadow:inset 0 0 0 7px #0c4b34,0 15px 30px #001a1766}.welcome-screen h1{font:700 41px "Playfair Display",serif;color:var(--gold);margin:0}.welcome-screen .motto{font:600 13px "Playfair Display",serif;margin:4px 0}.welcome-screen .origin{font-size:8px;letter-spacing:2px;color:var(--gold);font-weight:800}.welcome-panel{background:var(--paper);color:var(--ink);border-radius:19px;padding:15px;text-align:left;margin-top:32px;position:relative;z-index:1}.welcome-panel h2{font-size:17px;margin:0 0 5px}.welcome-panel p{font-size:10px;line-height:1.5;color:var(--muted)}.welcome-panel .btn{margin-top:8px}.privacy-note{background:#edf4e7;border-left:3px solid var(--gold);padding:9px;border-radius:7px;font-size:9px;line-height:1.5;margin-top:11px}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.feature-head{background:linear-gradient(135deg,#063e2b,#086747);color:white;padding:20px 16px 18px;border-radius:0 0 22px 22px}.feature-head h1{color:white;margin:8px 0 4px}.feature-head p{color:#dbeade;margin:0;font-size:10px}.feature-head .eyebrow{color:#d5b86d}.back-light{background:#ffffff25;color:white;border-radius:50%;width:29px;height:29px;display:grid;place-items:center}.feature-head:after{content:'❧';float:right;font:45px Georgia;color:#d2ba7333;margin-top:-55px}.feature-content{padding:15px}.notification{display:flex;gap:9px;align-items:flex-start}.notification.unread{border-left:3px solid var(--gold)}.notification .icon-tile{width:32px;height:32px;flex:none;border-radius:10px;background:var(--leaf);display:grid;place-items:center;color:var(--green)}.progress-track{height:7px;border-radius:9px;background:#e1eadc;overflow:hidden;margin:10px 0}.progress-track span{display:block;height:100%;background:var(--green);border-radius:9px}.step-dots{display:flex;gap:5px;margin:14px 0}.step-dots span{flex:1;height:5px;border-radius:9px;background:#dce7d9}.step-dots span.done{background:var(--gold)}.choice{display:flex;align-items:center;gap:11px;width:100%;padding:13px;margin:8px 0;text-align:left;background:white;border:1px solid var(--line);border-radius:13px;color:var(--ink)}.choice.selected{border:2px solid var(--green);background:#eff7ec}.choice svg{color:var(--green)}.choice strong{font-size:11px}.choice small{font-size:9px;color:var(--muted);display:block}.mini-chart{height:76px;display:flex;align-items:end;gap:10px;border-bottom:1px solid var(--line);padding:0 5px}.mini-chart span{flex:1;background:linear-gradient(var(--green),#a5c59b);border-radius:5px 5px 0 0}.danger{background:#fff2eb;border-color:#efc9b7}.dashboard-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.dashboard-grid .card{margin:0}.dashboard-grid strong{font-size:19px;color:var(--forest)}
-@media(max-width:520px){.stage{padding:0;background:var(--forest)}.masthead,.screen-picker{display:none}.phone{width:100%;max-width:420px;min-height:100vh;border:0;border-radius:0;box-shadow:none}.phone:before{display:none}.phone-inner{min-height:100vh}.bottom-nav{position:fixed;left:50%;right:auto;transform:translateX(-50%);width:min(100%,420px)}}
-:root{--forest:#103c2d;--deep:#092c21;--green:#126b49;--leaf:#eaf3e9;--gold:#c6a45d;--cream:#f7f8f3;--paper:#fff;--ink:#183a2e;--muted:#60776b;--line:#dce8df}
-body{background:var(--cream);font-size:14px;line-height:1.5}a:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button{transition:background .18s,color .18s,box-shadow .18s,transform .18s}button:not(:disabled):hover{transform:translateY(-1px)}button:not(:disabled):active{transform:translateY(1px)}
-.stage{min-height:100vh;max-width:1600px;margin:auto;padding:0;background:var(--cream);display:grid;grid-template-columns:228px minmax(0,1fr);grid-template-rows:auto 1fr;overflow:visible}.stage:before,.stage:after,.phone:before{display:none}.masthead{grid-column:1;grid-row:1;text-align:left;background:var(--deep);padding:34px 24px 22px;margin:0}.masthead strong{font-size:30px;letter-spacing:.5px}.masthead span{font-size:12px;margin-top:8px}.masthead small{font-size:9px;letter-spacing:1.2px;margin-top:8px;line-height:1.5}.screen-picker{grid-column:1;grid-row:2;position:sticky;top:0;align-self:start;width:100%;max-width:none;min-height:calc(100vh - 130px);margin:0;padding:18px 12px 32px;background:var(--deep);display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:3px;max-height:100vh;overflow:auto}.screen-picker button{text-align:left;font-size:12px;padding:11px 14px;border-radius:10px;background:transparent;border-color:transparent;color:#d8e7dc;font-weight:600}.screen-picker button:hover{background:#ffffff16}.screen-picker button.active{background:#dbebd9;color:var(--deep);border-color:#dbebd9;font-weight:800}
-.phone{grid-column:2;grid-row:1/3;width:100%;max-width:none;min-height:100vh;margin:0;border:0;border-radius:0;box-shadow:none;background:var(--cream);overflow:visible}.phone-inner{min-height:100vh;padding-bottom:90px}.phone-header{height:76px;padding:14px clamp(22px,4vw,64px);background:#fff;position:sticky;top:0;z-index:8;box-shadow:0 1px 0 var(--line)}.brand{font-size:26px;gap:10px}.brand-mark{width:30px;height:30px;font-size:20px}.header-tools{gap:10px}.icon-button{width:36px;height:36px}.icon-button svg{width:18px;height:18px}.content,.feature-content{width:min(100%,1000px);margin:0 auto;padding:32px clamp(20px,4vw,52px) 48px}.eyebrow{font-size:11px;letter-spacing:1.5px}.page-title{font-size:clamp(30px,3.2vw,42px);letter-spacing:-1.4px;line-height:1.17;margin:8px 0}.subtitle{font-size:14px;line-height:1.55;margin-bottom:24px}.section-heading{margin:30px 0 14px}.section-heading h2{font-size:18px;letter-spacing:-.3px}.text-button{font-size:12px;padding:7px}.card{border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:0 5px 22px #143d2510}.card h3{font-size:16px;line-height:1.35}.card p{font-size:13px;line-height:1.6;margin:8px 0;color:#526b5d}.row{gap:12px}.muted{font-size:11px}.avatar,.seal{width:42px;height:42px;font-size:12px}.tag{font-size:10px;padding:5px 9px}.verified{font-size:14px}.btn{font-size:12px;padding:10px 15px;border-radius:10px;min-height:38px}.btn:hover{background:#095537;box-shadow:0 5px 14px #126b4929}.btn.secondary:hover{background:var(--leaf)}.btn.gold:hover{background:#dcb976}.btn svg{width:15px;height:15px}.actions{gap:8px;margin-top:16px}.stats{margin:18px 0;padding:15px 0}.stats strong{font-size:20px}.stats small{font-size:10px}.hero-card{padding:28px;background:linear-gradient(125deg,#0b3b2b,#126849)}.hero-card h2{font-size:28px}.hero-card p{color:#e5f2e6}.quick-grid{gap:10px}.quick-grid button{min-height:92px;padding:16px 8px;font-size:12px;border-radius:14px;box-shadow:0 3px 12px #143d2508}.quick-grid button:hover,.country-grid button:hover,.choice:hover{border-color:#9bc4a6;background:#f3f9f1}.quick-grid svg{width:24px;height:24px}.post-image,.cover-image{height:220px;border-radius:12px;margin:14px 0}.post-tools{gap:18px;margin-top:16px;padding-top:12px}.post-tools button{font-size:12px;gap:6px}.post-tools svg{width:17px;height:17px}.comment{font-size:12px;padding:10px}.tabs{gap:10px;margin:20px 0 22px}.tabs button{font-size:12px;padding:12px 10px}.chips{gap:8px;margin:15px 0}.chips button{font-size:11px;padding:8px 12px}.label{font-size:12px;margin:16px 0 7px}input,textarea,select{font-size:14px;padding:12px 14px;border-radius:10px}textarea{min-height:110px}.search-field input{padding-left:40px;border-radius:12px}.search-field svg{top:14px}.country-grid{gap:10px}.country-grid button{padding:16px;font-size:13px}.country-grid small{font-size:11px;margin-top:4px}.mini-list{gap:10px}.profile-cover{height:230px}.cover-back{width:38px;height:38px;top:20px;left:24px}.profile-body{width:min(calc(100% - 48px),900px);margin:-48px auto 0;padding:24px;border-radius:18px;box-shadow:0 15px 40px #163d2418}.profile-body>.seal,.profile-body>.avatar{width:64px;height:64px;margin-top:-51px}.profile-body h1{font-size:clamp(22px,3vw,32px)}.profile-body p{font-size:13px}.institution-tabs,.institution-content{width:min(calc(100% - 48px),900px);margin-left:auto;margin-right:auto}.institution-content{padding:0 0 48px}.bottom-nav{height:70px;position:fixed;bottom:0;left:228px;right:0;border-top:1px solid var(--line);box-shadow:0 -8px 30px #123c2112;justify-content:center;gap:clamp(15px,4vw,70px);padding:8px 12px;z-index:9}.bottom-nav button{min-width:62px;font-size:10px;gap:4px}.bottom-nav svg{width:20px;height:20px}.empty{padding:34px 18px}.empty svg{width:30px;height:30px}.status{position:fixed;bottom:84px;right:24px;z-index:20;max-width:330px;font-size:13px;box-shadow:0 8px 25px #0a321c1c}.welcome-screen{min-height:calc(100vh - 90px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 24px 90px}.welcome-emblem{width:104px;height:104px}.welcome-screen h1{font-size:52px}.welcome-screen .motto{font-size:17px}.welcome-screen .origin{font-size:10px}.welcome-panel{width:min(100%,470px);padding:28px;margin-top:32px;box-shadow:0 20px 60px #001a1766}.welcome-panel h2{font-size:23px}.welcome-panel p{font-size:13px}.privacy-note{font-size:12px;padding:12px}.feature-head{padding:28px clamp(20px,4vw,52px);border-radius:0 0 24px 24px}.feature-head .page-title{font-size:clamp(30px,3vw,42px)}.feature-head p{font-size:13px}.back-light{width:38px;height:38px;margin-bottom:16px}.notification{gap:14px}.notification .icon-tile{width:40px;height:40px}.choice{padding:16px}.choice strong{font-size:14px}.choice small{font-size:12px}.dashboard-grid{gap:12px}.dashboard-grid strong{font-size:28px}.mini-chart{height:110px}
-@media(min-width:1100px){.content:has(.quick-grid),.content:has(.country-grid){max-width:1000px}.quick-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:800px){.stage{display:block;padding:0}.masthead,.screen-picker{display:none}.phone{width:100%;min-height:100vh}.phone-inner{min-height:100vh}.bottom-nav{left:0;right:0;width:100%;transform:none;gap:0;justify-content:space-around}.content,.feature-content{padding:24px 18px 40px}.phone-header{height:64px;padding:10px 18px}.brand{font-size:22px}.profile-cover{height:170px}.profile-body{width:calc(100% - 28px);padding:18px}.institution-tabs,.institution-content{width:calc(100% - 28px)}.post-image{height:180px}.feature-head{padding:22px 18px}.welcome-screen{min-height:100vh}.status{right:12px;left:12px;bottom:82px;max-width:none}}
-@media(max-width:420px){.page-title{font-size:30px}.card{padding:16px}.quick-grid button{font-size:11px;min-height:78px}.stats strong{font-size:17px}.stats small{font-size:9px}.post-tools{gap:10px}.post-tools button{font-size:11px}.bottom-nav button{min-width:50px}.dashboard-grid{gap:8px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 /* KIJARA — Report scam and organisation dashboard */
 .scam-alert{display:flex;gap:12px;align-items:flex-start;background:#fff0ec;border:1px solid #e9b5a9;border-radius:13px;padding:15px;color:#a52f29}
 .scam-alert>svg{width:34px;height:34px;flex:none}
@@ -102,6 +76,124 @@ body{background:var(--cream);font-size:14px;line-height:1.5}a:focus-visible,sele
 .org-partner-mark{height:43px;width:43px;margin:0 auto 7px;border-radius:50%;background:white;border:1px solid #edf0e9;display:grid;place-items:center;color:var(--green);font-family:"Playfair Display",serif;font-weight:800;font-size:13px}
 .org-partner small{font-size:9px;line-height:1.3;display:block}
 @media(max-width:520px){.org-banner{padding:19px}.org-banner .cap-art{right:9px;width:72px}.scam-reason{padding:10px}.org-partner-mark{width:37px;height:37px}}
+/* Lecturer and academic profile */
+.lecturer-cover{height:270px;position:relative;background:linear-gradient(180deg,#082e1d12,#063b2b38),url("https://images.pexels.com/photos/32546593/pexels-photo-32546593.jpeg?auto=compress&cs=tinysrgb&w=1200") center/cover}
+.lecturer-cover:after{content:"";position:absolute;bottom:0;left:0;right:0;height:75px;background:linear-gradient(145deg,transparent 48%,#08734c 49%,#08734c 72%,#c6a45d 73%,#c6a45d 78%,transparent 79%)}
+.lecturer-cover .cover-back{z-index:2}
+.lecturer-cover-tools{position:absolute;z-index:2;right:18px;top:18px;display:flex;gap:9px}
+.lecturer-cover-tools button{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ffffffed;color:var(--forest)}
+.lecturer-profile{position:relative;margin:-34px 0 0;background:var(--paper);border-radius:22px 22px 0 0;padding:0 20px 18px;z-index:2}
+.lecturer-avatar{width:104px;height:104px;border-radius:50%;object-fit:cover;border:4px solid white;margin-top:-53px;position:relative;box-shadow:0 3px 12px #173b2b30}
+.lecturer-name{font-size:clamp(22px,3vw,30px);margin:8px 0 3px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.lecturer-verified{color:#269bd2;font-size:19px}
+.lecturer-meta{font-size:13px;color:#5d6d63;margin:5px 0}
+.lecturer-meta strong{color:var(--green)}
+.lecturer-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0;border-bottom:1px solid var(--line);padding-bottom:17px}
+.lecturer-stats div{text-align:center;border-right:1px solid var(--line)}
+.lecturer-stats div:last-child{border:0}
+.lecturer-stats strong{display:block;font-size:24px;color:#172a20}
+.lecturer-stats small{font-size:12px;color:var(--muted)}
+.lecturer-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.lecturer-actions .btn{border-radius:30px;padding:12px;font-size:14px}
+.lecturer-about h2,.lecturer-section h2{font-size:17px;margin:18px 0 8px}
+.lecturer-about p{font-size:13px;line-height:1.6;color:#344d3e;margin:5px 0}
+.lecturer-office{display:flex;align-items:center;gap:9px;font-size:12px;color:#586b5e;margin-top:9px}
+.lecturer-office svg{color:var(--green)}
+.course-chips,.research-chips{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0 18px}
+.course-chip{display:flex;align-items:center;gap:9px;border:1px solid #d7e8dc;background:#e8f5ed;border-radius:12px;padding:10px 12px;color:#1b6d4b}
+.course-chip.purple{background:#f1edfa;border-color:#e2d8f1;color:#6649a3}
+.course-chip svg{width:21px;height:21px}
+.course-chip strong{display:block;font-size:12px}
+.course-chip small{display:block;font-size:10px}
+.research-chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:8px 12px;font-size:11px}
+.research-chip svg{width:15px;height:15px;color:#397eaa}
+.lecturer-tabs{display:flex;justify-content:space-around;gap:5px;border-bottom:1px solid var(--line);margin:0 -20px;padding:0 8px}
+.lecturer-tabs button{background:transparent;color:#68756d;padding:12px 10px;font-size:12px;font-weight:700;border-bottom:3px solid transparent}
+.lecturer-tabs button.active{color:var(--green);border-color:var(--green)}
+.lecturer-feed{background:var(--cream);margin:0 -20px;padding:14px 12px 25px}
+.lecturer-feed .card{margin-bottom:10px}
+.lecturer-post-image{width:100%;height:170px;object-fit:cover;border-radius:10px;margin-top:10px}
+.lecturer-post-actions{display:flex;align-items:center;gap:20px;padding-top:10px;border-top:1px solid var(--line);margin-top:10px}
+.lecturer-post-actions button{background:none;display:flex;align-items:center;gap:5px;color:#617768;font-size:12px}
+.lecturer-post-actions svg{width:18px;height:18px}
+@media(max-width:800px){.lecturer-cover{height:235px}.lecturer-profile{padding-left:15px;padding-right:15px}.lecturer-avatar{width:92px;height:92px}.lecturer-feed{margin-left:-15px;margin-right:-15px}.lecturer-tabs{margin-left:-15px;margin-right:-15px}}
+/* KIJARA verification experience */
+.verify-shell{max-width:620px;margin:0 auto}
+.verify-brand{display:flex;align-items:center;gap:9px;color:var(--forest);font:700 22px "Playfair Display",serif;margin-bottom:24px}
+.verify-brand .brand-mark{width:31px;height:31px}
+.verify-progress{display:flex;align-items:center;gap:6px;margin:18px 0 25px}
+.verify-progress span{height:6px;flex:1;border-radius:9px;background:#dce4dc}
+.verify-progress span.done{background:#13835d}
+.verify-step-label{font-size:10px;color:var(--muted);white-space:nowrap}
+.verify-heading{font-size:clamp(27px,4vw,36px);line-height:1.12;margin:0 0 10px;color:var(--forest)}
+.verify-intro{font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:20px}
+.verify-role-list{display:grid;gap:10px}
+.verify-role{display:flex;align-items:center;gap:13px;padding:14px;border:1px solid var(--line);border-radius:13px;background:white;text-align:left;width:100%;color:var(--ink)}
+.verify-role.selected{border:1.5px solid var(--green);background:#eff8f1}
+.verify-role-icon{width:47px;height:47px;flex:none;border-radius:12px;background:#e6f4eb;color:#14805a;display:grid;place-items:center}
+.verify-role:nth-child(2) .verify-role-icon{background:#f8f0d8;color:#9b762a}
+.verify-role:nth-child(3) .verify-role-icon{background:#efebfa;color:#7654b5}
+.verify-role:nth-child(4) .verify-role-icon{background:#fff0e4;color:#b76a32}
+.verify-role:nth-child(5) .verify-role-icon{background:#e3f3eb;color:#14805a}
+.verify-role-icon svg{width:24px;height:24px}
+.verify-role-copy{flex:1}
+.verify-role-copy strong{display:block;font-size:14px}
+.verify-role-copy small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.verify-role-check{color:var(--green);width:20px;height:20px}
+.verify-form-card{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;margin:15px 0}
+.verify-institution{display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:11px;border-radius:11px;background:white}
+.verify-institution .seal{width:34px;height:34px;font-size:9px}
+.verify-upload{border:1px dashed #9dbba8;background:#f7fbf6;border-radius:12px;padding:17px;text-align:center}
+.verify-upload svg{width:30px;height:30px;color:var(--green)}
+.verify-upload strong{display:block;font-size:12px;margin:5px}
+.verify-upload small{font-size:10px;color:var(--muted)}
+.verify-upload input{margin-top:10px;font-size:11px}
+.verify-privacy{display:flex;gap:10px;padding:13px;border-radius:11px;background:#edf7ef;border:1px solid #d2e8d8;margin:15px 0}
+.verify-privacy svg{color:var(--green);flex:none}
+.verify-privacy strong{font-size:12px;color:#286b4a}
+.verify-privacy p{font-size:10px;margin:4px 0 0;color:#526d5d}
+.verify-success{text-align:center;padding:25px 0 15px}
+.verify-success-icon{width:116px;height:116px;margin:0 auto 22px;border-radius:50%;background:radial-gradient(circle,#e5f5df 0 55%,#d4e8bc 56% 68%,#c6a45d 69% 74%,#eaf5e7 75%);display:grid;place-items:center}
+.verify-success-icon span{width:68px;height:68px;border-radius:50%;background:#07845c;color:white;display:grid;place-items:center;box-shadow:0 7px 18px #08794c55}
+.verify-success-icon svg{width:37px;height:37px}
+.verify-success h1{font-size:25px;color:var(--forest);margin:8px 0}
+.verify-success p{font-size:12px;color:var(--muted);line-height:1.6}
+.verify-member{display:flex;align-items:center;gap:12px;text-align:left;background:white;border:1px solid var(--line);border-radius:14px;padding:14px;margin:22px 0}
+.verify-member .avatar{width:49px;height:49px}
+.verify-member strong{font-size:13px}
+.verify-member small{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+.verify-benefit{display:flex;align-items:center;gap:11px;padding:11px;border:1px solid var(--line);border-radius:11px;background:white;margin:8px 0;text-align:left}
+.verify-benefit-icon{width:35px;height:35px;border-radius:9px;background:#e8f5ed;color:var(--green);display:grid;place-items:center;flex:none}
+.verify-benefit strong{font-size:12px;display:block}
+.verify-benefit small{font-size:10px;color:var(--muted)}
+.verify-benefit>svg{margin-left:auto;color:var(--muted);width:16px;height:16px}
+@media(max-width:520px){.verify-shell{padding:0}.verify-form-card{padding:13px}.verify-role{padding:12px}.verify-role-icon{width:42px;height:42px}}
+<style>
+:root{--forest:#053b2b;--deep:#032c20;--green:#086744;--leaf:#e9f2e5;--gold:#c5a458;--cream:#f8f7ee;--paper:#fffefa;--ink:#173b2b;--muted:#718477;--line:#dce7d9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--forest);color:var(--ink);font-family:"DM Sans",sans-serif}button,input,select,textarea{font-family:"DM Sans",sans-serif;font-size:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button{border:0}[hidden]{display:none!important}
+.stage{min-height:100vh;padding:24px 22px 54px;position:relative;overflow:hidden;background:radial-gradient(circle at 88% 85%,#18553c 0,transparent 27%),radial-gradient(circle at 7% 25%,#104933 0,transparent 28%),var(--forest)}
+.stage:before,.stage:after{content:"";position:fixed;pointer-events:none;width:230px;height:470px;right:-95px;bottom:-100px;background:#b6a76616;clip-path:ellipse(20% 50%);transform:rotate(-37deg)}.stage:after{right:auto;left:-110px;bottom:15%;transform:rotate(38deg);background:#a4bd8715}
+.masthead{text-align:center;color:var(--gold);position:relative;z-index:1;margin-bottom:18px}.masthead strong{display:block;font:700 32px "Playfair Display",serif;letter-spacing:3px;line-height:1}.masthead span{display:block;color:#e8e8ce;font-size:11px;margin:5px 0 2px}.masthead small{display:block;font-size:7px;letter-spacing:2px;font-weight:800}
+.screen-picker{max-width:900px;margin:0 auto 22px;display:flex;justify-content:center;flex-wrap:wrap;gap:7px;position:relative;z-index:2}.screen-picker button{background:#ffffff16;color:#e8f1e5;border:1px solid #ffffff2b;border-radius:30px;padding:8px 12px;font-size:11px;font-weight:800}.screen-picker button.active{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+.phone{width:min(100%,420px);min-height:760px;margin:auto;background:var(--cream);border:7px solid #e8e4d5;border-radius:39px;box-shadow:0 30px 85px #001b145c,0 0 0 2px #667c66;overflow:hidden;position:relative;z-index:1}.phone:before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:90px;height:17px;border-radius:0 0 14px 14px;background:#13251f;z-index:10}.phone-inner{min-height:746px;padding-bottom:75px}.phone-header{height:61px;padding:23px 17px 8px;display:flex;align-items:center;justify-content:space-between;background:var(--paper);border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:5px;color:var(--forest);font:700 21px "Playfair Display",serif}.brand-mark{width:21px;height:21px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;background:var(--forest);color:var(--gold);font-size:15px;font-style:italic}.header-tools{display:flex;gap:6px}.icon-button{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--leaf);color:var(--forest)}svg{width:16px;height:16px}.icon-button svg{width:15px;height:15px}
+.content{padding:16px}.eyebrow{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#9a7e3b;font-weight:800}.page-title{font-size:25px;letter-spacing:-1.1px;line-height:1.1;margin:4px 0 5px;color:var(--forest)}.subtitle{font-size:10px;color:var(--muted);line-height:1.45;margin:0 0 16px}.section-heading{display:flex;align-items:center;justify-content:space-between;margin:19px 0 9px}.section-heading h2{font-size:13px;margin:0}.text-button{color:var(--green);background:none;font-size:10px;font-weight:800;padding:4px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:13px;margin-bottom:9px;box-shadow:0 4px 14px #113d270a}.card h3{font-size:12px;margin:0 0 5px}.card p{font-size:10px;line-height:1.5;margin:5px 0;color:#546e5e}.row{display:flex;align-items:center;gap:9px}.grow{flex:1;min-width:0}.muted{color:var(--muted);font-size:9px}.avatar,.seal{width:35px;height:35px;border-radius:50%;background:#dfeadb;color:var(--forest);display:grid;place-items:center;font-size:11px;font-weight:800;flex:none;border:2px solid white}.seal{background:var(--forest);color:var(--gold);border-color:#d1b86f;font-family:"Playfair Display",serif}.verified{color:#438f9c;font-size:11px}.tag{display:inline-block;padding:4px 7px;background:var(--leaf);border-radius:20px;color:var(--green);font-size:8px;font-weight:800}.tag.gold{background:#f7edd0;color:#906c21}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.btn{background:var(--green);color:white;border-radius:8px;padding:8px 11px;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:5px}.btn.secondary{background:white;border:1px solid #b6d2bb;color:var(--green)}.btn.gold{background:var(--gold);color:var(--deep)}.btn svg{width:13px;height:13px}.wide{width:100%}.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}.stats div{text-align:center;border-right:1px solid var(--line)}.stats div:last-child{border:0}.stats strong{display:block;font-size:15px;color:var(--forest)}.stats small{font-size:8px;color:var(--muted)}
+.hero-card{background:linear-gradient(125deg,#06422e,#0a6845);color:white;position:relative;overflow:hidden}.hero-card:after{content:"";position:absolute;width:110px;height:210px;right:-43px;bottom:-94px;background:#b9ab6860;clip-path:ellipse(20% 50%);transform:rotate(-35deg)}.hero-card h2{font:700 20px "Playfair Display",serif;margin:6px 0}.hero-card p{color:#e5f2e6}.hero-card .btn{position:relative;z-index:1}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.quick-grid button{padding:11px 5px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--forest);font-size:9px;font-weight:800;display:grid;justify-items:center;gap:6px}.quick-grid svg{color:var(--green);width:19px;height:19px}
+.post-image,.cover-image{display:block;width:100%;height:137px;object-fit:cover;border-radius:10px;margin:9px 0}.post-tools{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:8px;margin-top:9px}.post-tools button{background:none;color:#617768;display:inline-flex;align-items:center;gap:3px;font-size:9px;padding:2px}.post-tools button.pressed{color:#b96a55}.post-tools button:last-child{margin-left:auto}.post-tools svg{width:14px;height:14px}.comment{padding:7px;background:var(--leaf);border-radius:8px;font-size:9px;margin-top:6px}.comment-form{display:flex;gap:5px;margin-top:8px}.comment-form input{min-width:0;flex:1}.comment-form .btn{padding:7px}
+.tabs{display:flex;gap:4px;overflow:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:12px 0}.tabs button{white-space:nowrap;background:none;color:var(--muted);padding:9px 8px;font-size:9px;font-weight:800;border-bottom:2px solid transparent}.tabs button.active{color:var(--green);border-color:var(--green)}.chips{display:flex;flex-wrap:wrap;gap:5px;margin:11px 0}.chips button{background:#edf4e8;border:1px solid #d4e4cf;color:#386348;border-radius:20px;padding:6px 9px;font-size:9px;font-weight:700}.chips button.active{background:var(--green);color:white}.search-field{position:relative;display:block}.search-field svg{position:absolute;left:12px;top:11px;color:var(--muted)}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:white;color:var(--ink);font-size:11px}textarea{min-height:74px;resize:vertical}.search-field input{padding-left:35px;border-radius:22px}.label{display:block;font-size:10px;font-weight:800;margin:12px 0 5px}.mini-list{display:grid;gap:7px}.mini-list .card{margin:0}.country-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.country-grid button{background:white;border:1px solid var(--line);border-radius:11px;padding:9px;text-align:left;font-size:10px;color:var(--forest);font-weight:800}.country-grid small{display:block;color:var(--muted);font-weight:400;font-size:8px}
+.profile-cover{height:150px;position:relative;background:linear-gradient(90deg,#0b4531aa,#0c55335a),url("https://images.pexels.com/photos/32546593/pexels-photo-32546593.jpeg?auto=compress&cs=tinysrgb&w=800&h=350&fit=crop") center/cover}.profile-cover.mentor{background:linear-gradient(90deg,#073a2a99,#07513655),url("https://images.pexels.com/photos/6146973/pexels-photo-6146973.jpeg?auto=compress&cs=tinysrgb&w=800&h=350&fit=crop") center/cover}.profile-cover.knust{background:linear-gradient(90deg,#073a2a88,#07513644),url("https://images.pexels.com/photos/37469055/pexels-photo-37469055.jpeg?auto=compress&cs=tinysrgb&w=800&h=350&fit=crop") center/cover}.cover-back{position:absolute;top:12px;left:12px;background:#fffefaeb;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;color:var(--forest)}.profile-body{margin:-27px 13px 0;position:relative;background:white;border:1px solid var(--line);border-radius:14px;padding:12px}.profile-body>.seal,.profile-body>.avatar{width:52px;height:52px;margin-top:-32px;margin-bottom:7px;box-shadow:0 2px 9px #123c2833}.profile-body h1{font-size:17px;line-height:1.18;margin:3px 0}.profile-body p{font-size:10px;color:var(--muted);line-height:1.5;margin:6px 0}.institution-tabs{margin:14px 13px}.institution-content{padding:0 13px 12px}
+.bottom-nav{position:absolute;bottom:0;left:0;right:0;height:67px;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:5;padding:7px 4px 10px}.bottom-nav button{background:none;color:#829287;min-width:55px;font-size:8px;font-weight:800;display:grid;justify-items:center;align-content:center;gap:3px}.bottom-nav button.active{color:var(--green)}.bottom-nav svg{width:18px;height:18px}.empty{text-align:center;padding:25px 15px;color:var(--muted)}.empty svg{width:25px;height:25px;color:var(--green)}.empty h3{margin:7px 0 3px;color:var(--ink)}.status{font-size:10px;color:var(--green);font-weight:700;margin:0 16px}.status:not(:empty){padding:9px;background:var(--leaf);border-radius:9px;margin-top:8px}.status.error{background:#fae9e4;color:#9b4138}.skeleton{height:72px;border-radius:12px;margin:10px 0;background:linear-gradient(100deg,#e6ede2 20%,#fff 45%,#e6ede2 75%);background-size:200% 100%;animation:shine 1.1s infinite}@keyframes shine{to{background-position-x:-200%}}
+.welcome-screen{background:radial-gradient(circle at 20% 75%,#1c5d3e,transparent 40%),var(--deep);min-height:746px;color:#f8f2db;padding:85px 24px 90px;position:relative;overflow:hidden;text-align:center}.welcome-screen:after{content:"";position:absolute;width:170px;height:330px;right:-85px;bottom:-75px;background:#a6ad7038;clip-path:ellipse(20% 50%);transform:rotate(-40deg)}.welcome-emblem{width:95px;height:95px;display:grid;place-items:center;margin:10px auto 15px;border:1px solid var(--gold);border-radius:27px;color:var(--gold);font:italic 70px "Playfair Display",serif;box-shadow:inset 0 0 0 7px #0c4b34,0 15px 30px #001a1766}.welcome-screen h1{font:700 41px "Playfair Display",serif;color:var(--gold);margin:0}.welcome-screen .motto{font:600 13px "Playfair Display",serif;margin:4px 0}.welcome-screen .origin{font-size:8px;letter-spacing:2px;color:var(--gold);font-weight:800}.welcome-panel{background:var(--paper);color:var(--ink);border-radius:19px;padding:15px;text-align:left;margin-top:32px;position:relative;z-index:1}.welcome-panel h2{font-size:17px;margin:0 0 5px}.welcome-panel p{font-size:10px;line-height:1.5;color:var(--muted)}.welcome-panel .btn{margin-top:8px}.privacy-note{background:#edf4e7;border-left:3px solid var(--gold);padding:9px;border-radius:7px;font-size:9px;line-height:1.5;margin-top:11px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.feature-head{background:linear-gradient(135deg,#063e2b,#086747);color:white;padding:20px 16px 18px;border-radius:0 0 22px 22px}.feature-head h1{color:white;margin:8px 0 4px}.feature-head p{color:#dbeade;margin:0;font-size:10px}.feature-head .eyebrow{color:#d5b86d}.back-light{background:#ffffff25;color:white;border-radius:50%;width:29px;height:29px;display:grid;place-items:center}.feature-head:after{content:'❧';float:right;font:45px Georgia;color:#d2ba7333;margin-top:-55px}.feature-content{padding:15px}.notification{display:flex;gap:9px;align-items:flex-start}.notification.unread{border-left:3px solid var(--gold)}.notification .icon-tile{width:32px;height:32px;flex:none;border-radius:10px;background:var(--leaf);display:grid;place-items:center;color:var(--green)}.progress-track{height:7px;border-radius:9px;background:#e1eadc;overflow:hidden;margin:10px 0}.progress-track span{display:block;height:100%;background:var(--green);border-radius:9px}.step-dots{display:flex;gap:5px;margin:14px 0}.step-dots span{flex:1;height:5px;border-radius:9px;background:#dce7d9}.step-dots span.done{background:var(--gold)}.choice{display:flex;align-items:center;gap:11px;width:100%;padding:13px;margin:8px 0;text-align:left;background:white;border:1px solid var(--line);border-radius:13px;color:var(--ink)}.choice.selected{border:2px solid var(--green);background:#eff7ec}.choice svg{color:var(--green)}.choice strong{font-size:11px}.choice small{font-size:9px;color:var(--muted);display:block}.mini-chart{height:76px;display:flex;align-items:end;gap:10px;border-bottom:1px solid var(--line);padding:0 5px}.mini-chart span{flex:1;background:linear-gradient(var(--green),#a5c59b);border-radius:5px 5px 0 0}.danger{background:#fff2eb;border-color:#efc9b7}.dashboard-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.dashboard-grid .card{margin:0}.dashboard-grid strong{font-size:19px;color:var(--forest)}
+@media(max-width:520px){.stage{padding:0;background:var(--forest)}.masthead,.screen-picker{display:none}.phone{width:100%;max-width:420px;min-height:100vh;border:0;border-radius:0;box-shadow:none}.phone:before{display:none}.phone-inner{min-height:100vh}.bottom-nav{position:fixed;left:50%;right:auto;transform:translateX(-50%);width:min(100%,420px)}}
+  :root{--forest:#103c2d;--deep:#092c21;--green:#126b49;--leaf:#eaf3e9;--gold:#c6a45d;--cream:#f7f8f3;--paper:#fff;--ink:#183a2e;--muted:#60776b;--line:#dce8df}
+body{background:var(--cream);font-size:14px;line-height:1.5}a:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button{transition:background .18s,color .18s,box-shadow .18s,transform .18s}button:not(:disabled):hover{transform:translateY(-1px)}button:not(:disabled):active{transform:translateY(1px)}
+.stage{min-height:100vh;max-width:1600px;margin:auto;padding:0;background:var(--cream);display:grid;grid-template-columns:228px minmax(0,1fr);grid-template-rows:auto 1fr;overflow:visible}.stage:before,.stage:after,.phone:before{display:none}.masthead{grid-column:1;grid-row:1;text-align:left;background:var(--deep);padding:34px 24px 22px;margin:0}.masthead strong{font-size:30px;letter-spacing:.5px}.masthead span{font-size:12px;margin-top:8px}.masthead small{font-size:9px;letter-spacing:1.2px;margin-top:8px;line-height:1.5}.screen-picker{grid-column:1;grid-row:2;position:sticky;top:0;align-self:start;width:100%;max-width:none;min-height:calc(100vh - 130px);margin:0;padding:18px 12px 32px;background:var(--deep);display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:3px;max-height:100vh;overflow:auto}.screen-picker button{text-align:left;font-size:12px;padding:11px 14px;border-radius:10px;background:transparent;border-color:transparent;color:#d8e7dc;font-weight:600}.screen-picker button:hover{background:#ffffff16}.screen-picker button.active{background:#dbebd9;color:var(--deep);border-color:#dbebd9;font-weight:800}
+.phone{grid-column:2;grid-row:1/3;width:100%;max-width:none;min-height:100vh;margin:0;border:0;border-radius:0;box-shadow:none;background:var(--cream);overflow:visible}.phone-inner{min-height:100vh;padding-bottom:90px}.phone-header{height:76px;padding:14px clamp(22px,4vw,64px);background:#fff;position:sticky;top:0;z-index:8;box-shadow:0 1px 0 var(--line)}.brand{font-size:26px;gap:10px}.brand-mark{width:30px;height:30px;font-size:20px}.header-tools{gap:10px}.icon-button{width:36px;height:36px}.icon-button svg{width:18px;height:18px}.content,.feature-content{width:min(100%,1000px);margin:0 auto;padding:32px clamp(20px,4vw,52px) 48px}.eyebrow{font-size:11px;letter-spacing:1.5px}.page-title{font-size:clamp(30px,3.2vw,42px);letter-spacing:-1.4px;line-height:1.17;margin:8px 0}.subtitle{font-size:14px;line-height:1.55;margin-bottom:24px}.section-heading{margin:30px 0 14px}.section-heading h2{font-size:18px;letter-spacing:-.3px}.text-button{font-size:12px;padding:7px}.card{border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:0 5px 22px #143d2510}.card h3{font-size:16px;line-height:1.35}.card p{font-size:13px;line-height:1.6;margin:8px 0;color:#526b5d}.row{gap:12px}.muted{font-size:11px}.avatar,.seal{width:42px;height:42px;font-size:12px}.tag{font-size:10px;padding:5px 9px}.verified{font-size:14px}.btn{font-size:12px;padding:10px 15px;border-radius:10px;min-height:38px}.btn:hover{background:#095537;box-shadow:0 5px 14px #126b4929}.btn.secondary:hover{background:var(--leaf)}.btn.gold:hover{background:#dcb976}.btn svg{width:15px;height:15px}.actions{gap:8px;margin-top:16px}.stats{margin:18px 0;padding:15px 0}.stats strong{font-size:20px}.stats small{font-size:10px}.hero-card{padding:28px;background:linear-gradient(125deg,#0b3b2b,#126849)}.hero-card h2{font-size:28px}.hero-card p{color:#e5f2e6}.quick-grid{gap:10px}.quick-grid button{min-height:92px;padding:16px 8px;font-size:12px;border-radius:14px;box-shadow:0 3px 12px #143d2508}.quick-grid button:hover,.country-grid button:hover,.choice:hover{border-color:#9bc4a6;background:#f3f9f1}.quick-grid svg{width:24px;height:24px}.post-image,.cover-image{height:220px;border-radius:12px;margin:14px 0}.post-tools{gap:18px;margin-top:16px;padding-top:12px}.post-tools button{font-size:12px;gap:6px}.post-tools svg{width:17px;height:17px}.comment{font-size:12px;padding:10px}.tabs{gap:10px;margin:20px 0 22px}.tabs button{font-size:12px;padding:12px 10px}.chips{gap:8px;margin:15px 0}.chips button{font-size:11px;padding:8px 12px}.label{font-size:12px;margin:16px 0 7px}input,textarea,select{font-size:14px;padding:12px 14px;border-radius:10px}textarea{min-height:110px}.search-field input{padding-left:40px;border-radius:12px}.search-field svg{top:14px}.country-grid{gap:10px}.country-grid button{padding:16px;font-size:13px}.country-grid small{font-size:11px;margin-top:4px}.mini-list{gap:10px}.profile-cover{height:230px}.cover-back{width:38px;height:38px;top:20px;left:24px}.profile-body{width:min(calc(100% - 48px),900px);margin:-48px auto 0;padding:24px;border-radius:18px;box-shadow:0 15px 40px #163d2418}.profile-body>.seal,.profile-body>.avatar{width:64px;height:64px;margin-top:-51px}.profile-body h1{font-size:clamp(22px,3vw,32px)}.profile-body p{font-size:13px}.institution-tabs,.institution-content{width:min(calc(100% - 48px),900px);margin-left:auto;margin-right:auto}.institution-content{padding:0 0 48px}.bottom-nav{height:70px;position:fixed;bottom:0;left:228px;right:0;border-top:1px solid var(--line);box-shadow:0 -8px 30px #123c2112;justify-content:center;gap:clamp(15px,4vw,70px);padding:8px 12px;z-index:9}.bottom-nav button{min-width:62px;font-size:10px;gap:4px}.bottom-nav svg{width:20px;height:20px}.empty{padding:34px 18px}.empty svg{width:30px;height:30px}.status{position:fixed;bottom:84px;right:24px;z-index:20;max-width:330px;font-size:13px;box-shadow:0 8px 25px #0a321c1c}.welcome-screen{min-height:calc(100vh - 90px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 24px 90px}.welcome-emblem{width:104px;height:104px}.welcome-screen h1{font-size:52px}.welcome-screen .motto{font-size:17px}.welcome-screen .origin{font-size:10px}.welcome-panel{width:min(100%,470px);padding:28px;margin-top:32px;box-shadow:0 20px 60px #001a1766}.welcome-panel h2{font-size:23px}.welcome-panel p{font-size:13px}.privacy-note{font-size:12px;padding:12px}.feature-head{padding:28px clamp(20px,4vw,52px);border-radius:0 0 24px 24px}.feature-head .page-title{font-size:clamp(30px,3vw,42px)}.feature-head p{font-size:13px}.back-light{width:38px;height:38px;margin-bottom:16px}.notification{gap:14px}.notification .icon-tile{width:40px;height:40px}.choice{padding:16px}.choice strong{font-size:14px}.choice small{font-size:12px}.dashboard-grid{gap:12px}.dashboard-grid strong{font-size:28px}.mini-chart{height:110px}
+@media(min-width:1100px){.content:has(.quick-grid),.content:has(.country-grid){max-width:1000px}.quick-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:800px){.stage{display:block;padding:0}.masthead,.screen-picker{display:none}.phone{width:100%;min-height:100vh}.phone-inner{min-height:100vh}.bottom-nav{left:0;right:0;width:100%;transform:none;gap:0;justify-content:space-around}.content,.feature-content{padding:24px 18px 40px}.phone-header{height:64px;padding:10px 18px}.brand{font-size:22px}.profile-cover{height:170px}.profile-body{width:calc(100% - 28px);padding:18px}.institution-tabs,.institution-content{width:calc(100% - 28px)}.post-image{height:180px}.feature-head{padding:22px 18px}.welcome-screen{min-height:100vh}.status{right:12px;left:12px;bottom:82px;max-width:none}}
+@media(max-width:420px){.page-title{font-size:30px}.card{padding:16px}.quick-grid button{font-size:11px;min-height:78px}.stats strong{font-size:17px}.stats small{font-size:9px}.post-tools{gap:10px}.post-tools button{font-size:11px}.bottom-nav button{min-width:50px}.dashboard-grid{gap:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -129,7 +221,48 @@ const opportunities=[{id:"o1",title:"Gambian Scholars Programme 2026",org:"Gambi
 {id:"p2",author:"Green Campus Society",initials:"GC",time:"Yesterday · Campus life",title:"Small steps, big impact 🌿",text:"Join our campus clean-up this week and meet students building a greener future.",likes:64},
 {id:"p3",author:"Awa Ceesay",initials:"AC",time:"Yesterday · Alumni insight",title:"Your network is part of your education",text:"Ask questions, share what you know and make room for someone coming behind you. We grow stronger when opportunity is shared.",likes:87}
 ];
-const state={view:"welcome",previous:"learner",institution:"utg",institutionTab:"Feed",campusTab:"Feed",discoverTab:"All",query:"",filter:"All",saved:new Set(),liked:new Set(),following:new Set(),joined:new Set(),connected:new Set(),comments:{},commentOpen:null,notes:[],posts:[...posts],selected:"o1",loading:false,loadError:false,sdkReady:false,busy:false,notificationFilter:"All",notificationDetail:null,read:new Set(),trackerFilter:"All",verificationStep:0,verificationRole:"Student",verificationStatus:"draft",groupTab:"Posts",roleTab:"Overview",dashboardFilter:"All",reports:[],reportStatus:null};
+const state={
+ view:"welcome",
+ previous:"learner",
+ institution:"utg",
+ institutionTab:"Feed",
+ campusTab:"Feed",
+ discoverTab:"All",
+ query:"",
+ filter:"All",
+ saved:new Set(),
+ liked:new Set(),
+ following:new Set(),
+ joined:new Set(),
+ connected:new Set(),
+ comments:{},
+ commentOpen:null,
+ notes:[],
+ posts:[...posts],
+ selected:"o1",
+ loading:false,
+ loadError:false,
+ sdkReady:false,
+ busy:false,
+ notificationFilter:"All",
+ notificationDetail:null,
+ read:new Set(),
+ trackerFilter:"All",
+
+ // Verification flow
+ verificationStep:0,
+ verificationRole:"Student",
+ verificationStatus:"draft",
+ verifyName:"",
+ verifyInstitution:"",
+ verifyAbout:"",
+
+ groupTab:"Posts",
+ roleTab:"Posts",
+ dashboardFilter:"All",
+ reports:[],
+ reportStatus:null
+};:"",filter:"All",saved:new Set(),liked:new Set(),following:new Set(),joined:new Set(),connected:new Set(),comments:{},commentOpen:null,notes:[],posts:[...posts],selected:"o1",loading:false,loadError:false,sdkReady:false,busy:false,notificationFilter:"All",notificationDetail:null,read:new Set(),trackerFilter:"All",verificationStep:0,verificationRole:"Student",verificationStatus:"draft",groupTab:"Posts",roleTab:"Overview",dashboardFilter:"All",reports:[],reportStatus:null};
 const active=(set,id)=>set.has(id);
 const btn=(label,action,id,kind="")=>`<button class="btn ${kind}" data-action="${action}" data-id="${esc(id)}">${label}</button>`;
 const heading=(label,view)=>`<div class="section-heading"><h2>${label}</h2>${view?`<button class="text-button" data-view="${view}">View all →</button>`:""}</div>`;
@@ -141,9 +274,171 @@ function post(p){const comments=state.comments[p.id]||[];return `<article class=
 function opp(o){return `<article class="card"><div class="row" style="justify-content:space-between"><span class="tag gold">${esc(o.type)}</span><span class="tag">${esc(o.tag)}</span></div><h3 style="margin-top:12px">${esc(o.title)}</h3><p>${esc(o.org)} · ${esc(o.place)}</p><p>${esc(o.description)}</p><div class="actions">${btn("View details →","detail",o.id)}${btn(active(state.saved,o.id)?"Saved ✓":"Save","save",o.id,"secondary")}</div></article>`}
 function learner(){return `<div class="content"><span class="eyebrow">YOUR KIJARA JOURNEY</span><h1 class="page-title">Good morning, Mariama 🌿</h1><p class="subtitle">Find your people. Grow your future.</p><article class="card"><div class="row"><span class="avatar">MJ</span><div class="grow"><strong>Mariama Jallow</strong><div class="muted">Computer Science · Student learner</div></div><span class="tag">Demo profile</span></div><div class="stats"><div><strong>42</strong><small>Connections</small></div><div><strong>12</strong><small>Posts</small></div><div><strong>3</strong><small>Spaces</small></div><div><strong>0/3</strong><small>Verified steps</small></div></div><p>Passionate about technology for good and stronger communities.</p></article><article class="card hero-card"><span class="eyebrow">GROW TOGETHER</span><h2>Your next chapter starts here.</h2><p>Opportunities, mentors and campus life in one place.</p>${btn("Explore opportunities →","view","campus","gold")}</article>${heading("Quick actions")}<div class="quick-grid"><button data-view="discover">${icon("compass")}Discover</button><button data-view="campus">${icon("briefcase-business")}Opportunities</button><button data-view="mentor">${icon("users")}Mentors</button></div>${heading("Explore Kijara")}<div class="quick-grid"><button data-view="verification">${icon("shield-check")}Verification</button><button data-view="notifications">${icon("bell")}Notifications</button><button data-view="tracker">${icon("list-checks")}Tracker</button><button data-view="department">${icon("building-2")}Department</button><button data-view="society">${icon("sprout")}Society</button><button data-view="report">${icon("shield-alert")}Report</button></div>${heading("From your campus","campus")}${post(state.posts[0])}${heading("Saved for later","campus")}${state.saved.size?`<p class="subtitle">${state.saved.size} saved item(s) waiting for you.</p>`:empty("Nothing saved yet","Tap a bookmark to keep something close.")}${heading("My notes","campus")}${btn("Open notes →","view","campus","secondary")}</div>`}
 function personRow(p){return `<article class="card row"><span class="avatar">${esc(p.initials)}</span><div class="grow"><strong>${esc(p.name)}</strong><div class="muted">${esc(p.role)}</div></div>${btn(active(state.connected,p.id)?"Connected ✓":"Connect","connect",p.id,"secondary")}</article>`}
-function mentor(){const p=people[0];return `<div class="profile-cover mentor"><button class="cover-back" data-view="discover" aria-label="Back to discover">${icon("arrow-left")}</button></div><article class="profile-body"><div class="avatar">${p.initials}</div><span class="eyebrow">ALUMNI MENTOR · DEMO PROFILE</span><h1>${p.name} <span class="verified">✦</span></h1><p>Product designer · University of The Gambia alumni<br>📍 Banjul, The Gambia</p><p>Helping emerging designers find confidence, community and their next opportunity.</p><div class="stats"><div><strong>542</strong><small>Followers</small></div><div><strong>18</strong><small>Mentored</small></div><div><strong>4.9</strong><small>Rating</small></div><div><strong>6</strong><small>Years</small></div></div><div class="actions">${btn(active(state.connected,p.id)?"Connected ✓":"Connect","connect",p.id)}${btn(active(state.following,p.id)?"Following ✓":"Follow","follow",p.id,"secondary")}${btn("Share","share",p.id,"secondary")}</div></article><div class="content">${heading("About Awa")}<article class="card"><h3>Designing for people</h3><p>Product design, mentorship and meaningful digital experiences across African communities.</p><div class="chips"><span class="tag">Design</span><span class="tag">Mentorship</span><span class="tag">Innovation</span></div></article>${heading("Recent insights","campus")}${post(state.posts[2])}${heading("More alumni mentors","discover")}${people.slice(1).map(personRow).join("")}</div>`}
-function notesContent(){return `<article class="card"><h3>Notes to yourself</h3><p>Keep a useful thought close while you explore.</p><form id="note-form"><label class="label" for="note-text">New note</label><textarea id="note-text" maxlength="500" required placeholder="Write a note…"></textarea><button class="btn" type="submit" style="margin-top:8px">Add note</button></form></article>${state.notes.length?state.notes.map((n,i)=>`<article class="card"><p>${esc(n)}</p>${btn("Remove","remove-note",i,"secondary")}</article>`).join(""):empty("No notes yet","Write your first note above. Demo notes last for this visit.")}`}
-function savedContent(){const so=opportunities.filter(o=>state.saved.has(o.id)),sp=state.posts.filter(p=>state.saved.has(p.id));return so.map(opp).join("")+sp.map(post).join("")+(!so.length&&!sp.length?empty("Nothing saved yet","Save posts and opportunities to see them here."):"")}
+function mentor(){
+ const tabs=["Posts","Courses","Research","About"];
+ const tab=state.roleTab||"Posts";
+
+ let tabContent="";
+
+ if(tab==="Posts"){
+  tabContent=`
+   <article class="card">
+    <div class="row">
+     <span class="avatar">FJ</span>
+     <div class="grow">
+      <strong>Dr. Fatou Jallow</strong>
+      <div class="muted">5h · Brikama Campus</div>
+     </div>
+     <button class="icon-button" data-action="share" data-id="fatou-post">${icon("more-horizontal")}</button>
+    </div>
+    <p style="font-size:13px;margin-top:12px">
+     Excited to share our latest paper on low-resource language models for Mandinka at the faculty seminar today! 🇬🇲
+    </p>
+    <img class="lecturer-post-image" src="https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=900" alt="University lecturer discussing research with students" loading="lazy">
+    <div class="lecturer-post-actions">
+     <button data-action="like" data-id="fatou-post">${icon("heart")} 56</button>
+     <button data-action="comment" data-id="fatou-post">${icon("message-circle")} 12</button>
+     <button data-action="share" data-id="fatou-post">${icon("share-2")} 8</button>
+     <button data-action="save" data-id="fatou-post" style="margin-left:auto">${icon("bookmark")}</button>
+    </div>
+   </article>`;
+ }
+
+ if(tab==="Courses"){
+  tabContent=`
+   <article class="card">
+    <span class="eyebrow">TEACHING & LEARNING</span>
+    <h3>Courses taught</h3>
+    <div class="course-chips">
+     <div class="course-chip">
+      ${icon("database")}
+      <span><strong>CSC 301</strong><small>Databases</small></span>
+     </div>
+     <div class="course-chip purple">
+      ${icon("code")}
+      <span><strong>CSC 402</strong><small>Software Engineering</small></span>
+     </div>
+    </div>
+    <p>Course information is illustrative and can be connected to the university's academic systems.</p>
+   </article>`;
+ }
+
+ if(tab==="Research"){
+  tabContent=`
+   <article class="card">
+    <span class="eyebrow">RESEARCH & INNOVATION</span>
+    <h3>Research interests</h3>
+    <div class="research-chips">
+     <span class="research-chip">${icon("sparkles")} AI</span>
+     <span class="research-chip">${icon("monitor")} EdTech</span>
+     <span class="research-chip">${icon("chart-no-axes-combined")} Data Science</span>
+     <span class="research-chip">${icon("languages")} African Languages</span>
+    </div>
+    <h3>Current research</h3>
+    <p>Low-resource language models and artificial intelligence applications for African languages, including Mandinka.</p>
+   </article>`;
+ }
+
+ if(tab==="About"){
+  tabContent=`
+   <article class="card">
+    <span class="eyebrow">ACADEMIC PROFILE</span>
+    <h3>About Dr. Fatou Jallow</h3>
+    <p>Senior Lecturer in Computer Science at the University of The Gambia, Brikama Campus.</p>
+    <p>Teaching databases and software engineering, with research interests in African language AI.</p>
+    <h3 style="margin-top:18px">Professional information</h3>
+    <p><strong>Institution:</strong> University of The Gambia</p>
+    <p><strong>Department:</strong> Computer Science</p>
+    <p><strong>Position:</strong> Senior Lecturer</p>
+    <p><strong>Campus:</strong> Brikama Campus</p>
+    <p><strong>Office hours:</strong> Tuesday and Thursday, 2–4 pm</p>
+   </article>`;
+ }
+
+ return `
+ <div class="lecturer-cover">
+  <button class="cover-back" data-view="discover" aria-label="Back to discover">${icon("arrow-left")}</button>
+  <div class="lecturer-cover-tools">
+   <button data-action="share" data-id="fatou-profile" aria-label="Share profile">${icon("share")}</button>
+   <button data-action="profile-menu" data-id="fatou-profile" aria-label="More profile options">${icon("more-horizontal")}</button>
+  </div>
+ </div>
+
+ <section class="lecturer-profile">
+  <img class="lecturer-avatar"
+   src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=300"
+   alt="Dr. Fatou Jallow profile portrait"
+   loading="lazy">
+
+  <h1 class="lecturer-name">
+   Dr. Fatou Jallow <span class="lecturer-verified" title="Verified profile">✦</span>
+  </h1>
+
+  <div class="lecturer-meta">
+   <strong>${icon("graduation-cap")} UTG</strong> · Computer Science
+  </div>
+  <div class="lecturer-meta">
+   ${icon("map-pin")} Senior Lecturer · Brikama Campus
+  </div>
+
+  <div class="lecturer-stats">
+   <div><strong>1.2k</strong><small>Followers</small></div>
+   <div><strong>84</strong><small>Posts</small></div>
+   <div><strong>12</strong><small>Courses</small></div>
+  </div>
+
+  <div class="lecturer-actions">
+   <button class="btn" data-action="follow" data-id="fatou">
+    ${icon("user-round")} ${active(state.following,"fatou")?"Following":"Follow"}
+   </button>
+   <button class="btn secondary" data-action="message" data-id="fatou">
+    ${icon("message-square")} Message
+   </button>
+  </div>
+
+  <div class="lecturer-about">
+   <h2>About</h2>
+   <p>Teaching databases and software engineering. Research in African language AI.</p>
+   <div class="lecturer-office">
+    ${icon("briefcase-business")}
+    <span>Office hours: <strong>Tue and Thu 2–4pm</strong></span>
+   </div>
+  </div>
+
+  <div class="lecturer-section">
+   <h2>Courses taught:</h2>
+   <div class="course-chips">
+    <div class="course-chip">
+     ${icon("database")}
+     <span><strong>CSC 301</strong><small>Databases</small></span>
+    </div>
+    <div class="course-chip purple">
+     ${icon("code")}
+     <span><strong>CSC 402</strong><small>Software Engineering</small></span>
+    </div>
+   </div>
+  </div>
+
+  <div class="lecturer-section">
+   <h2>Research interests:</h2>
+   <div class="research-chips">
+    <span class="research-chip">${icon("sparkles")} AI</span>
+    <span class="research-chip">${icon("monitor")} EdTech</span>
+    <span class="research-chip">${icon("chart-no-axes-combined")} Data Science</span>
+   </div>
+  </div>
+
+  <div class="lecturer-tabs">
+   ${tabs.map(t=>`
+    <button class="${tab===t?"active":""}" data-profile-tab="${t}">${t}</button>
+   `).join("")}
+  </div>
+
+  <div class="lecturer-feed">
+   ${tabContent}
+  </div>
+ </section>`;
+}function savedContent(){const so=opportunities.filter(o=>state.saved.has(o.id)),sp=state.posts.filter(p=>state.saved.has(p.id));return so.map(opp).join("")+sp.map(post).join("")+(!so.length&&!sp.length?empty("Nothing saved yet","Save posts and opportunities to see them here."):"")}
 function campus(){const t=state.campusTab,tabs=["Feed","Opportunities","Notes","Saved"];let content="";if(t==="Feed")content=`${heading("Latest from campus")}${state.posts.map(post).join("")}`;if(t==="Opportunities")content=`<label class="search-field">${icon("search")}<span class="sr-only">Search opportunities</span><input id="search-input" type="search" placeholder="Search opportunities…" value="${esc(state.query)}"></label><div class="chips">${["All","Scholarship","Internship","Grant","Fellowship"].map(x=>`<button class="${state.filter===x?"active":""}" data-filter="${x}">${x}</button>`).join("")}</div>${opportunities.filter(o=>(!state.filter||state.filter==="All"||o.type===state.filter)&&`${o.title} ${o.org} ${o.place}`.toLowerCase().includes(state.query.toLowerCase())).map(opp).join("")||empty("No opportunities found","Try another search or category.")}`;if(t==="Notes")content=notesContent();if(t==="Saved")content=savedContent();return `<div class="content"><span class="eyebrow">THE KIJARA COMMUNITY</span><h1 class="page-title">Campus feed</h1><p class="subtitle">Conversations, opportunities and ideas from your community.</p><div class="tabs">${tabs.map(x=>`<button class="${t===x?"active":""}" data-campus-tab="${x}">${x}</button>`).join("")}</div>${content}</div>`}
 function institution(){const x=institutions.find(i=>i.id===state.institution)||institutions[0],tabs=["Feed",x.id==="knust"?"Colleges":"Faculties","Groups","Events","About"];let content="";if(state.institutionTab==="Feed")content=`<article class="card"><h3>Welcome to ${esc(x.short)}</h3><p>${esc(x.about)}</p><div class="stats"><div><strong>${x.students}</strong><small>Students</small></div><div><strong>${x.followers}</strong><small>Followers</small></div><div><strong>${x.groups}</strong><small>Groups</small></div></div>${btn("Explore campus feed","view","campus")}</article>${state.posts.slice(0,2).map(post).join("")}`;if(state.institutionTab==="Faculties"||state.institutionTab==="Colleges")content=`<h3>${state.institutionTab}</h3>${["Engineering","Science","Business and Public Administration","Arts and Social Sciences","Health Sciences"].map((n,i)=>`<article class="card row"><div class="grow"><strong>${n}</strong><div class="muted">Academic community · Demo content</div></div>${btn("Explore","view","department","secondary")}</article>`).join("")}`;if(state.institutionTab==="Groups")content=`${["Student Union","Technology & Innovation","Entrepreneurship Network","Green Campus Society"].map((n,i)=>`<article class="card row"><div class="grow"><strong>${n}</strong><div class="muted">Campus community</div></div>${btn(active(state.joined,"g"+i)?"Joined ✓":"Join","join","g"+i,"secondary")}</article>`).join("")}`;if(state.institutionTab==="Events")content=`${["Campus orientation and welcome","Research and innovation showcase","Community service day"].map((n,i)=>`<article class="card"><span class="tag gold">Campus event</span><h3>${n}</h3><p>Connect with students, staff and the wider community. Event information is illustrative.</p></article>`).join("")}`;if(state.institutionTab==="About")content=`<article class="card"><h3>About ${esc(x.name)}</h3><p>${esc(x.about)}</p><p>📍 ${esc(x.location)}</p><p>This institution page is a demonstration of KIJARA's institutional community experience.</p></article>`;return `<div class="profile-cover ${x.id==="knust"?"knust":""}"><button class="cover-back" data-view="discover" aria-label="Back">${icon("arrow-left")}</button></div><article class="profile-body"><span class="seal">${x.short}</span><span class="eyebrow">INSTITUTION COMMUNITY</span><h1>${esc(x.name)} <span class="verified">✦</span></h1><p>${esc(x.location)}</p><p>${esc(x.about)}</p><div class="actions">${btn(active(state.following,x.id)?"Following ✓":"Follow institution","follow",x.id)}${btn("Share","share",x.id,"secondary")}</div></article><div class="tabs institution-tabs">${tabs.map(t=>`<button class="${state.institutionTab===t?"active":""}" data-institution-tab="${t}">${t}</button>`).join("")}</div><div class="institution-content">${content}</div>`}
 function discover(){const tabs=["All","People","Institutions","Opportunities","Groups"];let content="";if(state.discoverTab==="All"||state.discoverTab==="People")content+=`${heading("People to connect")}${people.filter(p=>`${p.name} ${p.role}`.toLowerCase().includes(state.query.toLowerCase())).map(personRow).join("")}`;if(state.discoverTab==="All"||state.discoverTab==="Institutions")content+=`${heading("Institutions")}${institutions.filter(i=>`${i.name} ${i.location}`.toLowerCase().includes(state.query.toLowerCase())).map(i=>`<article class="card"><div class="row"><span class="seal">${i.short}</span><div class="grow"><strong>${esc(i.name)}</strong><div class="muted">${esc(i.location)}</div></div></div><p>${esc(i.about)}</p>${btn("View institution →","institution",i.id)}</article>`).join("")}`;if(state.discoverTab==="All"||state.discoverTab==="Opportunities")content+=`${heading("Opportunities")}${opportunities.filter(o=>`${o.title} ${o.org}`.toLowerCase().includes(state.query.toLowerCase())).map(opp).join("")}`;if(state.discoverTab==="All"||state.discoverTab==="Groups")content+=`${heading("Communities")}${["Green Campus Society","African Women in Technology","Student Entrepreneurs Network"].map((n,i)=>`<article class="card row"><div class="grow"><strong>${n}</strong><div class="muted">Community · Africa</div></div>${btn(active(state.joined,"d"+i)?"Joined ✓":"Join","join","d"+i,"secondary")}</article>`).join("")}`;return `<div class="content"><span class="eyebrow">EXPLORE ACROSS AFRICA</span><h1 class="page-title">Discover your community.</h1><p class="subtitle">Find people, institutions, groups and opportunities.</p><label class="search-field">${icon("search")}<span class="sr-only">Search Kijara</span><input id="search-input" type="search" placeholder="Search people, places, opportunities…" value="${esc(state.query)}"></label><div class="tabs">${tabs.map(t=>`<button class="${state.discoverTab===t?"active":""}" data-discover-tab="${t}">${t}</button>`).join("")}</div>${content}</div>`}
@@ -154,7 +449,123 @@ function detail(){const o=opportunities.find(x=>x.id===state.selected);if(!o)ret
 function department(){return `<div class="content"><span class="eyebrow">ACADEMIC COMMUNITY</span><h1 class="page-title">Department</h1><p class="subtitle">Connect learning, research and student life within your department.</p>${["Computer Science","Business Administration","Development Studies","Public Health"].map(n=>`<article class="card"><h3>${n}</h3><p>Department community · Academic updates, projects and peer connections.</p>${btn("Explore community","view","campus","secondary")}</article>`).join("")}</div>`}
 function society(){return `<div class="content"><span class="eyebrow">STUDENT LIFE</span><h1 class="page-title">Societies & groups</h1><p class="subtitle">Find your people through shared interests and action.</p>${["Green Campus Society","Technology & Innovation Club","Debate and Public Speaking","Entrepreneurship Society"].map((n,i)=>`<article class="card"><h3>${n}</h3><p>Meet peers, organise activities and contribute to your campus community.</p>${btn(active(state.joined,"soc"+i)?"Joined ✓":"Join society","join","soc"+i)}</article>`).join("")}</div>`}
 function rolePage(role){const data={employer:["EMPLOYER NETWORK","Find emerging talent.","Connect with students, graduates and skilled professionals across Africa.","Talent discovery","Share opportunities and build a pipeline of future talent."],government:["PUBLIC SECTOR NETWORK","Connect policy with people.","Bring institutions, communities and public opportunities closer together.","Public opportunities","Share programmes, updates and initiatives with communities."]}[role];return `<div class="content"><span class="eyebrow">${data[0]}</span><h1 class="page-title">${data[1]}</h1><p class="subtitle">${data[2]}</p><article class="card hero-card"><span class="eyebrow">${data[3]}</span><h2>${role==="employer"?"Build the future workforce.":"Make public opportunity visible."}</h2><p>${data[4]}</p></article>${heading("Explore KIJARA")}<div class="quick-grid"><button data-view="discover">${icon("compass")}Discover</button><button data-view="campus">${icon("briefcase-business")}Opportunities</button><button data-view="notifications">${icon("bell")}Updates</button></div></div>`}
-function reportPage(){return `<div class="content"><span class="eyebrow">COMMUNITY SAFETY</span><h1 class="page-title">Report a concern</h1><p class="subtitle">Help protect the KIJARA community by reporting suspicious or harmful activity.</p>${state.reportStatus?`<article class="card"><span class="tag">Report reference ${esc(state.reportStatus)}</span><h3 style="margin-top:12px">Your report was submitted</h3><p>Thank you for helping keep the community safer.</p></article>`:""}<article class="card"><form id="report-form"><label class="label" for="report-category">What are you reporting?</label><select id="report-category" required><option value="">Select a category</option><option>Suspicious account</option><option>Scam or fraudulent opportunity</option><option>Harassment or abuse</option><option>Impersonation</option><option>Other safety concern</option></select><label class="label" for="report-related">Related profile, post or opportunity (optional)</label><input id="report-related" placeholder="Name or link"><label class="label" for="report-details">Describe your concern</label><textarea id="report-details" minlength="10" required placeholder="Please describe what happened…"></textarea><label class="label" for="report-evidence">Public evidence link (optional)</label><input id="report-evidence" type="url" placeholder="https://…"><p class="muted">Do not include passwords, private identity documents or sensitive personal information.</p><button class="btn wide" id="report-submit" type="submit">Submit report</button></form></article></div>`}
+function dashboard(){
+ return `<div class="content">
+ <div class="org-welcome">
+  <div>
+   <span class="eyebrow">ORGANISATION ADMIN</span>
+   <p class="muted" style="margin:4px 0">Good morning,</p>
+   <h1>Mastercard Foundation</h1>
+   <span class="org-badge">${icon("badge-check")} Verified Partner</span>
+  </div>
+  <span class="seal" style="width:48px;height:48px">MF</span>
+ </div>
+
+ <article class="org-banner">
+  <svg class="cap-art" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+   <path d="M5 35L50 13L95 35L50 57L5 35Z" stroke="currentColor" stroke-width="2"/>
+   <path d="M23 45V63C39 77 61 77 77 63V45" stroke="currentColor" stroke-width="2"/>
+   <path d="M94 36V64" stroke="currentColor" stroke-width="2"/>
+   <circle cx="94" cy="68" r="4" fill="currentColor"/>
+  </svg>
+  <span class="eyebrow" style="color:#e5ca7a">OPPORTUNITY MANAGEMENT</span>
+  <h2>Post New Opportunity</h2>
+  <p>Reach talented youth across Africa.</p>
+  ${btn("Post New +","new-opportunity","new","gold")}
+ </article>
+
+ <div class="org-metrics">
+  <article class="org-metric">
+   <span class="metric-icon">${icon("users")}</span>
+   <small>Applicants</small>
+   <strong>1,240 <span class="metric-change">+18%</span></strong>
+  </article>
+  <article class="org-metric">
+   <span class="metric-icon" style="background:#fbf2d9;color:#ae852a">${icon("star")}</span>
+   <small>Shortlisted</small>
+   <strong>86 <span class="metric-change">+12%</span></strong>
+  </article>
+ </div>
+
+ ${heading("Views")}
+ <article class="card">
+  <div class="row" style="justify-content:space-between">
+   <strong>Views</strong>
+   <span class="tag">Last 30 days</span>
+  </div>
+  <svg class="analytics-chart" viewBox="0 0 340 165" role="img" aria-label="Illustrative views chart showing growth over four weeks">
+   <defs>
+    <linearGradient id="viewsFill" x1="0" y1="0" x2="0" y2="1">
+     <stop offset="0" stop-color="#26966a" stop-opacity=".45"/>
+     <stop offset="1" stop-color="#26966a" stop-opacity=".03"/>
+    </linearGradient>
+   </defs>
+   <g stroke="#e8eee8" stroke-width="1">
+    <path d="M28 20H330M28 52H330M28 84H330M28 116H330M28 145H330"/>
+   </g>
+   <g fill="#87958b" font-size="9">
+    <text x="2" y="23">8K</text><text x="2" y="55">6K</text>
+    <text x="2" y="87">4K</text><text x="2" y="119">2K</text>
+    <text x="12" y="148">0</text>
+   </g>
+   <path d="M28 125C55 122 64 95 91 91S131 105 157 80S196 42 225 55S272 48 300 36S319 30 330 28V145H28Z" fill="url(#viewsFill)"/>
+   <path d="M28 125C55 122 64 95 91 91S131 105 157 80S196 42 225 55S272 48 300 36S319 30 330 28" fill="none" stroke="#26966a" stroke-width="2.5"/>
+   <g fill="#c6a45d" stroke="white" stroke-width="2">
+    <circle cx="91" cy="91" r="4"/><circle cx="225" cy="55" r="4"/><circle cx="330" cy="28" r="4"/>
+   </g>
+   <g fill="#758579" font-size="9" text-anchor="middle">
+    <text x="55" y="160">Wk 1</text><text x="137" y="160">Wk 2</text><text x="225" y="160">Wk 3</text><text x="310" y="160">Wk 4</text>
+   </g>
+  </svg>
+  <p class="muted">Illustrative analytics · Sample data only</p>
+ </article>
+
+ ${heading("Analytics by Country","discover")}
+ <article class="card">
+  ${[
+   ["🇬🇲","Gambia",32,"#26966a"],
+   ["🇬🇭","Ghana",28,"#c6a45d"],
+   ["🇳🇬","Nigeria",24,"#26966a"],
+   ["🇰🇪","Kenya",16,"#c6a45d"]
+  ].map(c=>`<div class="country-row">
+   <span class="country-flag">${c[0]}</span>
+   <span class="country-name">${c[1]}</span>
+   <span class="country-bar"><span style="width:${c[2]}%;background:${c[3]}"></span></span>
+   <span class="country-percent">${c[2]}%</span>
+  </div>`).join("")}
+ </article>
+
+ ${heading("Manage Scholarships","campus")}
+ <article class="card">
+  <div class="org-list-item">
+   <span class="org-thumb">MF</span>
+   <div class="grow">
+    <h3>Mastercard Foundation Scholars Program 2025</h3>
+    <p>Undergraduate · 240 applicants</p>
+   </div>
+   <span class="tag">Active</span>
+  </div>
+  <div class="org-list-item">
+   <span class="org-thumb" style="background:#356b50">YL</span>
+   <div class="grow">
+    <h3>Youth Leadership Accelerator</h3>
+    <p>Certificate · 98 applicants</p>
+   </div>
+   <span class="tag">Active</span>
+  </div>
+ </article>
+
+ ${heading("Partner Institutions","discover")}
+ <article class="card">
+  <div class="org-partners">
+   <div class="org-partner"><span class="org-partner-mark">UG</span><small>University of Ghana</small></div>
+   <div class="org-partner"><span class="org-partner-mark">${icon("landmark")}</span><small>University of The Gambia</small></div>
+   <div class="org-partner"><span class="org-partner-mark">ABU</span><small>Ahmadu Bello University</small></div>
+   <div class="org-partner"><span class="org-partner-mark">UoN</span><small>University of Nairobi</small></div>
+  </div>
+ </article>
+ </div>`;
+}
 function dashboard(){return `<div class="content"><span class="eyebrow">COMMUNITY OPERATIONS</span><h1 class="page-title">KIJARA dashboard</h1><p class="subtitle">A prototype overview of community activity and safety workflows.</p><div class="dashboard-grid">${[["12.4k","Learners"],["3.1k","Connections"],["42","Communities"],["0","Pending reports"]].map(x=>`<article class="card"><strong>${x[0]}</strong><div class="muted">${x[1]}</div></article>`).join("")}</div>${heading("Moderation and safety")}<article class="card"><h3>Report handling</h3><p>Reports should be reviewed by authorised moderators using a documented process. This dashboard currently shows sample information only.</p>${btn("Open report form","view","report","secondary")}</article>${heading("Institution network")}<article class="card"><h3>Institution communities</h3><p>Explore participating institution demo pages.</p>${btn("View institutions","view","discover")}</article></div>`}
   function navItems(){return [["learner","Home","house"],["campus","Campus","newspaper"],["discover","Discover","compass"],["notifications","Alerts","bell"],["mentor","Mentors","users"]]}
 function render(){
@@ -180,9 +591,34 @@ document.addEventListener("click",e=>{
  if(institutionTab){state.institutionTab=institutionTab.dataset.institutionTab;render();return}
  const filter=e.target.closest("[data-filter]");
  if(filter){state.filter=filter.dataset.filter;render();return}
- const actionButton=e.target.closest("[data-action]");
+ const reason=e.target.closest(".scam-reason");
+ if(reason){
+  document.querySelectorAll(".scam-reason").forEach(x=>x.classList.remove("selected"));
+  reason.classList.add("selected");
+  const radio=reason.querySelector('input[type="radio"]');
+  if(radio)radio.checked=true;
+ }
+  const profileTab=e.target.closest("[data-profile-tab]");
+ if(profileTab){
+  state.roleTab=profileTab.dataset.profileTab;
+  render();
+  return;
+ }
+const actionButton=e.target.closest("[data-action]");
  if(!actionButton)return;
  const action=actionButton.dataset.action,id=actionButton.dataset.id;
+ if(action==="new-opportunity"){
+  notice("Opportunity creation will be connected to the organisation publishing service. if(action==="message"){
+  notice("Messaging will be available when KIJARA's private messaging service is connected.");
+  return;
+ }
+
+ if(action==="profile-menu"){
+  notice("Profile options will be available in the full account system.");
+  return;
+ }");
+  return;
+ }
  if(action==="enter"){
   const role=$("role-select")?.value||"learner";
   setView(role);
@@ -230,21 +666,29 @@ document.addEventListener("click",e=>{
   return;
  }
  if(action==="verify-role"){
-  state.verificationRole=id;
-  render();
-  return;
- }
- if(action==="verify-next"){
-  state.verificationStep=1;
-  render();
-  return;
- }
- if(action==="verify-reset"){
-  state.verificationStep=0;
-  state.verificationStatus="draft";
-  render();
-  return;
- }
+ state.verificationRole=id;
+ render();
+ return;
+}
+
+if(action==="verify-next"){
+ state.verificationStep=1;
+ render();
+ return;
+}
+
+if(action==="verify-back"){
+ state.verificationStep=0;
+ render();
+ return;
+}
+
+if(action==="verify-reset"){
+ state.verificationStep=0;
+ state.verificationStatus="draft";
+ render();
+ return;
+}
 });
 document.addEventListener("input",e=>{
  if(e.target.id==="search-input"){
@@ -283,21 +727,33 @@ document.addEventListener("submit",async e=>{
   return;
  }
  if(form.id==="verify-form"){
-  e.preventDefault();
-  const name=$("verify-name").value.trim();
-  const affiliation=$("verify-affiliation").value.trim();
-  const about=$("verify-about").value.trim();
-  if(name.length<2||affiliation.length<2||about.length<10){
-   notice("Please complete all profile details.",true);
-   return;
-  }
-  state.verifyName=name;
-  state.verifyAffiliation=affiliation;
-  state.verifyAbout=about;
-  state.verificationStep=2;
-  render();
+ e.preventDefault();
+
+ const institution=$("verify-institution").value;
+ const name=$("verify-name").value.trim();
+ const idNumber=$("verify-id").value.trim();
+ const email=$("verify-email").value.trim();
+ const file=$("verify-file").files[0];
+
+ if(!institution||name.length<2||!idNumber||!email){
+  notice("Please complete all required fields.",true);
   return;
  }
+
+ if(file&&file.size>5*1024*1024){
+  notice("Your selected document exceeds 5MB.",true);
+  return;
+ }
+
+ state.verifyName=name;
+ state.verifyInstitution=institution;
+ state.verificationStatus="submitted";
+ state.verificationStep=2;
+
+ render();
+ window.scrollTo({top:0,behavior:"smooth"});
+ return;
+}
  if(form.id==="report-form"){
   e.preventDefault();
   if(state.busy)return;
