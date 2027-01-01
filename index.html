@@ -8,7 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js">
+  
+</script>
 /* KIJARA — Report scam and organisation dashboard */
 .scam-alert{display:flex;gap:12px;align-items:flex-start;background:#fff0ec;border:1px solid #e9b5a9;border-radius:13px;padding:15px;color:#a52f29}
 .scam-alert>svg{width:34px;height:34px;flex:none}
@@ -168,7 +170,7 @@
 .verify-benefit small{font-size:10px;color:var(--muted)}
 .verify-benefit>svg{margin-left:auto;color:var(--muted);width:16px;height:16px}
 @media(max-width:520px){.verify-shell{padding:0}.verify-form-card{padding:13px}.verify-role{padding:12px}.verify-role-icon{width:42px;height:42px}}
-<style>
+
 :root{--forest:#053b2b;--deep:#032c20;--green:#086744;--leaf:#e9f2e5;--gold:#c5a458;--cream:#f8f7ee;--paper:#fffefa;--ink:#173b2b;--muted:#718477;--line:#dce7d9}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--forest);color:var(--ink);font-family:"DM Sans",sans-serif}button,input,select,textarea{font-family:"DM Sans",sans-serif;font-size:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button{border:0}[hidden]{display:none!important}
 .stage{min-height:100vh;padding:24px 22px 54px;position:relative;overflow:hidden;background:radial-gradient(circle at 88% 85%,#18553c 0,transparent 27%),radial-gradient(circle at 7% 25%,#104933 0,transparent 28%),var(--forest)}
@@ -262,8 +264,8 @@ const state={
  dashboardFilter:"All",
  reports:[],
  reportStatus:null
-};:"",filter:"All",saved:new Set(),liked:new Set(),following:new Set(),joined:new Set(),connected:new Set(),comments:{},commentOpen:null,notes:[],posts:[...posts],selected:"o1",loading:false,loadError:false,sdkReady:false,busy:false,notificationFilter:"All",notificationDetail:null,read:new Set(),trackerFilter:"All",verificationStep:0,verificationRole:"Student",verificationStatus:"draft",groupTab:"Posts",roleTab:"Overview",dashboardFilter:"All",reports:[],reportStatus:null};
-const active=(set,id)=>set.has(id);
+};
+  const active=(set,id)=>set.has(id);
 const btn=(label,action,id,kind="")=>`<button class="btn ${kind}" data-action="${action}" data-id="${esc(id)}">${label}</button>`;
 const heading=(label,view)=>`<div class="section-heading"><h2>${label}</h2>${view?`<button class="text-button" data-view="${view}">View all →</button>`:""}</div>`;
 const empty=(title,description)=>`<div class="empty">${icon("leaf")}<h3>${title}</h3><p>${description}</p></div>`;
