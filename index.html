@@ -115,12 +115,18 @@
 .signin .roles{display:flex;gap:8px;justify-content:center;margin:22px 0}
 .signin .roles span{padding:8px 12px;border-radius:999px;background:#e9f3ec;color:#065f3d;font-size:12px;font-weight:700}
 .signin .links{text-align:center;font-size:13px;color:#065f3d}
-   .phone-inner:has(.splash),.phone-inner:has(.signin){padding-bottom:0}.splash{box-sizing:border-box;height:100vh}
+   .phone-inner:has(.splash),.phone-inner:has(.signin){padding-bottom:0}.splash{box-sizing:border-box;height:100vh}.splash{background:radial-gradient(ellipse at 15% 105%,#d9a44155,transparent 45%),radial-gradient(ellipse at 90% 85%,#d9a44133,transparent 40%),radial-gradient(circle at 50% 30%,#0a5a3c,#032e1f 75%)}
+.splash-art{width:230px;height:230px;margin-bottom:8px}
+.splash .divider{color:#d9a441;margin:16px 0 0}
+.splash .dots{color:#d9a441;letter-spacing:6px;margin-top:36px}
+.splash .dots span{display:inline-block;width:22px;height:5px;border-radius:3px;background:#d9a441;vertical-align:middle;margin-right:8px}
+.splash .africa{font-size:52px;filter:sepia(1) saturate(2) hue-rotate(5deg);opacity:.85;margin:6px 0}
+.splash .ubuntu{font-size:13px;color:#f7e8c3}
+.splash .tap{margin-top:18px}
 </style>
 <script>
 window._kStep=0;
-const splashHTML=`<section class="splash" id="splash"><div class="k-emblem">K</div><h1>KIJARA</h1><p class="motto">I am because you are</p><p class="origin">THE HOME OF AFRICAN NATIONS</p><p class="tap">TAP TO CONTINUE</p></section>`;
-const signinHTML=`<section class="signin"><div class="logo">✦ KIJARA</div><h2>Welcome back</h2><p>Sign in to continue to your community.</p><label>PHONE OR EMAIL</label><input placeholder="you@example.com"><label>PASSWORD</label><input type="password" placeholder="••••••••"><button class="continue" data-view="learner">Continue →</button><button class="google" data-view="learner">G&nbsp; Continue with Google</button><div class="roles"><span>Students</span><span>Lecturers</span><span>Alumni</span></div><p class="links">Forgot password? &nbsp;·&nbsp; <b>Create account</b></p><p class="links" style="color:#999">Demo sign in, no real password is checked.</p></section>`;
+const splashHTML=`<section class="splash" id="splash"><svg class="splash-art" viewBox="0 0 220 220"><circle cx="110" cy="110" r="102" fill="none" stroke="#d9a441" stroke-width="2"/><circle cx="110" cy="110" r="94" fill="none" stroke="#d9a441"/><g stroke="#e8bd62" stroke-width="2">${Array.from({length:13},(_,i)=>{const a=Math.PI*(i/12);return `<line x1="${110+34*Math.cos(a)}" y1="${92-34*Math.sin(a)}" x2="${110+52*Math.cos(a)}" y2="${92-52*Math.sin(a)}"/>`}).join('')}</g><path d="M76 92a34 34 0 0 1 68 0z" fill="#e8bd62"/><text x="52" y="168" font-family="Georgia" font-size="105" fill="#e8bd62">K</text><path d="M118 96l34-8 18 14-8 18 10 22-16 30-10-24-18-6-14-22z" fill="none" stroke="#e8bd62" stroke-width="2"/></svg><h1>KIJARA</h1><p class="motto">— I am because you are —</p><p class="origin">THE HOME OF AFRICAN NATIONS</p><p class="divider">◆</p><p class="dots"><span></span>● ●</p><p class="africa">🌍</p><p class="ubuntu">Ubuntu &nbsp;•&nbsp; Community &nbsp;•&nbsp; Opportunity</p><p class="tap">TAP TO CONTINUE</p></section>`;const signinHTML=`<section class="signin"><div class="logo">✦ KIJARA</div><h2>Welcome back</h2><p>Sign in to continue to your community.</p><label>PHONE OR EMAIL</label><input placeholder="you@example.com"><label>PASSWORD</label><input type="password" placeholder="••••••••"><button class="continue" data-view="learner">Continue →</button><button class="google" data-view="learner">G&nbsp; Continue with Google</button><div class="roles"><span>Students</span><span>Lecturers</span><span>Alumni</span></div><p class="links">Forgot password? &nbsp;·&nbsp; <b>Create account</b></p><p class="links" style="color:#999">Demo sign in, no real password is checked.</p></section>`;
 function showK(){const old=document.querySelector('.welcome-screen');if(old)old.outerHTML=window._kStep?signinHTML:splashHTML;}
 new MutationObserver(showK).observe(document.getElementById('phone-inner'),{childList:true});
 showK();
