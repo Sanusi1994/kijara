@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KIJARA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#FAF9F3;color:#102B4A}
+button{font-family:inherit;cursor:pointer}
+#notice{position:fixed;left:16px;right:16px;bottom:18px;z-index:99;background:#063B29;color:#fff;padding:14px 16px;border-radius:14px;text-align:center;font-size:14px;display:none}
+#notice.error{background:#B3261E}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="notice"></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const active=(set,id)=>set.has(id);
+
+const state={
+ view:"welcome",
+ roleTab:"Posts",
+ following:new Set(),
+ liked:new Set(),
+ saved:new Set(),
+ commentOpen:"",
+ comments:{},
+ verifyName:"",
+ verifyInstitution:"",
+ verifyAbout:"",
+ verificationRole:"Student",
+ verificationStep:0,
+ joinCountry:"The Gambia",
+ joinUniversity:"University of The Gambia",
+ joinRole:"Student",
+ universityQuery:""
+};
+
+function notice(msg,isError){
+ const n=$("notice");
+ n.textContent=msg;
+ n.className=isError?"error":"";
+ n.style.display="block";
+ clearTimeout(notice.t);
+ notice.t=setTimeout(()=>n.style.display="none",2600);
+}
+
+function setView(view){
+ state.view=view;
+ render();
+ window.scrollTo(0,0);
+}
+
+function welcome(){
+ return `<section style="min-height:100svh;display:grid;place-items:center;text-align:center;padding:24px">
+  <div>
+   <h1 style="font-family:Georgia,serif;letter-spacing:8px;color:#063B29">KIJARA</h1>
+   <p>Skeleton working.</p>
+   <button data-view="locationSetup" style="padding:14px 26px;border:0;border-radius:99px;background:#063B29;color:#fff;font-weight:700">Test navigation</button>
+  </div>
+ </section>`;
+}
+
+function locationSetup(){
+ return `<section style="padding:40px 24px;text-align:center">
+  <h1>Location setup placeholder</h1>
+  <button data-view="welcome" style="padding:14px 26px;border:0;border-radius:99px;background:#D4A62A;color:#063B29;font-weight:700">Back to welcome</button>
+ </section>`;
+}
+
+const pages={welcome,locationSetup};
+
+function render(){
+ const page=pages[state.view]||welcome;
+ $("app").innerHTML=page();
+}
+
+document.addEventListener("click",e=>{
+ const viewButton=e.target.closest("[data-view]");
+ if(viewButton){
+  e.preventDefault();
+  setView(viewButton.dataset.view);
+  return;
+ }
+ const actionButton=e.target.closest("[data-action]");
+ if(!actionButton)return;
+ const action=actionButton.dataset.action,id=actionButton.dataset.id;
+ if(action==="follow"){
+  state.following.has(id)?state.following.delete(id):state.following.add(id);
+  render();return;
+ }
+ if(action==="like"){
+  state.liked.has(id)?state.liked.delete(id):state.liked.add(id);
+  render();return;
+ }
+ if(action==="save"){
+  state.saved.has(id)?state.saved.delete(id):state.saved.add(id);
+  notice(state.saved.has(id)?"Saved":"Removed from saved");
+  render();return;
+ }
+});
+
+render();
+</script>
+</body>
+</html>
