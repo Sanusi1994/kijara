@@ -118,8 +118,10 @@
 .phone-inner:has(.splash),.phone-inner:has(.signin){padding-bottom:0}
 body:has(.splash) .masthead,body:has(.splash) .screen-picker,body:has(.signin) .masthead,body:has(.signin) .screen-picker{display:none}
 .stage:has(.splash),.stage:has(.signin){display:block}
-.splash,.signin{max-width:520px;margin:auto}
-</style>
+.signin{max-width:520px;margin:auto}
+body:has(.splash){margin:0;background:#043d28}
+body:has(.splash) .stage,body:has(.splash) .phone,body:has(.splash) .phone-inner{width:100%;max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
+.splash{width:100%}</style>
 <script>
 window._kStep=0;
 const splashHTML=`<section class="splash" id="splash"><svg class="splash-art" viewBox="0 0 300 300"><circle cx="150" cy="150" r="138" fill="none" stroke="#d9a441" stroke-width="3"/><circle cx="150" cy="150" r="124" fill="none" stroke="#d9a441"/><g stroke="#e8bd62" stroke-width="3" stroke-linecap="round"><path d="M150 35v28M105 48l14 24M195 48l-14 24M68 82l24 14M232 82l-24 14"/></g><text x="82" y="205" font-family="Georgia" font-size="118" fill="#e8bd62">K</text><path d="M178 92l38-10 34 22 8 34-22 18 6 34-24 48-14 12-10-42-24-28-18-12 8-34-18-18 20-16z" fill="#d9a441"/><text x="150" y="272" text-anchor="middle" fill="#e8bd62" font-size="18">✦ ✦ ✦</text></svg><h1>KIJARA</h1><p class="motto">I am because you are</p><p class="origin">THE HOME OF AFRICAN NATIONS</p><svg class="waves" viewBox="0 0 400 120" preserveAspectRatio="none"><g fill="none" stroke="#d9a441"><path d="M0 45 Q100 5 200 45 T400 45"/><path d="M0 70 Q100 30 200 70 T400 70"/><path d="M0 95 Q100 55 200 95 T400 95"/></g></svg><p class="ubuntu">Ubuntu · Umoja · Harambee</p></section>`;
