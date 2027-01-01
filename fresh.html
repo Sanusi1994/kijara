@@ -87,6 +87,27 @@ button{font-family:inherit;cursor:pointer}
 .auth-summary small{color:#64707C}
 .auth-switch{margin-top:18px;text-align:center;color:#64707C;font-size:14px}
 .auth-switch button{border:0;background:none;color:#078B59;font-weight:800;font-size:14px}
+.home{max-width:650px;margin:auto;padding:20px 17px 110px}
+.home-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.home-head h1{font-family:Georgia,serif;letter-spacing:4px;font-size:26px;color:#063B29;margin:0}
+.home-head small{display:block;color:#64707C;letter-spacing:0;font-family:system-ui}
+.avatar{width:48px;height:48px;border-radius:50%;background:#087B4D;color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.post{background:#fff;border:1px solid #EAEAE5;border-radius:17px;padding:16px;margin-bottom:14px;box-shadow:0 4px 13px #00000008}
+.post-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.post-head strong{display:block;font-size:15px}
+.post-head small{color:#64707C;font-size:12px}
+.follow{margin-left:auto;border:1px solid #159B65;color:#078B59;background:#fff;border-radius:99px;padding:7px 14px;font-weight:700;font-size:13px}
+.follow.on{background:#078B59;color:#fff}
+.post p{margin:0 0 14px;line-height:1.55;font-size:15px}
+.post-actions{display:flex;gap:8px;border-top:1px solid #F0F0EA;padding-top:12px}
+.post-actions button{display:flex;align-items:center;gap:6px;border:0;background:none;color:#64707C;font-weight:600;font-size:13px;padding:6px 8px}
+.post-actions svg{width:20px;height:20px}
+.post-actions button.on{color:#C2185B}
+.post-actions button.saved{color:#D4A62A}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #EAEAE5;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:50}
+.bottom-nav button{border:0;background:none;display:grid;place-items:center;gap:3px;color:#8A949E;font-size:11px;font-weight:600;padding:6px}
+.bottom-nav svg{width:24px;height:24px}
+.bottom-nav button.active{color:#078B59}
 </style>
 </head>
 <body>
@@ -125,6 +146,30 @@ award:'<circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/>',
 };
 function icon(name){
  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||""}</svg>`;
+}
+ Object.assign(ICONS,{
+home:'<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22v-8h6v8"/>',
+compass:'<circle cx="12" cy="12" r="10"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"/>',
+bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/>',
+heart:'<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/>',
+"message-circle":'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/>',
+bookmark:'<path d="M6 3h12v18l-6-4-6 4Z"/>',
+plus:'<path d="M12 5v14M5 12h14"/>'
+});
+const POSTS=[
+ {id:"p1",name:"Dr. Awa Njie",role:"Lecturer · UTG",time:"2h",text:"Our final year Computer Science students present their capstone projects this Friday at Brikama Campus. Industry mentors are warmly invited.",likes:48,comments:12},
+ {id:"p2",name:"Fatou Jallow",role:"Student · UTG",time:"5h",text:"Just joined the Data Science Society. Who else is preparing for the national hackathon next month?",likes:31,comments:8},
+ {id:"p3",name:"Prof. Lamin Touray",role:"Mentor · AIUWA",time:"1d",text:"Scholarship alert: applications for the West Africa Research Fellowship close on 30 January. Final year students, do not miss this.",likes:96,comments:23}
+];
+function initials(name){
+ return name.replace(/^(Dr\.|Prof\.)\s*/,"").split(" ").map(w=>w[0]).slice(0,2).join("");
+}
+function bottomNav(activeTab){
+ const tabs=[["home","Home","home"],["discover","Discover","compass"],["notifications","Alerts","bell"],["profile","Profile","user"]];
+ return `<nav class="bottom-nav">${tabs.map(t=>`
+  <button class="${activeTab===t[0]?"active":""}" data-view="${t[0]}">${icon(t[2])}<span>${t[1]}</span></button>`).join("")}
+ </nav>`;
 }
 
 const COUNTRIES=[
@@ -304,8 +349,37 @@ function auth(){
   <button class="verify-back" data-view="verification">Back</button>
  </section>`;
 }
-const pages={welcome,locationSetup,verification,auth};
- function render(){
+function home(){
+ return `<section class="home">
+  <div class="home-head">
+   <div class="avatar">${initials(state.verifyName||"Kijara User")}</div>
+   <div><h1>KIJARA</h1><small>${esc(state.verifyName||"Welcome")} · ${esc(state.joinRole)}</small></div>
+  </div>
+  ${POSTS.map(p=>`
+  <article class="post">
+   <div class="post-head">
+    <div class="avatar">${initials(p.name)}</div>
+    <div><strong>${p.name}</strong><small>${p.role} · ${p.time}</small></div>
+    <button class="follow ${state.following.has(p.id)?"on":""}" data-action="follow" data-id="${p.id}">
+     ${state.following.has(p.id)?"Following":"Follow"}
+    </button>
+   </div>
+   <p>${p.text}</p>
+   <div class="post-actions">
+    <button class="${state.liked.has(p.id)?"on":""}" data-action="like" data-id="${p.id}">${icon("heart")}${p.likes+(state.liked.has(p.id)?1:0)}</button>
+    <button data-action="comment" data-id="${p.id}">${icon("message-circle")}${p.comments}</button>
+    <button class="${state.saved.has(p.id)?"saved":""}" data-action="save" data-id="${p.id}">${icon("bookmark")}Save</button>
+   </div>
+  </article>`).join("")}
+ </section>${bottomNav("home")}`;
+}
+function placeholder(title,tab){
+ return `<section class="home"><h1>${title}</h1><p class="location-intro">Coming next.</p></section>${bottomNav(tab)}`;
+}
+function discover(){return placeholder("Discover","discover");}
+function notifications(){return placeholder("Notifications","notifications");}
+function profile(){return placeholder("Profile","profile");}
+const pages={welcome,locationSetup,verification,auth,home,discover,notifications,profile}; function render(){
  const page=pages[state.view]||welcome;
  $("app").innerHTML=page();
 }
@@ -338,9 +412,10 @@ document.addEventListener("click",e=>{
   const pass=$("auth-password").value;
   if(!email.includes("@")){notice("Enter a valid email",true);return;}
   if(pass.length<8){notice("Password needs at least 8 characters",true);return;}
-  notice("Account created. Welcome to KIJARA, "+state.verifyName);
+    setView("home");
   return;
  }
+  if(action==="comment"){notice("Comments are coming next");return;}
  if(action==="follow"){
   state.following.has(id)?state.following.delete(id):state.following.add(id);
   render();return;
