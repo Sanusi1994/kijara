@@ -115,8 +115,7 @@
 .signin .roles{display:flex;gap:8px;justify-content:center;margin:22px 0}
 .signin .roles span{padding:8px 12px;border-radius:999px;background:#e9f3ec;color:#065f3d;font-size:12px;font-weight:700}
 .signin .links{text-align:center;font-size:13px;color:#065f3d}
-.splash{padding:0;max-width:none;margin:0;background:#043d28}.splash img{width:100%;height:100%;object-fit:cover;display:block}.splash-art{width:230px;height:230px;margin-bottom:8px}body:has(.splash),body:has(.signin){background:#043d28}body:has(.splash) .masthead,body:has(.splash) .screen-picker,body:has(.signin) .masthead,body:has(.signin) .screen-picker{display:none}.stage:has(.splash),.stage:has(.signin){display:block}.splash,.signin{max-width:430px;margin:auto}
-.splash .divider{color:#d9a441;margin:16px 0 0}
+.splash{padding:0;height:100dvh;box-sizing:border-box;overflow:hidden;position:relative;background:#043d28}.splash:before{content:"";position:absolute;inset:0;background:url(splash.jpg) center/cover;filter:blur(24px) brightness(.7)}.splash img{position:relative;width:100%;height:100%;object-fit:contain;display:block}.splash .divider{color:#d9a441;margin:16px 0 0}
 .splash .dots{color:#d9a441;letter-spacing:6px;margin-top:36px}
 .splash .dots span{display:inline-block;width:22px;height:5px;border-radius:3px;background:#d9a441;vertical-align:middle;margin-right:8px}
 .splash .africa{font-size:52px;filter:sepia(1) saturate(2) hue-rotate(5deg);opacity:.85;margin:6px 0}
