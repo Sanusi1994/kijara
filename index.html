@@ -1036,6 +1036,7 @@ document.addEventListener("click",e=>{
   render();
   return;
  }
+  
 const actionButton=e.target.closest("[data-action]");
  if(!actionButton)return;
  const action=actionButton.dataset.action,id=actionButton.dataset.id;
