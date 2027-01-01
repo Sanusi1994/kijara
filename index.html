@@ -1143,7 +1143,35 @@ const btn=(label,action,id,kind="")=>`<button class="btn ${kind}" data-action="$
 const heading=(label,view)=>`<div class="section-heading"><h2>${label}</h2>${view?`<button class="text-button" data-view="${view}">View all →</button>`:""}</div>`;
 const empty=(title,description)=>`<div class="empty">${icon("leaf")}<h3>${title}</h3><p>${description}</p></div>`;
 function header(){return `<header class="phone-header canva-header"><div class="brand"><span class="brand-mark">K</span>Kijara</div><div class="header-tools"><button class="icon-button" data-view="discover" aria-label="Search">${icon("search")}</button><button class="icon-button" data-view="privacy" aria-label="Privacy">${icon("shield-check")}</button><button class="icon-button" data-view="learner" aria-label="Learner profile">${icon("user-round")}</button></div></header>`}
-function welcome(){
+function signin(){
+return `<section style="min-height:100svh;background:#FAF9F3;padding:56px 24px;text-align:center">
+<div style="font-family:Georgia,serif;font-size:34px;letter-spacing:6px;color:#06442F">KIJARA</div>
+<p style="color:#6B7A6E;margin:8px 0 34px">Welcome back</p>
+<div style="max-width:380px;margin:0 auto;text-align:left">
+<label style="font-size:13px;font-weight:600;color:#06442F">Email or phone</label>
+<input style="width:100%;box-sizing:border-box;padding:14px;margin:7px 0 16px;border:1px solid #D8DED4;border-radius:12px;font-size:15px" placeholder="you@example.com">
+<label style="font-size:13px;font-weight:600;color:#06442F">Password</label>
+<input type="password" style="width:100%;box-sizing:border-box;padding:14px;margin:7px 0 22px;border:1px solid #D8DED4;border-radius:12px;font-size:15px" placeholder="Your password">
+<button data-view="home" style="width:100%;padding:15px;border:0;border-radius:99px;background:#06442F;color:#fff;font-size:16px;font-weight:700;cursor:pointer">Sign in</button>
+<p style="text-align:center;color:#6B7A6E;font-size:14px;margin-top:20px">New to KIJARA? <a href="#" data-view="signup" style="color:#B8860B;font-weight:700;text-decoration:none">Create account</a></p>
+</div></section>`;
+}
+  function signup(){
+return `<section style="min-height:100svh;background:#FAF9F3;padding:48px 24px;text-align:center">
+<div style="font-family:Georgia,serif;font-size:34px;letter-spacing:6px;color:#06442F">KIJARA</div>
+<p style="color:#6B7A6E;margin:8px 0 30px">Create your account</p>
+<div style="max-width:380px;margin:0 auto;text-align:left">
+<label style="font-size:13px;font-weight:600;color:#06442F">Full name</label>
+<input style="width:100%;box-sizing:border-box;padding:14px;margin:7px 0 14px;border:1px solid #D8DED4;border-radius:12px;font-size:15px" placeholder="Your name">
+<label style="font-size:13px;font-weight:600;color:#06442F">Email or phone</label>
+<input style="width:100%;box-sizing:border-box;padding:14px;margin:7px 0 14px;border:1px solid #D8DED4;border-radius:12px;font-size:15px" placeholder="you@example.com">
+<label style="font-size:13px;font-weight:600;color:#06442F">Password</label>
+<input type="password" style="width:100%;box-sizing:border-box;padding:14px;margin:7px 0 20px;border:1px solid #D8DED4;border-radius:12px;font-size:15px" placeholder="Create a password">
+<button data-view="home" style="width:100%;padding:15px;border:0;border-radius:99px;background:#06442F;color:#fff;font-size:16px;font-weight:700;cursor:pointer">Create account</button>
+<p style="text-align:center;color:#6B7A6E;font-size:14px;margin-top:18px">Already have an account? <a href="#" data-view="signin" style="color:#B8860B;font-weight:700;text-decoration:none">Sign in</a></p>
+</div></section>`;
+}
+  function welcome(){
  return `
  <section class="kijara-splash">
 
