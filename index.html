@@ -571,7 +571,8 @@ function dashboard(){
 }
 function dashboard(){return `<div class="content"><span class="eyebrow">COMMUNITY OPERATIONS</span><h1 class="page-title">KIJARA dashboard</h1><p class="subtitle">A prototype overview of community activity and safety workflows.</p><div class="dashboard-grid">${[["12.4k","Learners"],["3.1k","Connections"],["42","Communities"],["0","Pending reports"]].map(x=>`<article class="card"><strong>${x[0]}</strong><div class="muted">${x[1]}</div></article>`).join("")}</div>${heading("Moderation and safety")}<article class="card"><h3>Report handling</h3><p>Reports should be reviewed by authorised moderators using a documented process. This dashboard currently shows sample information only.</p>${btn("Open report form","view","report","secondary")}</article>${heading("Institution network")}<article class="card"><h3>Institution communities</h3><p>Explore participating institution demo pages.</p>${btn("View institutions","view","discover")}</article></div>`}
   function navItems(){return [["learner","Home","house"],["campus","Campus","newspaper"],["discover","Discover","compass"],["notifications","Alerts","bell"],["mentor","Mentors","users"]]}
-function render(){
+function reportPage(){return `<div class="feature-head"><span class="eyebrow">REPORT A CONCERN</span><h1 class="page-title">Report scam</h1><p>Help keep Kijara safe.</p></div><div class="feature-content"><article class="card"><h3>Report a concern</h3><p>This reporting flow is being completed.</p>${btn("Back to welcome","view","welcome","secondary")}</article></div>`}
+  function render(){
  const picker=$("screen-picker"),bottom=$("bottom-nav"),root=$("phone-inner");
  picker.innerHTML=screens.map(([id,label])=>`<button class="${state.view===id?"active":""}" data-view="${id}">${label}</button>`).join("");
  bottom.innerHTML=navItems().map(([id,label,ico])=>`<button class="${state.view===id?"active":""}" data-view="${id}">${icon(ico)}<span>${label}</span></button>`).join("");
