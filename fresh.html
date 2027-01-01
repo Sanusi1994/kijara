@@ -362,7 +362,8 @@ function welcome(){
   <p>The academic home for students, lecturers, mentors and alumni across Africa.</p>
   <button class="splash-enter" data-view="locationSetup">Enter KIJARA</button>
   <small>LEARN · CONNECT · RISE</small>
- </section>`;
+  <button class="menu-btn" data-action="open-menu">☰ All Screens</button>
+ </section>${menuSheet()}`;
 }
 function locationSetup(){
  const country=COUNTRIES.find(c=>c.name===state.joinCountry)||COUNTRIES[0];
