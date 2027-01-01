@@ -1001,6 +1001,7 @@ function lecturer(){
       <strong>Dr. Fatou Jallow</strong>
       <div class="muted">5h · Brikama Campus</div>
      </div>
+     
      <button class="icon-button" data-action="profile-menu" data-id="fatou">
       ${icon("more-horizontal")}
      </button>
@@ -1756,6 +1757,10 @@ if(action==="save-settings"){
  }
  if(action==="message"){
   notice("Messaging will be available when KIJARA's private messaging service is connected.");
+  return;
+ }
+   if(action==="mentor-request"){
+  notice("Mentorship request sent to Mariama Bah. She will respond in KIJARA.");
   return;
  }
  if(action==="profile-menu"){
