@@ -625,13 +625,13 @@ function tracker(){
  function menuSheet(){
  if(!state.menuOpen)return "";
  const item=(file,label,sub)=>`
-  <button data-action="go-external" data-file="${file}" data-id="${label}">
-   ${label}<small>${sub}</small>
-  </button>`;
- const own=(view,label,sub)=>`
-  <button data-action="go-view" data-id="${view}">
-   ${label}<small>${sub}</small>
-  </button>`;
+ <button data-action="go-external" data-file="${file}" data-id="${label}" style="${state.view==="external"&&state.externalTitle===label?'background:#e6f4ea;border:2px solid #1b7a43':''}">
+  ${label}${state.view==="external"&&state.externalTitle===label?' ✓ Current':''}<small>${sub}</small>
+ </button>`;
+const own=(view,label,sub)=>`
+ <button data-action="go-view" data-id="${view}" style="${state.view===view?'background:#e6f4ea;border:2px solid #1b7a43':''}">
+  ${label}${state.view===view?' ✓ Current':''}<small>${sub}</small>
+ </button>`;
  return `
  <div class="menu open" data-action="close-menu">
   <div class="sheet">
