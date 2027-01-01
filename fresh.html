@@ -200,6 +200,18 @@ button{font-family:inherit;cursor:pointer}
 .progress-ring{width:88px;height:88px}
 .progress-ring span{width:68px;height:68px;font-size:18px}
 }
+.menu-btn{border:0;background:#078B59;color:#fff;font-weight:800;border-radius:99px;padding:10px 15px}
+.menu{position:fixed;inset:0;z-index:80;background:#00000066;display:none}
+.menu.open{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:84dvh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:18px}
+.sheet h2{margin:0 0 4px}
+.sheet p{margin:0 0 14px;color:#64707C;font-size:13px}
+.sheet h3{margin:18px 0 9px;color:#B07D2B;font-size:12px;letter-spacing:1.4px}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.menu-grid button{text-align:left;border:1px solid #EAEAE5;background:#FAF9F3;border-radius:13px;padding:13px;font-weight:700;color:#102B4A}
+.menu-grid small{display:block;color:#64707C;font-weight:500;margin-top:3px}
+.menu-close{float:right;width:38px;height:38px;border:0;border-radius:50%;background:#EFF1EC;font-size:17px}
+.external-frame{display:block;width:100%;height:calc(100dvh - 150px);min-height:640px;border:0;background:#FAF9F3}
 </style>
 </head>
 <body>
@@ -226,7 +238,10 @@ const state={
  joinCountry:"The Gambia",
  joinUniversity:"University of The Gambia",
  joinRole:"Student",
- universityQuery:""
+ universityQuery:"",
+  menuOpen:false,
+ externalFile:"fresh3.html",
+ externalTitle:"Course"
 };
 
 const ICONS={
@@ -320,6 +335,7 @@ function header(){
  return `<header class="phone-header kijara-feed-header">
   <div class="brand"><span class="brand-mark">K</span>Kijara</div>
   <div class="header-tools">
+  <button class="menu-btn" data-action="open-menu">☰ All</button>
    <button class="icon-button" data-view="discover" aria-label="Search">${icon("search")}</button>
    <button class="icon-button notification-bell" data-view="notifications" aria-label="Notifications">
     ${icon("bell")}<span class="notification-dot"></span>
@@ -491,7 +507,7 @@ function home(){
     <button class="${state.saved.has(p.id)?"saved":""}" data-action="save" data-id="${p.id}" style="margin-left:auto">${icon("bookmark")}</button>
    </div>
   </article>`).join("")}
- </section>${bottomNav("home")}`;
+ </section>${bottomNav("home")}${menuSheet()}`;
 }
 function notifications(){
  const tabs=["All","Mentions","Opportunities","Institutions"];
@@ -519,7 +535,7 @@ function notifications(){
     <span>${n.time}</span>
    </span>
   </button>`).join(""):'<p class="location-intro">Nothing here yet.</p>'}
- </section>${bottomNav("notifications")}`;
+  </section>${bottomNav("notifications")}${menuSheet()}`;
 }
 function tracker(){
  const applications=[
@@ -600,15 +616,84 @@ function tracker(){
    <div class="doc-row"><span class="doc-check"></span><div><strong>Recommendation Letter</strong><br><small>Add a PDF or doc</small></div><button class="upload-btn" data-action="verify-upload">↑ Upload</button></div>
   </div>
   <button class="location-continue" data-action="all-applications">View All Applications ${icon("arrow-right")}</button>
- </section>${bottomNav("notifications")}`;
+ </section>${bottomNav("notifications")}${menuSheet()}`;
 }
-function placeholder(title,tab){
+
+ function menuSheet(){
+ if(!state.menuOpen)return "";
+ const item=(file,label,sub)=>`
+  <button data-action="go-external" data-file="${file}" data-id="${label}">
+   ${label}<small>${sub}</small>
+  </button>`;
+ const own=(view,label,sub)=>`
+  <button data-action="go-view" data-id="${view}">
+   ${label}<small>${sub}</small>
+  </button>`;
+ return `
+ <div class="menu open" data-action="close-menu">
+  <div class="sheet">
+   <button class="menu-close" data-action="close-menu">✕</button>
+   <h2>All Kijara Screens</h2>
+   <p>Everything joined in one place.</p>
+
+   <h3>HOME</h3>
+   <div class="menu-grid">
+    ${own("home","🏠 Home Feed","fresh")}
+    ${own("notifications","🔔 Notifications","fresh")}
+    ${own("tracker","📋 Application Tracker","fresh")}
+    ${own("locationSetup","🎓 Where do you study?","fresh")}
+   </div>
+
+   <h3>INSTITUTION</h3>
+   <div class="menu-grid">
+    ${item("fresh2.html","🎓 Institution","fresh2 · tap Institution")}
+    ${item("fresh2.html","💬 Messages","fresh2 · tap Messages")}
+    ${item("fresh2.html","📅 Events","fresh2 · tap Events")}
+    ${item("fresh3.html","🏛️ Department","fresh3 · tap Home")}
+    ${item("fresh3.html","👥 Society","fresh3 · tap Societies")}
+    ${item("fresh3.html","📚 Course CSC 301","fresh3")}
+   </div>
+
+   <h3>OPPORTUNITIES</h3>
+   <div class="menu-grid">
+    ${item("fresh3.html","🎓 Mastercard Foundation","fresh3 · tap Opportunities")}
+    ${item("fresh3.html","💼 Employer · Andela","fresh3 · tap Opportunities, Explore")}
+    ${item("fresh3.html","🇬🇲 Government","fresh3 · Government switch")}
+    ${item("fresh2.html","🏢 Organisation","fresh2")}
+   </div>
+
+   <h3>SAFETY</h3>
+   <div class="menu-grid">
+    ${item("fresh2.html","🚨 Report Scam","fresh2")}
+    ${item("fresh2.html","🛡️ Privacy & Safety","fresh2")}
+    ${item("fresh3.html","✅ Verification","fresh3 · tap Profile")}
+   </div>
+
+   <h3>FROM OLD INDEX</h3>
+   <div class="menu-grid">
+    ${item("index.html","🧑🏾 Learner","index")}
+    ${item("index.html","👩🏾‍🏫 Lecturer","index")}
+    ${item("index.html","🤝 Alumni Mentor","index")}
+    ${item("index.html","🏫 Campus Feed","index")}
+    ${item("index.html","🔎 Discover","index")}
+    ${item("index.html","📊 Dashboard","index")}
+   </div>
+  </div>
+ </div>`;
+}
+function external(){
+ return `${header()}
+ <section style="max-width:650px;margin:auto">
+  <iframe class="external-frame" src="${state.externalFile}" title="${esc(state.externalTitle)}"></iframe>
+ </section>${bottomNav("discover")}${menuSheet()}`;
+}
+ function placeholder(title,tab){
  return `${header()}<section class="home"><h1>${title}</h1><p class="location-intro">Coming next.</p></section>${bottomNav(tab)}`;
 }
 function discover(){return placeholder("Groups","discover");}
 function profile(){return placeholder("Profile","profile");}
 
-const pages={welcome,locationSetup,verification,auth,home,discover,notifications,tracker,profile};
+const pages={welcome,locationSetup,verification,auth,home,discover,notifications,tracker,profile,external};
 function render(){
  const page=pages[state.view]||welcome;
  $("app").innerHTML=page();
@@ -620,6 +705,10 @@ document.addEventListener("click",e=>{
  const actionButton=e.target.closest("[data-action]");
  if(!actionButton)return;
  const action=actionButton.dataset.action,id=actionButton.dataset.id;
+   if(action==="open-menu"){state.menuOpen=true;render();return;}
+  if(action==="close-menu"){state.menuOpen=false;render();return;}
+  if(action==="go-view"){state.menuOpen=false;setView(id);return;}
+  if(action==="go-external"){state.menuOpen=false;state.externalFile=actionButton.dataset.file;state.externalTitle=id;setView("external");return;}
  if(action==="join-university"){state.joinUniversity=id;render();return;}
  if(action==="join-role"){state.joinRole=id;render();return;}
  if(action==="join-continue"){setView("verification");return;}
