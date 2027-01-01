@@ -211,8 +211,7 @@ button{font-family:inherit;cursor:pointer}
 .menu-grid button{text-align:left;border:1px solid #EAEAE5;background:#FAF9F3;border-radius:13px;padding:13px;font-weight:700;color:#102B4A}
 .menu-grid small{display:block;color:#64707C;font-weight:500;margin-top:3px}
 .menu-close{float:right;width:38px;height:38px;border:0;border-radius:50%;background:#EFF1EC;font-size:17px}
-.external-frame{display:block;width:100%;height:calc(100dvh - 150px);min-height:640px;border:0;background:#FAF9F3}
-</style>
+.external-frame{display:block;width:100%;height:calc(100dvh - 72px);border:0;background:#FAF9F3}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -685,7 +684,7 @@ function external(){
  return `${header()}
  <section style="max-width:650px;margin:auto">
   <iframe class="external-frame" src="${state.externalFile}" title="${esc(state.externalTitle)}"></iframe>
- </section>${bottomNav("discover")}${menuSheet()}`;
+ </section>${menuSheet()}`;
 }
  function placeholder(title,tab){
  return `${header()}<section class="home"><h1>${title}</h1><p class="location-intro">Coming next.</p></section>${bottomNav(tab)}`;
