@@ -9,69 +9,62 @@
 body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#FAF9F3;color:#102B4A}
 button{font-family:inherit;cursor:pointer}
 #notice{position:fixed;left:16px;right:16px;bottom:96px;z-index:99;background:#063B29;color:#fff;padding:14px 16px;border-radius:14px;text-align:center;font-size:14px;display:none}
-#notice.error{background:#B3261E}
 .content{max-width:650px;margin:auto;padding:14px 17px 36px}
 .icon-button{width:42px;height:42px;border-radius:50%;border:0;background:transparent;color:#26364C;display:grid;place-items:center;flex:none}
 .icon-button svg{width:23px;height:23px}
-.report-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.report-topbar h1{font-size:20px;margin:0;color:#075638}
+.report-topbar,.settings-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.report-topbar h1,.settings-topbar h1{font-size:20px;margin:0;color:#075638}
+.settings-topbar span{width:42px}
 .warning-card{display:flex;gap:13px;background:#FFF0EE;border:1px solid #F3C6C0;border-radius:16px;padding:16px;margin-bottom:14px}
-.warning-icon{color:#C0392B;flex:none}
-.warning-icon svg{width:36px;height:36px}
+.warning-icon{color:#C0392B}.warning-icon svg{width:36px;height:36px}
 .warning-card strong{color:#8E2418;font-size:15px}
 .warning-card p{color:#6B4A44;font-size:13px;line-height:1.5;margin:6px 0 0}
 .flagged{margin-left:auto;color:#C0392B;font-size:12px;font-weight:700;white-space:nowrap}
-.reported-post{display:flex;gap:13px;background:#fff;border:1px solid #EAEAE5;border-radius:16px;padding:13px;margin-bottom:22px;box-shadow:0 4px 13px #00000008}
-.post-thumb{width:72px;height:72px;border-radius:12px;flex:none;background:linear-gradient(145deg,#0B2A5B,#D4A62A);color:#fff;display:grid;place-items:center;text-align:center;font-size:9px;font-weight:800;padding:6px;line-height:1.3}
-.reported-post h2{font-size:15px;margin:0 0 6px;line-height:1.35}
+.reported-post{display:flex;gap:13px;background:#fff;border:1px solid #EAEAE5;border-radius:16px;padding:13px;margin-bottom:22px}
+.post-thumb{width:72px;height:72px;border-radius:12px;flex:none;background:linear-gradient(145deg,#0B2A5B,#D4A62A);color:#fff;display:grid;place-items:center;text-align:center;font-size:9px;font-weight:800;padding:6px}
+.reported-post h2{font-size:15px;margin:0 0 6px}
 .reported-post small{display:block;color:#64707C;font-size:12px;margin-top:3px}
-.unverified{margin-left:auto;align-self:flex-end;border:1px solid #E5A49C;color:#C0392B;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;white-space:nowrap}
+.unverified{margin-left:auto;align-self:flex-end;border:1px solid #E5A49C;color:#C0392B;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px}
 .report-question{font-size:19px;color:#075638;margin:0 0 14px}
 .reasons{display:grid;gap:10px}
 .reason{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid #EAEAE5;border-radius:14px;padding:14px;color:#102B4A}
 .reason.selected{background:#FFF0EE;border-color:#E5A49C}
-.radio{width:22px;height:22px;border-radius:50%;border:2px solid #C9D1CC;flex:none;display:grid;place-items:center}
+.radio,.radio-dot{width:22px;height:22px;border-radius:50%;border:2px solid #C9D1CC;flex:none;display:grid;place-items:center}
 .reason.selected .radio{border-color:#C0392B}
-.reason.selected .radio::after{content:"";width:11px;height:11px;border-radius:50%;background:#C0392B}
-.reason strong{display:block;font-size:14px}
-.reason small{color:#64707C;font-size:12px}
-.reason-icon{margin-left:auto;color:#8E6B64;flex:none}
-.reason-icon svg{width:23px;height:23px}
+.reason.selected .radio::after,.settings-card.selected .radio-dot::after{content:"";width:11px;height:11px;border-radius:50%;background:#C0392B}
+.settings-card.selected .radio-dot::after{background:#078B59}
+.reason strong{display:block;font-size:14px}.reason small{color:#64707C;font-size:12px}
+.reason-icon{margin-left:auto;color:#8E6B64}.reason-icon svg{width:23px;height:23px}
 .details{margin-top:14px}
 .details textarea{width:100%;min-height:74px;padding:14px;border:1px solid #E0E0DA;border-radius:14px;background:#fff;font:inherit;font-size:14px;outline:none;resize:vertical}
-.details textarea:focus{border-color:#159B65}
 .char-count{text-align:right;color:#8A949E;font-size:12px;margin-top:5px}
 .block-row{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #EAEAE5;border-radius:14px;padding:14px;margin-top:8px}
-.block-icon{width:42px;height:42px;border-radius:50%;background:#26364C;color:#fff;display:grid;place-items:center;flex:none}
+.block-icon{width:42px;height:42px;border-radius:50%;background:#26364C;color:#fff;display:grid;place-items:center}
 .block-icon svg{width:22px;height:22px}
-.block-row strong{display:block;font-size:15px}
-.block-row small{color:#64707C;font-size:12px}
-.switch{margin-left:auto;width:54px;height:31px;border-radius:99px;border:0;background:#D8DDD9;position:relative;flex:none;transition:.2s}
-.switch::after{content:"";position:absolute;top:3px;left:3px;width:25px;height:25px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px #00000030}
-.switch.on{background:#078B59}
-.switch.on::after{left:26px}
+.block-row strong{display:block;font-size:15px}.block-row small{color:#64707C;font-size:12px}
+.switch{margin-left:auto;width:54px;height:31px;border-radius:99px;border:0;background:#D8DDD9;position:relative;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:25px;height:25px;border-radius:50%;background:#fff;transition:.2s}
+.switch.on{background:#078B59}.switch.on::after{left:26px}
 .safety{background:#EAF7EF;border:1px solid #BFE3CD;border-radius:16px;padding:16px;margin-top:14px}
-.safety h3{display:flex;align-items:center;gap:9px;margin:0 0 12px;color:#075638;font-size:16px}
-.safety h3 svg{width:22px;height:22px}
+.safety h3{display:flex;gap:9px;margin:0 0 12px;color:#075638;font-size:16px}.safety h3 svg{width:22px;height:22px}
 .safety ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .safety li{display:flex;gap:10px;font-size:13px;line-height:1.5;color:#33475B}
-.safety li span{width:20px;height:20px;border-radius:50%;background:#159B65;color:#fff;display:grid;place-items:center;font-size:12px;flex:none;margin-top:1px}
-.submit-report{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;margin-top:20px;border:0;border-radius:14px;background:#D92D20;color:#fff;font-size:17px;font-weight:800;box-shadow:0 6px 16px #d92d2035}
-.submit-report svg{width:21px;height:21px}
+.safety li span{width:20px;height:20px;border-radius:50%;background:#159B65;color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+.submit-report,.post-opp{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;margin-top:18px;border:0;border-radius:14px;background:#D92D20;color:#fff;font-size:16px;font-weight:800}
+.post-opp{background:#078B59}
+.submit-report svg,.post-opp svg{width:20px;height:20px}
 .anonymous{text-align:center;color:#64707C;font-size:12px;margin-top:13px}
 .org-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
 .org-head h1{font-size:19px;margin:0;flex:1;text-align:center;color:#075638}
 .org-head .icon-button{background:#EFF1EC}
-.org-card{display:flex;gap:13px;background:#fff;border:1px solid #EAEAE5;border-radius:16px;padding:15px;box-shadow:0 4px 13px #00000008}
+.org-card{display:flex;gap:13px;background:#fff;border:1px solid #EAEAE5;border-radius:16px;padding:15px}
 .org-logo{width:58px;height:58px;border-radius:14px;background:#FFF0EE;display:grid;place-items:center;font-size:20px;flex:none}
-.org-card h2{font-size:16px;margin:0}
-.org-card small{display:block;color:#64707C;font-size:12px;margin-top:3px}
+.org-card h2{font-size:16px;margin:0}.org-card small{display:block;color:#64707C;font-size:12px;margin-top:3px}
 .verified-badge{display:inline-block;background:#EAF7EF;color:#078B59;font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;margin-top:7px}
 .org-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
 .org-stat{background:#fff;border:1px solid #EAEAE5;border-radius:14px;padding:13px 8px;text-align:center}
 .org-stat svg{width:21px;height:21px;color:#078B59}
-.org-stat strong{display:block;font-size:19px;margin-top:4px}
-.org-stat small{color:#64707C;font-size:11px}
+.org-stat strong{display:block;font-size:19px;margin-top:4px}.org-stat small{color:#64707C;font-size:11px}
 .org-tabs{display:flex;gap:4px;background:#EDF1EA;border-radius:99px;padding:4px;margin-bottom:18px;overflow-x:auto;scrollbar-width:none}
 .org-tabs button{flex:1;border:0;background:none;padding:10px 12px;border-radius:99px;font-weight:700;color:#4B5A68;font-size:13px;white-space:nowrap}
 .org-tabs button.active{background:#078B59;color:#fff}
@@ -79,103 +72,97 @@ button{font-family:inherit;cursor:pointer}
 .section-row h2{font-size:18px;margin:0;color:#075638}
 .view-all{border:0;background:none;color:#078B59;font-weight:700;font-size:13px}
 .opp-card{background:#fff;border:1px solid #EAEAE5;border-radius:15px;padding:14px;margin-bottom:11px}
-.opp-card h3{margin:0;font-size:15px}
-.opp-card small{color:#64707C;font-size:12px}
+.opp-card h3{margin:0;font-size:15px}.opp-card small{color:#64707C;font-size:12px}
 .opp-meta{display:flex;gap:14px;margin-top:10px;font-size:12px;color:#4B5A68;font-weight:600}
 .status{float:right;font-size:11px;font-weight:800;padding:5px 10px;border-radius:99px;background:#EAF7EF;color:#078B59}
 .status.review{background:#FFF3D6;color:#9A6B00}
 .applicant{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #EAEAE5;border-radius:14px;padding:12px;margin-bottom:10px}
 .avatar{width:44px;height:44px;border-radius:50%;background:#087B4D;color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
-.applicant strong{display:block;font-size:14px}
-.applicant small{color:#64707C;font-size:12px}
+.applicant strong{display:block;font-size:14px}.applicant small{color:#64707C;font-size:12px}
 .match{margin-left:auto;background:#EAF7EF;color:#078B59;font-weight:800;font-size:12px;padding:5px 10px;border-radius:99px;white-space:nowrap}
-.post-opp{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;margin-top:18px;border:0;border-radius:14px;background:#078B59;color:#fff;font-size:16px;font-weight:800}
-.post-opp svg{width:20px;height:20px}
 .bottom-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #EAEAE5;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:50}
 .bottom-nav button{border:0;background:none;display:grid;place-items:center;gap:3px;color:#8A949E;font-size:11px;font-weight:600;padding:6px}
-.bottom-nav svg{width:23px;height:23px}
-.bottom-nav button.active{color:#078B59}
-.nav-create{width:50px;height:50px;border-radius:50%;background:#078B59;color:#fff;display:grid;place-items:center;margin-top:-16px;box-shadow:0 8px 18px #078b5940}
+.bottom-nav svg{width:23px;height:23px}.bottom-nav button.active{color:#078B59}
+.nav-create{width:50px;height:50px;border-radius:50%;background:#078B59;color:#fff;display:grid;place-items:center;margin-top:-16px}
 .nav-create svg{width:25px;height:25px}
-.settings-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
-.settings-topbar h1{font-size:19px;margin:0;color:#075638}
-.settings-topbar span{width:42px}
 .settings-section h2{font-size:12px;letter-spacing:1.5px;color:#B07D2B;margin:22px 0 11px}
 .settings-card{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #EAEAE5;border-radius:15px;padding:14px;margin-bottom:10px;width:100%;text-align:left;color:#102B4A}
 .settings-icon{width:42px;height:42px;border-radius:50%;background:#EAF7EF;color:#078B59;display:grid;place-items:center;flex:none}
 .settings-icon svg{width:21px;height:21px}
-.settings-copy{flex:1}
-.settings-copy strong{display:block;font-size:14px}
-.settings-copy small{color:#64707C;font-size:12px}
-.settings-switch{position:relative;flex:none}
+.settings-copy{flex:1}.settings-copy strong{display:block;font-size:14px}.settings-copy small{color:#64707C;font-size:12px}
 .settings-switch input{display:none}
-.settings-switch span{display:block;width:54px;height:31px;border-radius:99px;background:#D8DDD9;transition:.2s;position:relative}
-.settings-switch span::after{content:"";position:absolute;top:3px;left:3px;width:25px;height:25px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px #00000030}
+.settings-switch span{display:block;width:54px;height:31px;border-radius:99px;background:#D8DDD9;position:relative;transition:.2s}
+.settings-switch span::after{content:"";position:absolute;top:3px;left:3px;width:25px;height:25px;border-radius:50%;background:#fff;transition:.2s}
 .settings-switch input:checked+span{background:#078B59}
 .settings-switch input:checked+span::after{left:26px}
-.radio-dot{width:22px;height:22px;border-radius:50%;border:2px solid #C9D1CC;flex:none;display:grid;place-items:center}
 .settings-card.selected{border-color:#159B65;background:#F2FAF5}
 .settings-card.selected .radio-dot{border-color:#078B59}
-.settings-card.selected .radio-dot::after{content:"";width:11px;height:11px;border-radius:50%;background:#078B59}
 .lang-code{background:#EDF1EA;color:#4B5A68;font-size:11px;font-weight:800;padding:4px 8px;border-radius:7px}
-.check-mark{color:#078B59}
-.check-mark svg{width:21px;height:21px}
-.chevron{color:#8A949E}
-.chevron svg{width:20px;height:20px}
-.inst-cover{height:190px;border-radius:0 0 22px 22px;background:linear-gradient(160deg,#7EC8E3 0%,#2E9E6B 55%,#075638 100%);position:relative;overflow:hidden}
-.inst-cover::after{content:"UNIVERSITY OF THE GAMBIA";position:absolute;right:14px;top:34px;color:#fff;font-weight:900;font-size:15px;line-height:1.25;text-align:right;text-shadow:0 2px 8px #00000060}
+.check-mark{color:#078B59}.check-mark svg,.chevron svg{width:20px;height:20px}.chevron{color:#8A949E}
+.inst-cover{height:190px;border-radius:0 0 22px 22px;background:linear-gradient(160deg,#7EC8E3,#2E9E6B 55%,#075638);position:relative;overflow:hidden}
+.inst-cover::after{content:"UNIVERSITY OF THE GAMBIA";position:absolute;right:14px;top:34px;color:#fff;font-weight:900;font-size:15px;text-align:right;text-shadow:0 2px 8px #00000060}
 .inst-cover-btns{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;z-index:2}
 .inst-cover-btns .right{display:flex;gap:9px}
-.round-btn{width:42px;height:42px;border-radius:50%;border:0;background:#fffffff2;color:#26364C;display:grid;place-items:center;box-shadow:0 4px 12px #00000025}
+.round-btn{width:42px;height:42px;border-radius:50%;border:0;background:#fffffff2;color:#26364C;display:grid;place-items:center}
 .round-btn svg{width:21px;height:21px}
 .inst-head{display:flex;gap:14px;align-items:flex-end;margin-top:-46px;padding:0 17px;position:relative;z-index:2}
-.inst-logo{width:92px;height:92px;border-radius:50%;background:#075638;border:4px solid #fff;color:#F5C542;display:grid;place-items:center;font-size:34px;flex:none;box-shadow:0 6px 16px #00000025}
-.inst-head h1{font-size:21px;margin:0;line-height:1.25}
-.inst-head small{color:#64707C;font-size:13px}
-.inst-head b{color:#078B59}
+.inst-logo{width:92px;height:92px;border-radius:50%;background:#075638;border:4px solid #fff;display:grid;place-items:center;font-size:34px;flex:none}
+.inst-head h1{font-size:21px;margin:0;line-height:1.25}.inst-head small{color:#64707C;font-size:13px}.inst-head b{color:#078B59}
 .verified-dot{color:#1D9BF0}
 .inst-stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:20px 17px 16px}
-.inst-stats strong{display:block;font-size:20px}
-.inst-stats small{color:#64707C;font-size:12px}
+.inst-stats strong{display:block;font-size:20px}.inst-stats small{color:#64707C;font-size:12px}
 .inst-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:0 17px}
 .join-btn,.follow-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:99px;font-size:15px;font-weight:800}
-.join-btn{border:0;background:#078B59;color:#fff}
-.follow-btn{border:2px solid #159B65;background:#fff;color:#078B59}
+.join-btn{border:0;background:#078B59;color:#fff}.follow-btn{border:2px solid #159B65;background:#fff;color:#078B59}
 .join-btn svg,.follow-btn svg{width:19px;height:19px}
 .inst-tabs{display:flex;gap:22px;padding:18px 17px 0;border-bottom:1px solid #EAEAE5;overflow-x:auto;scrollbar-width:none}
 .inst-tabs button{border:0;background:none;padding:0 0 12px;font-size:15px;font-weight:600;color:#64707C;white-space:nowrap;border-bottom:3px solid transparent}
 .inst-tabs button.active{color:#078B59;border-bottom-color:#078B59}
-.inst-body{padding:16px 17px 110px;max-width:650px;margin:auto}
-.post-card{background:#fff;border:1px solid #EAEAE5;border-radius:16px;padding:15px;margin-bottom:14px;box-shadow:0 4px 13px #00000008}
+.inst-body{padding:16px 17px 110px}
+.post-card{background:#fff;border:1px solid #EAEAE5;border-radius:16px;padding:15px;margin-bottom:14px}
 .pinned{color:#078B59;font-size:12px;font-weight:700;margin-bottom:11px}
 .post-author{display:flex;align-items:center;gap:11px}
-.post-author .avatar{width:42px;height:42px;font-size:15px}
-.post-author strong{display:block;font-size:14px}
-.post-author small{color:#64707C;font-size:12px}
-.post-menu{margin-left:auto;border:0;background:none;color:#64707C}
-.post-menu svg{width:20px;height:20px}
+.post-author strong{display:block;font-size:14px}.post-author small{color:#64707C;font-size:12px}
+.post-menu{margin-left:auto;border:0;background:none;color:#64707C}.post-menu svg{width:20px;height:20px}
 .post-card h3{font-size:16px;margin:13px 0 7px}
 .post-card p{font-size:14px;line-height:1.55;color:#33475B;margin:0}
-.post-image{height:150px;border-radius:13px;margin-top:13px;display:grid;place-items:center;color:#fff;font-size:38px;background:linear-gradient(150deg,#7EC8E3,#2E9E6B 60%,#075638)}
+.post-image{height:150px;border-radius:13px;margin-top:13px;display:grid;place-items:center;font-size:38px;background:linear-gradient(150deg,#7EC8E3,#2E9E6B 60%,#075638)}
 .post-image.fair{background:linear-gradient(150deg,#F5C542,#E07B39 60%,#8E4A1F)}
 .post-actions{display:flex;align-items:center;gap:22px;margin-top:13px;color:#4B5A68;font-size:13px;font-weight:600}
 .post-actions button{border:0;background:none;display:flex;align-items:center;gap:6px;color:inherit;font:inherit;padding:0}
-.post-actions svg{width:20px;height:20px}
-.post-actions .liked{color:#E0245E}
-.save-btn{margin-left:auto}
+.post-actions svg{width:20px;height:20px}.post-actions .liked{color:#E0245E}.save-btn{margin-left:auto}
 .faculty-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
 .faculty-chip{display:flex;align-items:center;gap:7px;border:0;border-radius:99px;padding:9px 14px;font-size:13px;font-weight:700}
 .faculty-chip svg{width:16px;height:16px}
-.chip-blue{background:#E3EFFC;color:#1D6FB8}
-.chip-purple{background:#EFE7FB;color:#6D3FC0}
-.chip-gold{background:#FBF0D3;color:#9A6B00}
-.chip-green{background:#EAF7EF;color:#078B59}
-.chip-pink{background:#FCE7F0;color:#C2185B}
-.skeleton{height:120px;border-radius:16px;background:linear-gradient(90deg,#ECEEE9,#F7F8F5,#ECEEE9);margin-bottom:14px}
+.chip-blue{background:#E3EFFC;color:#1D6FB8}.chip-purple{background:#EFE7FB;color:#6D3FC0}
+.chip-gold{background:#FBF0D3;color:#9A6B00}.chip-green{background:#EAF7EF;color:#078B59}.chip-pink{background:#FCE7F0;color:#C2185B}
+.skeleton{height:120px;border-radius:16px;background:#ECEEE9;margin-bottom:14px}
 .empty-card{text-align:center;background:#fff;border:1px solid #EAEAE5;border-radius:16px;padding:28px 18px}
-.empty-card h3{margin:0 0 7px}
-.empty-card p{color:#64707C;font-size:13px}
+.empty-card h3{margin:0 0 7px}.empty-card p{color:#64707C;font-size:13px}
 .retry-btn{border:0;background:#078B59;color:#fff;font-weight:800;padding:13px 26px;border-radius:99px;margin-top:14px}
+.msg-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.msg-head h1{font-size:32px;margin:0}
+.compose-btn{width:44px;height:44px;border:0;background:none;color:#078B59;display:grid;place-items:center}
+.compose-btn svg{width:27px;height:27px}
+.msg-search{display:flex;align-items:center;gap:10px;background:#EFF1EC;border-radius:13px;padding:0 14px;min-height:50px;color:#64707C}
+.msg-search svg{width:20px;height:20px;flex:none}
+.msg-search input{flex:1;border:0;background:none;outline:none;font:inherit;font-size:14px;color:#102B4A}
+.msg-filters{display:flex;gap:9px;margin:15px 0 8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.msg-filters button{border:1px solid #DDE2DC;background:#fff;border-radius:99px;padding:9px 17px;font-size:14px;font-weight:600;color:#26364C;white-space:nowrap}
+.msg-filters button.active{background:#078B59;border-color:#078B59;color:#fff}
+.conversation{display:flex;gap:13px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #ECEEE9;padding:15px 2px;color:#102B4A;align-items:flex-start}
+.conv-avatar{position:relative;flex:none}.conv-avatar .avatar{width:54px;height:54px;font-size:17px}
+.conv-avatar.group .avatar{background:#EAF7EF;font-size:22px}
+.online-dot{position:absolute;right:0;bottom:2px;width:14px;height:14px;border-radius:50%;background:#22C55E;border:2.5px solid #FAF9F3}
+.conv-copy{flex:1;min-width:0}
+.conv-copy strong{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv-copy strong svg{width:16px;height:16px;vertical-align:-2px}
+.conv-copy small{display:block;color:#64707C;font-size:12.5px;margin-top:2px}
+.conv-copy p{margin:5px 0 0;font-size:13.5px;color:#33475B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv-copy p.read{color:#8A949E}
+.conv-side{text-align:right;flex:none}.conv-side small{color:#64707C;font-size:12px;display:block}
+.unread{display:inline-grid;place-items:center;min-width:23px;height:23px;padding:0 6px;border-radius:99px;background:#078B59;color:#fff;font-size:12px;font-weight:800;margin-top:7px}
+.country-tag{font-size:12.5px;font-weight:600}
 </style>
 </head>
 <body>
@@ -184,32 +171,27 @@ button{font-family:inherit;cursor:pointer}
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
+const screens=[["welcome","Splash / Privacy"],["learner","Student / Learner"],["mentor","Alumni Mentor"],["campus","Campus Feed"],["institution","Institution"],["discover","Discover & Search"],["messages","Messages"],["notifications","Notifications"],["tracker","Tracker"],["verification","Verification Flow"],["department","Department"],["society","Society"],["employer","Employer"],["government","Government"],["report","Report Scam"],["dashboard","Dashboard"]];
 const state={
- view:"reportPage",
- reportReason:"Fake scholarship asking for money",
- reportDetails:"",
- blockUser:true,
- orgTab:"Overview",
- phoneVisible:true,
- profileVisibility:"Institution",
- opportunityAlerts:true,
- language:"English",
- institution:"utg",
- institutionTab:"Feed",
- loading:false,
- loadError:false,
- joined:false,
- following:false,
- likedPosts:{},
- savedPosts:{}
+ view:"reportPage",reportReason:"Fake scholarship asking for money",reportDetails:"",blockUser:true,
+ orgTab:"Overview",phoneVisible:true,profileVisibility:"Institution",opportunityAlerts:true,language:"English",
+ institution:"utg",institutionTab:"Feed",loading:false,loadError:false,joined:false,following:false,
+ likedPosts:{},savedPosts:{},reports:[],reportStatus:null,
+ messageFilter:"All",messageQuery:"",selectedConversation:null
 };
-
 const institutions=[
  {id:"utg",name:"University of The Gambia",short:"UTG",place:"Brikama, The Gambia",students:"12.4k",alumni:"3.1k",lecturers:"420",logo:"🎓"},
  {id:"ucad",name:"Université Cheikh Anta Diop",short:"UCAD",place:"Dakar, Senegal",students:"80k",alumni:"25k",lecturers:"1.8k",logo:"🏛️"}
 ];
-
+const conversations=[
+ {id:"fatou",name:"Dr. Fatou Jallow",role:"UTG Lecturer",type:"Lecturers",verified:true,online:true,time:"9:41 AM",unread:2,preview:"Office hours moved to 3pm"},
+ {id:"csc301",name:"CSC 301 Study Group",role:"University of The Gambia · 12 members",type:"Groups",group:true,online:true,time:"9:12 AM",unread:5,preview:"📄 Mariama shared notes PDF"},
+ {id:"mariama",name:"Mariama Bah",role:"Alumni Mentor",type:"Alumni",verified:true,online:true,time:"Yesterday",unread:1,preview:"Your CV looks strong now"},
+ {id:"knust",name:"KNUST Engineering Student",role:"KNUST · Kumasi",type:"Students",verified:true,online:true,country:"🇬🇭 Ghana",time:"Yesterday",unread:0,preview:"Let's collaborate on the solar project"},
+ {id:"yusuf",name:"Yusuf Ceesay",role:"UTG · Computer Science",type:"Students",time:"Mon",unread:0,preview:"Thanks! See you in class"},
+ {id:"hackathon",name:"Pan-African Hackathon 2025",role:"54 countries · 300+ members",type:"Groups",group:true,time:"Mon",unread:3,preview:"Aisha: Final teams announced!"},
+ {id:"aminata",name:"Aminata Sowe",role:"Alumni · UTG",type:"Alumni",time:"Sun",unread:0,preview:"Sent you the mentorship guide"}
+];
 const ICONS={
 "arrow-left":'<path d="M19 12H5"/><path d="m11 18-6-6 6-6"/>',
 "more-horizontal":'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
@@ -246,377 +228,214 @@ bookmark:'<path d="M6 3h12v18l-6-4.5L6 21Z"/>',
 "briefcase-business":'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 13h18M12 12v3"/>',
 scale:'<path d="M12 3v18M7 21h10M12 6H5m7 0h7"/><path d="m5 6-2.5 6a3.5 3.5 0 0 0 5 0Zm14 0-2.5 6a3.5 3.5 0 0 0 5 0Z"/>',
 "book-open":'<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2Z"/><path d="M12 6v14"/>',
-cross:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/>'
+cross:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>',
+"square-pen":'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'
 };
-function icon(name){
- return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||""}</svg>`;
-}
-function initials(name){
- return String(name).split(" ").filter(Boolean).map(w=>w[0]).slice(0,2).join("").toUpperCase();
-}
-function notice(msg,isError){
- const n=$("notice");
- n.textContent=msg;
- n.className=isError?"error":"";
- n.style.display="block";
- clearTimeout(notice.t);
- notice.t=setTimeout(()=>n.style.display="none",2800);
-}
+function icon(name){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||""}</svg>`;}
+function initials(name){return String(name).split(" ").filter(Boolean).map(w=>w[0]).slice(0,2).join("").toUpperCase();}
+function notice(msg){const n=$("notice");n.textContent=msg;n.style.display="block";clearTimeout(notice.t);notice.t=setTimeout(()=>n.style.display="none",2800);}
 function setView(view){state.view=view;render();window.scrollTo(0,0);}
-function empty(title,text){
- return `<div class="empty-card"><h3>${title}</h3><p>${text}</p></div>`;
-}
-function btn(label,action,id){
- return `<div style="text-align:center"><button class="retry-btn" data-action="${action}" data-id="${id||""}">${label}</button></div>`;
-}
+function empty(title,text){return `<div class="empty-card"><h3>${title}</h3><p>${text}</p></div>`;}
+function btn(label,action,id){return `<div style="text-align:center"><button class="retry-btn" data-action="${action}" data-id="${id||""}">${label}</button></div>`;}
 function postActions(id,likes,comments,shares){
  const liked=state.likedPosts[id],saved=state.savedPosts[id];
  return `<div class="post-actions">
-  <button class="${liked?"liked":""}" data-action="inst-like" data-id="${id}">${icon("heart")} ${likes+(liked?1:0)}</button>
-  <button data-action="inst-comment">${icon("message-circle")} ${comments}</button>
-  <button data-action="inst-share">${icon("share")} ${shares}</button>
-  <button class="save-btn ${saved?"liked":""}" data-action="inst-save" data-id="${id}">${icon("bookmark")}</button>
- </div>`;
+ <button class="${liked?"liked":""}" data-action="inst-like" data-id="${id}">${icon("heart")} ${likes+(liked?1:0)}</button>
+ <button data-action="inst-comment">${icon("message-circle")} ${comments}</button>
+ <button data-action="inst-share">${icon("share")} ${shares}</button>
+ <button class="save-btn ${saved?"liked":""}" data-action="inst-save" data-id="${id}">${icon("bookmark")}</button></div>`;
 }
-
 function reportPage(){
  const reasons=[
   {value:"Fake scholarship asking for money",description:"Asking for application or processing fees",icon:"banknote"},
   {value:"Impersonating an organization",description:"Pretending to be Mastercard Foundation",icon:"user-round"},
   {value:"Misleading information",description:"False details about eligibility or benefits",icon:"info"},
   {value:"Suspicious links or contact",description:"WhatsApp, Telegram or external payment links",icon:"link"},
-  {value:"Spam or scam",description:"Other deceptive behaviour",icon:"alert-triangle"}
- ];
- return `
- <div class="content kijara-report-page">
-  <div class="report-topbar">
-   <button class="icon-button" data-action="report-back" aria-label="Back">${icon("arrow-left")}</button>
-   <h1>Report Scam</h1>
-   <button class="icon-button" data-action="report-menu" aria-label="More options">${icon("more-horizontal")}</button>
-  </div>
-  <div class="warning-card">
-   <span class="warning-icon">${icon("shield-alert")}</span>
-   <div><strong>Unverified Scholarship Post</strong>
-   <p>This post has not been verified by Kijara. Be cautious before you apply or share any payment information.</p></div>
-   <span class="flagged">● Flagged</span>
-  </div>
-  <div class="reported-post">
-   <div class="post-thumb">🎓<br>FULLY FUNDED SCHOLARSHIP 2025</div>
-   <div><h2>Fully Funded Mastercard Foundation Scholarship 2025</h2>
-   <small>Mastercard Foundation ?</small><small>Posted 2h ago · Abuja, Nigeria</small></div>
-   <span class="unverified">Unverified</span>
-  </div>
-  <h2 class="report-question">Why are you reporting this?</h2>
-  <div class="reasons">
-   ${reasons.map(r=>`
-   <button class="reason ${state.reportReason===r.value?"selected":""}" data-action="report-reason" data-id="${esc(r.value)}">
-    <span class="radio"></span>
-    <span><strong>${r.value}</strong><small>${r.description}</small></span>
-    <span class="reason-icon">${icon(r.icon)}</span>
-   </button>`).join("")}
-  </div>
-  <div class="details">
-   <textarea id="report-details" maxlength="200" placeholder="Add details (optional)">${esc(state.reportDetails)}</textarea>
-   <div class="char-count"><span id="report-count">${state.reportDetails.length}</span>/200</div>
-  </div>
-  <div class="block-row">
-   <span class="block-icon">${icon("ban")}</span>
-   <div><strong>Block user</strong><small>Stop seeing posts from this account</small></div>
-   <button class="switch ${state.blockUser?"on":""}" data-action="report-block" aria-label="Block user"></button>
-  </div>
-  <div class="safety">
-   <h3>${icon("shield-check")} Safety Tips</h3>
-   <ul>
-    <li><span>✓</span><div>Verified organizations <b>never ask application fees via mobile money.</b></div></li>
-    <li><span>✓</span><div>Do not pay via MoMo, M-Pesa, Orange Money or bank transfer to apply.</div></li>
-    <li><span>✓</span><div>Report and warn others to stay protected.</div></li>
-   </ul>
-  </div>
-  <button class="submit-report" data-action="report-submit">${icon("flag")} Submit Report</button>
-  <p class="anonymous">Your report is anonymous and helps keep Kijara safe.</p>
- </div>`;
+  {value:"Spam or scam",description:"Other deceptive behaviour",icon:"alert-triangle"}];
+ return `<div class="content">
+ <div class="report-topbar"><button class="icon-button" data-action="report-back">${icon("arrow-left")}</button><h1>Report Scam</h1><button class="icon-button" data-action="soon">${icon("more-horizontal")}</button></div>
+ <div class="warning-card"><span class="warning-icon">${icon("shield-alert")}</span><div><strong>Unverified Scholarship Post</strong><p>This post has not been verified by Kijara. Be cautious before you apply or share any payment information.</p></div><span class="flagged">● Flagged</span></div>
+ <div class="reported-post"><div class="post-thumb">🎓<br>FULLY FUNDED SCHOLARSHIP 2025</div><div><h2>Fully Funded Mastercard Foundation Scholarship 2025</h2><small>Mastercard Foundation ?</small><small>Posted 2h ago · Abuja, Nigeria</small></div><span class="unverified">Unverified</span></div>
+ <h2 class="report-question">Why are you reporting this?</h2>
+ <div class="reasons">${reasons.map(r=>`<button class="reason ${state.reportReason===r.value?"selected":""}" data-action="report-reason" data-id="${esc(r.value)}"><span class="radio"></span><span><strong>${r.value}</strong><small>${r.description}</small></span><span class="reason-icon">${icon(r.icon)}</span></button>`).join("")}</div>
+ <div class="details"><textarea id="report-details" maxlength="200" placeholder="Add details (optional)">${esc(state.reportDetails)}</textarea><div class="char-count"><span id="report-count">${state.reportDetails.length}</span>/200</div></div>
+ <div class="block-row"><span class="block-icon">${icon("ban")}</span><div><strong>Block user</strong><small>Stop seeing posts from this account</small></div><button class="switch ${state.blockUser?"on":""}" data-action="report-block"></button></div>
+ <div class="safety"><h3>${icon("shield-check")} Safety Tips</h3><ul>
+ <li><span>✓</span><div>Verified organizations <b>never ask application fees via mobile money.</b></div></li>
+ <li><span>✓</span><div>Do not pay via MoMo, M-Pesa, Orange Money or bank transfer to apply.</div></li>
+ <li><span>✓</span><div>Report and warn others to stay protected.</div></li></ul></div>
+ <button class="submit-report" data-action="report-submit">${icon("flag")} Submit Report</button>
+ <p class="anonymous">Your report is anonymous and helps keep Kijara safe.</p></div>`;
 }
-
 function orgDashboard(){
  const tabs=["Overview","Posts","Applicants","Analytics"];
  const opps=[
   {title:"Mastercard Foundation Scholarship 2025",meta:"Scholarship · Deadline Jan 28",views:"12.4K",apps:"3,210",status:"Active"},
   {title:"Young Leaders Fellowship",meta:"Fellowship · Deadline Feb 14",views:"8.1K",apps:"1,540",status:"Active"},
-  {title:"Innovation Grant for Students",meta:"Grant · Deadline Mar 02",views:"5.6K",apps:"860",status:"Review",review:true}
- ];
+  {title:"Innovation Grant for Students",meta:"Grant · Deadline Mar 02",views:"5.6K",apps:"860",status:"Review",review:true}];
  const applicants=[
   {name:"Aminata Jallow",meta:"UTG · Computer Science",match:"96% match"},
   {name:"Musa Bah",meta:"UTG · Economics",match:"92% match"},
-  {name:"Fatou Ndiaye",meta:"UCAD · Law",match:"89% match"}
- ];
- return `
- <div class="content" style="padding-bottom:110px">
-  <div class="org-head">
-   <button class="icon-button" data-action="org-back" aria-label="Back">${icon("arrow-left")}</button>
-   <h1>Organization</h1>
-   <button class="icon-button" data-action="org-bell" aria-label="Notifications">${icon("bell")}</button>
-  </div>
-  <div class="org-card">
-   <span class="org-logo">🔴🟠</span>
-   <div><h2>Mastercard Foundation</h2><small>Education · Pan-African</small>
-   <span class="verified-badge">✓ Verified Organization</span></div>
-  </div>
-  <div class="org-stats">
-   <div class="org-stat">${icon("file-text")}<strong>12</strong><small>Active Posts</small></div>
-   <div class="org-stat">${icon("users")}<strong>4.8K</strong><small>Applications</small></div>
-   <div class="org-stat">${icon("chart")}<strong>92%</strong><small>Response Rate</small></div>
-  </div>
-  <div class="org-tabs">
-   ${tabs.map(t=>`<button class="${state.orgTab===t?"active":""}" data-action="org-tab" data-id="${t}">${t}</button>`).join("")}
-  </div>
-  <div class="section-row"><h2>Active Opportunities</h2><button class="view-all" data-action="org-all">View all</button></div>
-  ${opps.map(o=>`
-  <div class="opp-card">
-   <span class="status ${o.review?"review":""}">${o.status}</span>
-   <h3>${o.title}</h3><small>${o.meta}</small>
-   <div class="opp-meta"><span>👁 ${o.views} views</span><span>👥 ${o.apps} applicants</span></div>
-  </div>`).join("")}
-  <div class="section-row"><h2>Recent Applicants</h2><button class="view-all" data-action="org-all">View all</button></div>
-  ${applicants.map(a=>`
-  <div class="applicant">
-   <span class="avatar">${initials(a.name)}</span>
-   <div><strong>${a.name}</strong><small>${a.meta}</small></div>
-   <span class="match">${a.match}</span>
-  </div>`).join("")}
-  <button class="post-opp" data-action="org-post">${icon("plus")} Post Opportunity</button>
- </div>
+  {name:"Fatou Ndiaye",meta:"UCAD · Law",match:"89% match"}];
+ return `<div class="content" style="padding-bottom:110px">
+ <div class="org-head"><button class="icon-button" data-action="org-back">${icon("arrow-left")}</button><h1>Organization</h1><button class="icon-button" data-action="soon">${icon("bell")}</button></div>
+ <div class="org-card"><span class="org-logo">🔴🟠</span><div><h2>Mastercard Foundation</h2><small>Education · Pan-African</small><span class="verified-badge">✓ Verified Organization</span></div></div>
+ <div class="org-stats">
+ <div class="org-stat">${icon("file-text")}<strong>12</strong><small>Active Posts</small></div>
+ <div class="org-stat">${icon("users")}<strong>4.8K</strong><small>Applications</small></div>
+ <div class="org-stat">${icon("chart")}<strong>92%</strong><small>Response Rate</small></div></div>
+ <div class="org-tabs">${tabs.map(t=>`<button class="${state.orgTab===t?"active":""}" data-action="org-tab" data-id="${t}">${t}</button>`).join("")}</div>
+ <div class="section-row"><h2>Active Opportunities</h2><button class="view-all" data-action="soon">View all</button></div>
+ ${opps.map(o=>`<div class="opp-card"><span class="status ${o.review?"review":""}">${o.status}</span><h3>${o.title}</h3><small>${o.meta}</small><div class="opp-meta"><span>👁 ${o.views} views</span><span>👥 ${o.apps} applicants</span></div></div>`).join("")}
+ <div class="section-row"><h2>Recent Applicants</h2><button class="view-all" data-action="soon">View all</button></div>
+ ${applicants.map(a=>`<div class="applicant"><span class="avatar">${initials(a.name)}</span><div><strong>${a.name}</strong><small>${a.meta}</small></div><span class="match">${a.match}</span></div>`).join("")}
+ <button class="post-opp" data-action="soon">${icon("plus")} Post Opportunity</button></div>
  <nav class="bottom-nav">
-  <button data-action="org-back">${icon("home")}<span>Home</span></button>
-  <button data-action="org-all">${icon("users")}<span>Groups</span></button>
-  <button data-action="org-post"><span class="nav-create">${icon("plus")}</span></button>
-  <button class="active">${icon("award")}<span>Opportunities</span></button>
-  <button data-action="org-profile">${icon("user-round")}<span>Profile</span></button>
- </nav>`;
+ <button data-action="org-back">${icon("home")}<span>Home</span></button>
+ <button data-action="soon">${icon("users")}<span>Groups</span></button>
+ <button data-action="soon"><span class="nav-create">${icon("plus")}</span></button>
+ <button class="active">${icon("award")}<span>Opportunities</span></button>
+ <button data-action="org-profile">${icon("user-round")}<span>Profile</span></button></nav>`;
 }
-
 function privacy(){
  const visibility=[
   {value:"Institution",description:"Visible to members of your institution",icon:"landmark"},
   {value:"Africa",description:"Visible to verified users across Africa",icon:"globe"},
-  {value:"Public",description:"Anyone can discover your profile",icon:"globe"}
- ];
- const languages=[
-  {value:"English",code:"EN"},
-  {value:"Français",code:"FR"},
-  {value:"العربية",code:"AR"},
-  {value:"Português",code:"PT"}
- ];
- return `
- <div class="content kijara-settings" style="padding-bottom:110px">
-  <div class="settings-topbar">
-   <button class="icon-button" data-action="settings-back" aria-label="Back">${icon("arrow-left")}</button>
-   <h1>Settings and Privacy</h1><span></span>
-  </div>
-  <section class="settings-section">
-   <h2>PRIVACY</h2>
-   <article class="settings-card">
-    <div class="settings-icon">${icon("smartphone")}</div>
-    <div class="settings-copy"><strong>Who can see my phone number</strong><small>Control who views your contact</small></div>
-    <label class="settings-switch"><input type="checkbox" id="phone-visibility" ${state.phoneVisible?"checked":""}><span></span></label>
-   </article>
-   <article class="settings-card settings-profile-visibility">
-    <div class="settings-icon">${icon("eye")}</div>
-    <div class="settings-copy"><strong>Profile Visibility</strong><small>Choose who can see your profile</small></div>
-    <span class="check-mark">${icon("check")}</span>
-   </article>
-   ${visibility.map(v=>`
-   <button class="settings-card ${state.profileVisibility===v.value?"selected":""}" data-action="settings-visibility" data-id="${v.value}">
-    <div class="settings-icon">${icon(v.icon)}</div>
-    <div class="settings-copy"><strong>${v.value}</strong><small>${v.description}</small></div>
-    <span class="radio-dot"></span>
-   </button>`).join("")}
-  </section>
-  <section class="settings-section">
-   <h2>MESSAGE PERMISSIONS</h2>
-   <button class="settings-card" data-action="settings-messages">
-    <div class="settings-icon">${icon("message-circle")}</div>
-    <div class="settings-copy"><strong>Who can message me</strong><small>Everyone · Institution · Connections</small></div>
-    <span class="chevron">${icon("chevron-right")}</span>
-   </button>
-  </section>
-  <section class="settings-section">
-   <h2>NOTIFICATIONS</h2>
-   <article class="settings-card">
-    <div class="settings-icon">${icon("bell")}</div>
-    <div class="settings-copy"><strong>Opportunity alerts</strong><small>Scholarships, jobs & events</small></div>
-    <label class="settings-switch"><input type="checkbox" id="opportunity-alerts" ${state.opportunityAlerts?"checked":""}><span></span></label>
-   </article>
-  </section>
-  <section class="settings-section">
-   <h2>LANGUAGE</h2>
-   ${languages.map(l=>`
-   <button class="settings-card ${state.language===l.value?"selected":""}" data-action="settings-language" data-id="${l.value}">
-    <span class="radio-dot"></span>
-    <div class="settings-copy"><strong>${l.value}</strong></div>
-    <span class="lang-code">${l.code}</span>
-    ${state.language===l.value?`<span class="check-mark">${icon("check")}</span>`:""}
-   </button>`).join("")}
-  </section>
- </div>
+  {value:"Public",description:"Anyone can discover your profile",icon:"globe"}];
+ const languages=[{value:"English",code:"EN"},{value:"Français",code:"FR"},{value:"العربية",code:"AR"},{value:"Português",code:"PT"}];
+ return `<div class="content" style="padding-bottom:110px">
+ <div class="settings-topbar"><button class="icon-button" data-action="settings-back">${icon("arrow-left")}</button><h1>Settings and Privacy</h1><span></span></div>
+ <section class="settings-section"><h2>PRIVACY</h2>
+ <article class="settings-card"><div class="settings-icon">${icon("smartphone")}</div><div class="settings-copy"><strong>Who can see my phone number</strong><small>Control who views your contact</small></div><label class="settings-switch"><input type="checkbox" id="phone-visibility" ${state.phoneVisible?"checked":""}><span></span></label></article>
+ <article class="settings-card"><div class="settings-icon">${icon("eye")}</div><div class="settings-copy"><strong>Profile Visibility</strong><small>Choose who can see your profile</small></div><span class="check-mark">${icon("check")}</span></article>
+ ${visibility.map(v=>`<button class="settings-card ${state.profileVisibility===v.value?"selected":""}" data-action="settings-visibility" data-id="${v.value}"><div class="settings-icon">${icon(v.icon)}</div><div class="settings-copy"><strong>${v.value}</strong><small>${v.description}</small></div><span class="radio-dot"></span></button>`).join("")}
+ </section>
+ <section class="settings-section"><h2>MESSAGE PERMISSIONS</h2>
+ <button class="settings-card" data-action="settings-open-messages"><div class="settings-icon">${icon("message-circle")}</div><div class="settings-copy"><strong>Who can message me</strong><small>Everyone · Institution · Connections</small></div><span class="chevron">${icon("chevron-right")}</span></button></section>
+ <section class="settings-section"><h2>NOTIFICATIONS</h2>
+ <article class="settings-card"><div class="settings-icon">${icon("bell")}</div><div class="settings-copy"><strong>Opportunity alerts</strong><small>Scholarships, jobs & events</small></div><label class="settings-switch"><input type="checkbox" id="opportunity-alerts" ${state.opportunityAlerts?"checked":""}><span></span></label></article></section>
+ <section class="settings-section"><h2>LANGUAGE</h2>
+ ${languages.map(l=>`<button class="settings-card ${state.language===l.value?"selected":""}" data-action="settings-language" data-id="${l.value}"><span class="radio-dot"></span><div class="settings-copy"><strong>${l.value}</strong></div><span class="lang-code">${l.code}</span>${state.language===l.value?`<span class="check-mark">${icon("check")}</span>`:""}</button>`).join("")}
+ </section></div>
  <nav class="bottom-nav">
-  <button data-action="settings-back">${icon("home")}<span>Home</span></button>
-  <button data-action="settings-explore">${icon("compass")}<span>Explore</span></button>
-  <button data-action="settings-soon"><span class="nav-create">${icon("plus")}</span></button>
-  <button data-action="settings-soon">${icon("briefcase")}<span>Opportunities</span></button>
-  <button class="active">${icon("user-round")}<span>Profile</span></button>
- </nav>`;
+ <button data-action="settings-back">${icon("home")}<span>Home</span></button>
+ <button data-action="settings-explore">${icon("compass")}<span>Explore</span></button>
+ <button data-action="soon"><span class="nav-create">${icon("plus")}</span></button>
+ <button data-action="soon">${icon("briefcase")}<span>Opportunities</span></button>
+ <button class="active">${icon("user-round")}<span>Profile</span></button></nav>`;
 }
-
 function institution(){
  const x=institutions.find(i=>i.id===state.institution)||institutions[0];
- const isUTG=x.id==="utg";
- const tabs=["Feed",isUTG?"Faculties":"Colleges","Groups","Events","About"];
+ const tabs=["Feed",x.id==="utg"?"Faculties":"Colleges","Groups","Events","About"];
  const faculties=[
-  {name:"Science",icon:"flask-conical",color:"blue"},
-  {name:"Business",icon:"briefcase-business",color:"purple"},
-  {name:"Law",icon:"scale",color:"gold"},
-  {name:"Education",icon:"book-open",color:"green"},
-  {name:"Medicine",icon:"cross",color:"pink"}
- ];
+  {name:"Science",icon:"flask-conical",color:"blue"},{name:"Business",icon:"briefcase-business",color:"purple"},
+  {name:"Law",icon:"scale",color:"gold"},{name:"Education",icon:"book-open",color:"green"},
+  {name:"Medicine",icon:"cross",color:"pink"}];
  let content="";
- if(state.loading){
-  content=`<div class="skeleton"></div><div class="skeleton"></div>`;
- }else if(state.loadError){
-  content=`${empty("Content unavailable","This section could not load.")}${btn("Try again","retry","institution")}`;
- }else if(state.institutionTab==="Feed"){
-  content=`
-  <article class="post-card">
-   <div class="pinned">📌 Pinned</div>
-   <div class="post-author">
-    <span class="avatar">${x.logo}</span>
-    <div><strong>${x.name} <span class="verified-dot">✔</span></strong><small>2h · Official Announcement</small></div>
-    <button class="post-menu" data-action="inst-menu">${icon("more-horizontal")}</button>
-   </div>
-   <h3>Second semester registration closes Friday</h3>
-   <p>All continuing students are reminded to complete course registration and fee payment by Friday, 5PM at the Registry, Brikama Campus.</p>
-   <div class="post-image">🏫🌴</div>
-   ${postActions("utg-official-announcement",342,58,41)}
-  </article>
-  <article class="post-card">
-   <strong>Faculties:</strong>
-   <div class="faculty-chips">
-    ${faculties.map(f=>`<button class="faculty-chip chip-${f.color}" data-action="inst-faculty" data-id="${f.name}">${icon(f.icon)} ${f.name}</button>`).join("")}
-   </div>
-  </article>
-  <article class="post-card">
-   <div class="post-author">
-    <span class="avatar">AS</span>
-    <div><strong>Amadou Sarr</strong><small>3h · Computer Science · Year 3</small></div>
-    <button class="post-menu" data-action="inst-menu">${icon("more-horizontal")}</button>
-   </div>
-   <p style="margin-top:13px">Great turnout at the UTG Science Fair today!<br>Proud of our team from Faculty of Science. 🇬🇲🇬🇲</p>
-   <div class="post-image fair">🔬👩🏾‍🔬👨🏾‍🔬</div>
-   ${postActions("amadou-science-fair",89,12,6)}
-  </article>`;
- }else{
-  content=empty(state.institutionTab,"This section is coming next.");
- }
- return `
- <div style="max-width:650px;margin:auto">
-  <div class="inst-cover">
-   <div class="inst-cover-btns">
-    <button class="round-btn" data-action="inst-back" aria-label="Back">${icon("arrow-left")}</button>
-    <div class="right">
-     <button class="round-btn" data-action="inst-share" aria-label="Share">${icon("share")}</button>
-     <button class="round-btn" data-action="inst-menu" aria-label="More options">${icon("more-horizontal")}</button>
-    </div>
-   </div>
-  </div>
-  <div class="inst-head">
-   <span class="inst-logo">${x.logo}</span>
-   <div>
-    <h1>${x.name} <span class="verified-dot">✔</span></h1>
-    <small>🎓 <b>${x.short}</b> · ${x.place}</small>
-   </div>
-  </div>
-  <div class="inst-stats">
-   <div><strong>${x.students}</strong><small>Students</small></div>
-   <div><strong>${x.alumni}</strong><small>Alumni</small></div>
-   <div><strong>${x.lecturers}</strong><small>Lecturers</small></div>
-  </div>
-  <div class="inst-actions">
-   <button class="join-btn" data-action="inst-join">${icon("user-plus")} ${state.joined?"Joined":"Join"}</button>
-   <button class="follow-btn" data-action="inst-follow">${icon("user-plus")} ${state.following?"Following":"Follow"}</button>
-  </div>
-  <div class="inst-tabs">
-   ${tabs.map(t=>`<button class="${state.institutionTab===t?"active":""}" data-action="inst-tab" data-id="${t}">${t}</button>`).join("")}
-  </div>
-  <div class="inst-body">${content}</div>
+ if(state.loading)content=`<div class="skeleton"></div><div class="skeleton"></div>`;
+ else if(state.loadError)content=`${empty("Content unavailable","This section could not load.")}${btn("Try again","retry","institution")}`;
+ else if(state.institutionTab==="Feed")content=`
+ <article class="post-card"><div class="pinned">📌 Pinned</div>
+ <div class="post-author"><span class="avatar">${x.logo}</span><div><strong>${x.name} <span class="verified-dot">✔</span></strong><small>2h · Official Announcement</small></div><button class="post-menu" data-action="soon">${icon("more-horizontal")}</button></div>
+ <h3>Second semester registration closes Friday</h3>
+ <p>All continuing students are reminded to complete course registration and fee payment by Friday, 5PM at the Registry, Brikama Campus.</p>
+ <div class="post-image">🏫🌴</div>${postActions("utg-official-announcement",342,58,41)}</article>
+ <article class="post-card"><strong>Faculties:</strong><div class="faculty-chips">
+ ${faculties.map(f=>`<button class="faculty-chip chip-${f.color}" data-action="inst-faculty" data-id="${f.name}">${icon(f.icon)} ${f.name}</button>`).join("")}</div></article>
+ <article class="post-card">
+ <div class="post-author"><span class="avatar">AS</span><div><strong>Amadou Sarr</strong><small>3h · Computer Science · Year 3</small></div><button class="post-menu" data-action="soon">${icon("more-horizontal")}</button></div>
+ <p style="margin-top:13px">Great turnout at the UTG Science Fair today!<br>Proud of our team from Faculty of Science. 🇬🇲🇬🇲</p>
+ <div class="post-image fair">🔬👩🏾‍🔬👨🏾‍🔬</div>${postActions("amadou-science-fair",89,12,6)}</article>`;
+ else content=empty(state.institutionTab,"This section is coming next.");
+ return `<div style="max-width:650px;margin:auto">
+ <div class="inst-cover"><div class="inst-cover-btns">
+ <button class="round-btn" data-action="inst-back">${icon("arrow-left")}</button>
+ <div class="right"><button class="round-btn" data-action="soon">${icon("share")}</button><button class="round-btn" data-action="soon">${icon("more-horizontal")}</button></div>
+ </div></div>
+ <div class="inst-head"><span class="inst-logo">${x.logo}</span><div><h1>${x.name} <span class="verified-dot">✔</span></h1><small>🎓 <b>${x.short}</b> · ${x.place}</small></div></div>
+ <div class="inst-stats"><div><strong>${x.students}</strong><small>Students</small></div><div><strong>${x.alumni}</strong><small>Alumni</small></div><div><strong>${x.lecturers}</strong><small>Lecturers</small></div></div>
+ <div class="inst-actions">
+ <button class="join-btn" data-action="inst-join">${icon("user-plus")} ${state.joined?"Joined":"Join"}</button>
+ <button class="follow-btn" data-action="inst-follow">${icon("user-plus")} ${state.following?"Following":"Follow"}</button></div>
+ <div class="inst-tabs">${tabs.map(t=>`<button class="${state.institutionTab===t?"active":""}" data-action="inst-tab" data-id="${t}">${t}</button>`).join("")}</div>
+ <div class="inst-body">${content}</div></div>
+ <nav class="bottom-nav">
+ <button data-action="inst-back">${icon("home")}<span>Home</span></button>
+ <button class="active">${icon("compass")}<span>Explore</span></button>
+ <button data-action="soon"><span class="nav-create">${icon("plus")}</span></button>
+ <button data-action="settings-open-messages">${icon("users")}<span>Groups</span></button>
+ <button data-action="inst-profile">${icon("user-round")}<span>Profile</span></button></nav>`;
+}
+function messages(){
+ const filters=["All","Students","Lecturers","Alumni","Groups"];
+ const q=state.messageQuery.trim().toLowerCase();
+ const list=conversations.filter(c=>(state.messageFilter==="All"||c.type===state.messageFilter)&&(!q||(c.name+" "+c.role+" "+c.preview).toLowerCase().includes(q)));
+ return `<div class="content" style="padding-bottom:110px">
+ <div class="msg-head"><h1>Messages</h1><button class="compose-btn" data-action="soon">${icon("square-pen")}</button></div>
+ <label class="msg-search">${icon("search")}<input id="message-search" type="search" placeholder="Search messages, people, groups..." value="${esc(state.messageQuery)}"></label>
+ <div class="msg-filters">${filters.map(f=>`<button class="${state.messageFilter===f?"active":""}" data-action="msg-filter" data-id="${f}">${f}</button>`).join("")}</div>
+ ${list.length?list.map(c=>`
+ <button class="conversation" data-action="msg-open" data-id="${c.id}">
+ <span class="conv-avatar ${c.group?"group":""}"><span class="avatar">${c.group?"👥":initials(c.name.replace("Dr. ",""))}</span>${c.online?`<span class="online-dot"></span>`:""}</span>
+ <span class="conv-copy"><strong>${c.name} ${c.verified?`<span class="verified-dot">✔</span>`:""} ${c.group?icon("users"):""}</strong><small>${c.role}</small><p class="${c.unread?"":"read"}">${c.preview}</p></span>
+ <span class="conv-side">${c.country?`<span class="country-tag">${c.country}</span>`:""}<small>${c.time}</small>${c.unread?`<span class="unread">${c.unread}</span>`:""}</span>
+ </button>`).join(""):empty("No conversations","Try another search or filter.")}
  </div>
  <nav class="bottom-nav">
-  <button data-action="inst-back">${icon("home")}<span>Home</span></button>
-  <button class="active">${icon("compass")}<span>Explore</span></button>
-  <button data-action="inst-soon"><span class="nav-create">${icon("plus")}</span></button>
-  <button data-action="inst-soon">${icon("users")}<span>Groups</span></button>
-  <button data-action="inst-profile">${icon("user-round")}<span>Profile</span></button>
- </nav>`;
+ <button data-action="msg-home">${icon("home")}<span>Home</span></button>
+ <button class="active">${icon("users")}<span>Groups</span></button>
+ <button data-action="soon"><span class="nav-create">${icon("plus")}</span></button>
+ <button data-action="soon">${icon("briefcase")}<span>Opportunities</span></button>
+ <button data-action="msg-profile">${icon("user-round")}<span>Profile</span></button></nav>`;
 }
-
-const pages={reportPage,orgDashboard,privacy,institution};
-function render(){
- const page=pages[state.view]||reportPage;
- $("app").innerHTML=page();
-}
+const pages={reportPage,orgDashboard,privacy,institution,messages};
+function render(){$("app").innerHTML=(pages[state.view]||reportPage)();}
 document.addEventListener("click",e=>{
- const actionButton=e.target.closest("[data-action]");
- if(!actionButton)return;
- const action=actionButton.dataset.action,id=actionButton.dataset.id;
+ const b=e.target.closest("[data-action]");if(!b)return;
+ const action=b.dataset.action,id=b.dataset.id;
+ if(action==="soon"){notice("Coming next");return;}
  if(action==="report-back"){notice("Back joins to Discover later");return;}
- if(action==="report-menu"){notice("More options coming next");return;}
- if(action==="report-reason"){
-  state.reportDetails=$("report-details")?.value||state.reportDetails;
-  state.reportReason=id;render();return;
- }
- if(action==="report-block"){
-  state.reportDetails=$("report-details")?.value||state.reportDetails;
-  state.blockUser=!state.blockUser;render();return;
- }
+ if(action==="report-reason"){state.reportDetails=$("report-details")?.value||state.reportDetails;state.reportReason=id;render();return;}
+ if(action==="report-block"){state.reportDetails=$("report-details")?.value||state.reportDetails;state.blockUser=!state.blockUser;render();return;}
  if(action==="report-submit"){
   state.reportDetails=$("report-details").value.trim();
+  state.reports.push({reason:state.reportReason,details:state.reportDetails,blocked:state.blockUser});
+  state.reportStatus="submitted";
   notice(state.blockUser?"Report submitted. User blocked.":"Report submitted. Thank you.");
-  setTimeout(()=>setView("orgDashboard"),700);
-  return;
- }
+  setTimeout(()=>setView("orgDashboard"),700);return;}
  if(action==="org-back"){setView("reportPage");return;}
- if(action==="org-profile"){setView("privacy");return;}
+ if(action==="org-profile"||action==="inst-profile"||action==="msg-profile"){setView("privacy");return;}
  if(action==="org-tab"){state.orgTab=id;render();return;}
- if(action==="org-bell"||action==="org-all"||action==="org-post"){notice("Coming next");return;}
- if(action==="settings-back"){setView("orgDashboard");return;}
- if(action==="settings-explore"){setView("institution");return;}
+ if(action==="settings-back"||action==="inst-back"){setView("orgDashboard");return;}
+ if(action==="settings-explore"||action==="msg-home"){setView("institution");return;}
+ if(action==="settings-open-messages"){setView("messages");return;}
  if(action==="settings-visibility"){state.profileVisibility=id;render();return;}
  if(action==="settings-language"){state.language=id;render();notice("Language: "+id);return;}
- if(action==="settings-messages"||action==="settings-soon"){notice("Coming next");return;}
- if(action==="inst-back"){setView("orgDashboard");return;}
- if(action==="inst-profile"){setView("privacy");return;}
  if(action==="inst-tab"){state.institutionTab=id;render();return;}
  if(action==="inst-join"){state.joined=!state.joined;render();notice(state.joined?"Welcome to UTG":"Left UTG");return;}
  if(action==="inst-follow"){state.following=!state.following;render();notice(state.following?"Following UTG":"Unfollowed UTG");return;}
  if(action==="inst-like"){state.likedPosts[id]=!state.likedPosts[id];render();return;}
  if(action==="inst-save"){state.savedPosts[id]=!state.savedPosts[id];render();notice(state.savedPosts[id]?"Saved":"Removed from saved");return;}
  if(action==="inst-faculty"){notice(id+" faculty coming next");return;}
+ if(action==="inst-share"||action==="inst-comment"){notice("Coming next");return;}
  if(action==="retry"){state.loadError=false;render();return;}
- if(action==="inst-share"||action==="inst-menu"||action==="inst-comment"||action==="inst-soon"){notice("Coming next");return;}
+ if(action==="msg-filter"){state.messageFilter=id;render();return;}
+ if(action==="msg-open"){
+  state.selectedConversation=id;
+  const c=conversations.find(x=>x.id===id);if(c)c.unread=0;
+  render();notice("Chat with "+c.name+" coming next");return;}
 });
 document.addEventListener("input",e=>{
- if(e.target.id==="report-details"){
-  state.reportDetails=e.target.value;
-  $("report-count").textContent=e.target.value.length;
- }
+ if(e.target.id==="report-details"){state.reportDetails=e.target.value;$("report-count").textContent=e.target.value.length;}
+ if(e.target.id==="message-search"){
+  state.messageQuery=e.target.value;
+  const pos=e.target.selectionStart;render();
+  const input=$("message-search");input.focus();input.setSelectionRange(pos,pos);}
 });
 document.addEventListener("change",e=>{
- if(e.target.id==="phone-visibility"){
-  state.phoneVisible=e.target.checked;
-  notice(state.phoneVisible?"Phone number visible":"Phone number hidden");
- }
- if(e.target.id==="opportunity-alerts"){
-  state.opportunityAlerts=e.target.checked;
-  notice(state.opportunityAlerts?"Opportunity alerts on":"Opportunity alerts off");
- }
+ if(e.target.id==="phone-visibility"){state.phoneVisible=e.target.checked;notice(state.phoneVisible?"Phone number visible":"Phone number hidden");}
+ if(e.target.id==="opportunity-alerts"){state.opportunityAlerts=e.target.checked;notice(state.opportunityAlerts?"Opportunity alerts on":"Opportunity alerts off");}
 });
 render();
 </script>
