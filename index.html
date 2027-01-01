@@ -197,7 +197,10 @@ body{background:var(--cream);font-size:14px;line-height:1.5}a:focus-visible,sele
 @media(max-width:800px){.stage{display:block;padding:0}.masthead,.screen-picker{display:none}.phone{width:100%;min-height:100vh}.phone-inner{min-height:100vh}.bottom-nav{left:0;right:0;width:100%;transform:none;gap:0;justify-content:space-around}.content,.feature-content{padding:24px 18px 40px}.phone-header{height:64px;padding:10px 18px}.brand{font-size:22px}.profile-cover{height:170px}.profile-body{width:calc(100% - 28px);padding:18px}.institution-tabs,.institution-content{width:calc(100% - 28px)}.post-image{height:180px}.feature-head{padding:22px 18px}.welcome-screen{min-height:100vh}.status{right:12px;left:12px;bottom:82px;max-width:none}}
 @media(max-width:420px){.page-title{font-size:30px}.card{padding:16px}.quick-grid button{font-size:11px;min-height:78px}.stats strong{font-size:17px}.stats small{font-size:9px}.post-tools{gap:10px}.post-tools button{font-size:11px}.bottom-nav button{min-width:50px}.dashboard-grid{gap:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-</style>
+.signin-screen{max-width:520px;margin:auto;padding-top:35px}
+.signin-screen .verify-brand{margin-bottom:30px}
+.signin-screen .quick-grid button{min-height:80px}
+  </style>
 </head>
 <body>
 <div class="stage">
@@ -747,6 +750,20 @@ document.addEventListener("input",e=>{
 });
 document.addEventListener("submit",async e=>{
  const form=e.target;
+  document.addEventListener("submit",e=>{
+ const form=e.target;
+ if(form.id==="signin-form"){
+  e.preventDefault();
+  const phone=$("signin-phone").value.trim();
+  const email=$("signin-email").value.trim();
+  if(!phone&&!email){
+   notice("Enter your phone number or email address.",true);
+   return;
+  }
+  notice("Sign-in is a preview. Connect authentication to access real accounts.",true);
+  return;
+ }
+});
  if(form.matches(".comment-form")){
   e.preventDefault();
   const id=form.dataset.post,value=form.querySelector("input").value.trim();
