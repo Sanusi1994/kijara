@@ -882,6 +882,175 @@ body{background:var(--cream);font-size:14px;line-height:1.5}a:focus-visible,sele
 .signin-screen{max-width:520px;margin:auto;padding-top:35px}
 .signin-screen .verify-brand{margin-bottom:30px}
 .signin-screen .quick-grid button{min-height:80px}
+  /* KIJARA OFFICIAL SPLASH SCREEN */
+.kijara-splash{
+ min-height:760px;
+ min-height:100svh;
+ position:relative;
+ overflow:hidden;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ padding:45px 22px 35px;
+ text-align:center;
+ color:#FAF9F3;
+ background:
+ radial-gradient(ellipse at 50% 43%,#0C563C 0%,#06442F 48%,#032F22 100%);
+}
+
+.splash-decoration{
+ position:absolute;
+ width:280px;
+ height:280px;
+ border-radius:50%;
+ pointer-events:none;
+ opacity:.09;
+ border:1px solid #D4A62A;
+}
+
+.splash-decoration-top{
+ top:-190px;
+ right:-100px;
+ box-shadow:0 0 0 15px #D4A62A,0 0 0 30px transparent,
+ 0 0 0 31px #D4A62A,0 0 0 48px transparent,
+ 0 0 0 49px #D4A62A;
+}
+
+.splash-decoration-bottom{
+ bottom:-210px;
+ left:-130px;
+ box-shadow:0 0 0 18px #D4A62A,
+ 0 0 0 36px #D4A62A;
+}
+
+.splash-emblem{
+ width:min(225px,65vw);
+ height:min(225px,65vw);
+ margin-bottom:15px;
+ filter:drop-shadow(0 8px 18px #0005);
+}
+
+.splash-emblem svg{
+ width:100%;
+ height:100%;
+}
+
+.splash-wordmark{
+ font-family:"Playfair Display",Georgia,serif;
+ color:#D9B45B;
+ font-size:clamp(39px,10vw,57px);
+ font-weight:500;
+ letter-spacing:9px;
+ margin:0;
+}
+
+.splash-motto{
+ font-family:"Playfair Display",Georgia,serif;
+ font-style:italic;
+ color:#E7D9B4;
+ font-size:15px;
+ margin:9px 0 17px;
+}
+
+.splash-gold-line{
+ width:100px;
+ height:1px;
+ background:#D4A62A;
+ margin:0 auto 19px;
+}
+
+.splash-tagline{
+ font-size:10px;
+ letter-spacing:3px;
+ color:#E4D09A;
+ margin:0;
+}
+
+.splash-dots{
+ display:flex;
+ gap:8px;
+ margin-top:75px;
+ align-items:center;
+}
+
+.splash-dots span{
+ width:7px;
+ height:7px;
+ border-radius:50%;
+ background:#A5B5A9;
+}
+
+.splash-dots span.active{
+ width:23px;
+ border-radius:8px;
+ background:#D4A62A;
+}
+
+.splash-africa{
+ width:65px;
+ height:80px;
+ margin-top:20px;
+ opacity:.8;
+}
+
+.splash-africa svg{
+ width:100%;
+ height:100%;
+}
+
+.splash-ubuntu{
+ font-size:11px;
+ color:#E8E7D7;
+ margin-top:20px;
+}
+
+.splash-ubuntu span{
+ color:#D4A62A;
+ padding:0 5px;
+}
+
+.splash-bottom-wave{
+ position:absolute;
+ bottom:0;
+ left:0;
+ width:100%;
+ height:65px;
+ border-top:2px solid #D4A62A;
+ border-radius:50% 50% 0 0;
+ transform:translateY(35px) scaleX(1.3);
+ pointer-events:none;
+}
+
+.splash-enter{
+ position:relative;
+ z-index:2;
+ margin-top:30px;
+ padding:15px 28px;
+ border:1px solid #D4A62A;
+ border-radius:30px;
+ color:#F8F3E5;
+ background:#075638;
+ font-size:15px;
+ font-weight:600;
+}
+
+.splash-enter svg{
+ width:16px;
+ height:16px;
+ vertical-align:middle;
+ margin-left:7px;
+}
+
+@media(max-width:520px){
+ .kijara-splash{
+  min-height:100svh;
+  padding-top:35px;
+ }
+ .splash-dots{
+  margin-top:55px;
+ }
+}
   </style>
 </head>
 <body>
@@ -974,8 +1143,101 @@ const btn=(label,action,id,kind="")=>`<button class="btn ${kind}" data-action="$
 const heading=(label,view)=>`<div class="section-heading"><h2>${label}</h2>${view?`<button class="text-button" data-view="${view}">View all →</button>`:""}</div>`;
 const empty=(title,description)=>`<div class="empty">${icon("leaf")}<h3>${title}</h3><p>${description}</p></div>`;
 function header(){return `<header class="phone-header canva-header"><div class="brand"><span class="brand-mark">K</span>Kijara</div><div class="header-tools"><button class="icon-button" data-view="discover" aria-label="Search">${icon("search")}</button><button class="icon-button" data-view="privacy" aria-label="Privacy">${icon("shield-check")}</button><button class="icon-button" data-view="learner" aria-label="Learner profile">${icon("user-round")}</button></div></header>`}
-function welcome(){return `<section class="welcome-screen" aria-label="KIJARA welcome"><div class="welcome-emblem">K</div><h1>KIJARA</h1><p class="motto">I am because you are</p><p class="origin">THE HOME OF AFRICAN NATIONS</p><div style="margin:38px auto 20px;color:#d5b66c;font-size:12px;letter-spacing:4px">— ◆ —</div><div style="margin:20px auto 35px;font-size:11px;color:#e4e8d9">Ubuntu &nbsp; • &nbsp; Community &nbsp; • &nbsp; Opportunity</div><article class="welcome-panel"><span class="eyebrow">WELCOME TO YOUR AFRICAN COMMUNITY</span><h2>Connect. Belong. Grow.</h2><p>One community bringing African students, lecturers, alumni, institutions and organisations closer together.</p><button class="btn wide" data-view="signin" style="margin-top:18px;padding:14px">Get started ${icon("arrow-right")}</button><button class="btn secondary wide" data-view="privacy" style="margin-top:9px">Settings &amp; Privacy</button><div class="privacy-note">Your community. Your connections. Your choices.</div></article></section>`}
-function signin(){return `<div class="content"><span class="eyebrow">WELCOME BACK</span><h1 class="page-title">Sign in</h1><p class="subtitle">Choose how you want to explore Kijara.</p><article class="card"><label class="label" for="role-select">Explore as</label><select id="role-select"><option value="learner">Student / Learner</option><option value="mentor">Alumni Mentor</option><option value="institution">Institution</option><option value="employer">Employer</option><option value="government">Government</option></select><button class="btn wide" data-action="enter" data-id="demo" style="margin-top:14px">Enter demo ${icon("arrow-right")}</button></article>${btn("Back","view","welcome","secondary")}</div>`}
+function welcome(){
+ return `
+ <section class="kijara-splash">
+
+  <div class="splash-decoration splash-decoration-top"></div>
+  <div class="splash-decoration splash-decoration-bottom"></div>
+
+  <div class="splash-emblem">
+   <svg viewBox="0 0 300 300" role="img" aria-label="KIJARA gold emblem with Africa">
+    <defs>
+     <linearGradient id="kijaraGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5DA91"/>
+      <stop offset="50%" stop-color="#D4A62A"/>
+      <stop offset="100%" stop-color="#F4D77F"/>
+     </linearGradient>
+    </defs>
+
+    <circle cx="150" cy="150" r="137"
+     fill="none" stroke="url(#kijaraGold)" stroke-width="3"/>
+
+    <circle cx="150" cy="150" r="128"
+     fill="none" stroke="url(#kijaraGold)" stroke-width="1.5"/>
+
+    <circle cx="150" cy="150" r="120"
+     fill="none" stroke="#D4A62A" stroke-width=".8"/>
+
+    <path d="M150 62 A88 88 0 0 1 238 150"
+     fill="none" stroke="#D4A62A" stroke-width="1"/>
+
+    <path d="M150 77 L150 38 M166 81 L177 43 M182 91 L204 57
+     M196 104 L227 78 M207 121 L246 104 M215 140 L256 135"
+     stroke="#D4A62A" stroke-width="1.5" opacity=".8"/>
+
+    <path d="M183 105
+     L211 102 L231 116 L245 133 L237 148
+     L248 163 L238 178 L225 174
+     L221 198 L211 225 L201 241
+     L190 222 L185 201 L171 185
+     L158 174 L160 155 L151 140
+     L164 121 Z"
+     fill="#0A4A34" stroke="#D4A62A" stroke-width="2"/>
+
+    <text x="42" y="233"
+     font-family="Georgia,serif"
+     font-size="175"
+     fill="url(#kijaraGold)">K</text>
+
+    <path d="M182 116 Q137 155 88 190"
+     fill="none" stroke="url(#kijaraGold)"
+     stroke-width="12" stroke-linecap="round"/>
+
+    <path d="M88 190 Q145 198 190 248"
+     fill="none" stroke="url(#kijaraGold)"
+     stroke-width="11" stroke-linecap="round"/>
+   </svg>
+  </div>
+
+  <h1 class="splash-wordmark">KIJARA</h1>
+
+  <p class="splash-motto">I am because you are</p>
+
+  <div class="splash-gold-line"></div>
+
+  <p class="splash-tagline">THE HOME OF AFRICAN NATIONS</p>
+
+  <div class="splash-dots">
+   <span class="active"></span>
+   <span></span>
+   <span></span>
+  </div>
+
+  <div class="splash-africa">
+   <svg viewBox="0 0 120 145" aria-hidden="true">
+    <path d="M40 5 L70 8 L88 20 L105 39 L98 53
+    L110 67 L101 80 L89 77 L85 101
+    L72 130 L62 143 L51 124 L47 105
+    L33 88 L18 76 L20 59 L11 43
+    L22 23 Z"
+    fill="none" stroke="#C6D8C8" stroke-width="1.5"/>
+   </svg>
+  </div>
+
+  <p class="splash-ubuntu">
+   Ubuntu <span>•</span> Community <span>•</span> Opportunity
+  </p>
+
+  <div class="splash-bottom-wave"></div>
+
+  <button class="splash-enter" data-view="signin">
+   Continue to KIJARA ${icon("arrow-right")}
+  </button>
+
+ </section>
+ `;
+}
   
 function privacy(){return `<div class="feature-head"><span class="eyebrow">KIJARA TRUST CENTRE</span><h1 class="page-title">Privacy &amp; trust</h1><p>Your identity, information and community deserve care.</p></div><div class="feature-content"><article class="card"><h3>Designed around trust</h3><p>KIJARA is intended to connect people and institutions while giving members clear ways to manage their participation and report harmful activity.</p></article><article class="card"><h3>Demo environment</h3><p>This version uses illustrative profiles and sample content. It does not create real accounts, authenticate identities or provide live identity verification.</p></article><article class="card"><h3>Community safety</h3><p>Use the reporting flow to preview how a member could raise a concern. The demo submission requires an available connected data service and may not be enabled.</p>${btn("Report a concern","view","report","secondary")}</article><article class="card"><h3>Identity verification</h3><p>Verification is shown as a prototype workflow. Do not submit sensitive identity documents or personal information in this demo.</p>${btn("Explore verification","view","verification")}</article>${btn("Back to welcome","view","welcome","secondary")}</div>`}
 function post(p){const comments=state.comments[p.id]||[];return `<article class="card"><div class="row"><span class="seal">${esc(p.initials)}</span><div class="grow"><strong>${esc(p.author)}</strong> <span class="verified" title="Illustrative demo profile">✦</span><div class="muted">${esc(p.time)}</div></div><button class="icon-button" data-action="share" data-id="${p.id}" aria-label="Share post">${icon("more-horizontal")}</button></div><h3 style="margin-top:12px">${esc(p.title)}</h3><p>${esc(p.text)}</p>${p.image?`<img class="post-image" src="${esc(p.image)}" alt="${esc(p.alt||"Community post image")}" loading="lazy">`:""}<div class="post-tools"><button class="${active(state.liked,p.id)?"pressed":""}" data-action="like" data-id="${p.id}" aria-pressed="${active(state.liked,p.id)}">${icon("heart")} ${p.likes+(active(state.liked,p.id)?1:0)}</button><button data-action="comment" data-id="${p.id}">${icon("message-circle")} ${comments.length}</button><button data-action="share" data-id="${p.id}">${icon("share-2")} Share</button><button data-action="save" data-id="${p.id}" aria-label="${active(state.saved,p.id)?"Unsave":"Save"} post" aria-pressed="${active(state.saved,p.id)}">${icon("bookmark")}</button></div>${comments.map(c=>`<div class="comment">${esc(c)}</div>`).join("")}${state.commentOpen===p.id?`<form class="comment-form" data-post="${p.id}"><label class="sr-only" for="comment-${p.id}">Write a comment</label><input id="comment-${p.id}" required maxlength="300" placeholder="Add a comment…"><button class="btn" type="submit">Post</button></form>`:""}</article>`}
