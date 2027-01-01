@@ -148,6 +148,47 @@ button{font-family:inherit;cursor:pointer}
 .doc-row:last-child{border-bottom:0}
 .doc-check{width:24px;height:24px;border-radius:50%;border:2px solid #D3D9D6;display:grid;place-items:center;color:#fff;flex:none;font-size:13px}
 .doc-check.done{background:#159B65;border-color:#159B65}
+.tracker-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 16px}
+.tracker-heading h1{font-size:23px;margin:0}
+.tracker-hero{display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#DFF3E6,#FFF6DE);border-radius:20px;padding:18px;margin-bottom:20px}
+.tracker-hero small{color:#078B59;font-weight:800;letter-spacing:1px}
+.tracker-hero h2{font-size:32px;margin:4px 0;color:#075638}
+.tracker-hero p{margin:0;color:#4B5A68;font-size:14px}
+.progress-ring{margin-left:auto;width:104px;height:104px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(#159B65 0 18%,#D4A62A 18% 67%,#E7E7E0 67% 100%)}
+.progress-ring span{width:82px;height:82px;border-radius:50%;background:#FAF9F3;display:grid;place-items:center;text-align:center;font-weight:800;color:#075638;font-size:22px;line-height:1.1}
+.progress-ring small{font-size:11px;color:#64707C;letter-spacing:0}
+.section-row{display:flex;align-items:center;justify-content:space-between;margin:18px 0 12px}
+.section-row h2{font-size:20px;margin:0}
+.app-card{background:#fff;border:1px solid #EAEAE5;border-left:5px solid #159B65;border-radius:17px;padding:15px;margin-bottom:12px;box-shadow:0 4px 13px #00000008}
+.app-top{display:flex;gap:12px;align-items:flex-start}
+.app-logo{width:50px;height:50px;border-radius:12px;background:#F3F4F1;display:grid;place-items:center;font-weight:800;color:#075638;flex:none;font-size:13px}
+.app-top h3{margin:0;font-size:15px;line-height:1.3}
+.app-top small{color:#64707C}
+.status{margin-left:auto;font-size:11px;font-weight:800;padding:5px 10px;border-radius:99px;white-space:nowrap}
+.status.gold{background:#FFF3D6;color:#9A6B00}
+.status.blue{background:#E3EDFF;color:#2B5CB8}
+.status.purple{background:#F0E4FF;color:#7B3FC4}
+.deadline-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:600;margin-top:13px}
+.deadline-row span:first-child{display:flex;gap:7px;align-items:center}
+.deadline-row svg{width:17px;height:17px;color:#9A6B00}
+.deadline-bar{height:6px;border-radius:99px;background:#EDEDE8;margin-top:9px;overflow:hidden}
+.deadline-bar span{display:block;height:100%;width:62%;background:#D4A62A;border-radius:99px}
+.countdown{background:#FFF6DE;border:1px solid #F0DFB2;border-radius:17px;padding:16px;display:flex;gap:14px}
+.countdown-icon{width:52px;height:52px;border-radius:14px;background:#D4A62A;color:#fff;display:grid;place-items:center;flex:none}
+.countdown-icon svg{width:28px;height:28px}
+.countdown h3{margin:0 0 10px}
+.countdown-row{display:flex;align-items:center;gap:9px;margin-top:10px}
+.countdown-row strong{display:block;font-size:14px}
+.countdown-row small{color:#64707C}
+.countdown-row .days{margin-left:auto;font-weight:800;padding:5px 12px;border-radius:9px;font-size:13px}
+.days.red{background:#FFE3DE;color:#C0392B}
+.days.green{background:#DFF3E6;color:#078B59}
+.dot-red,.dot-green{width:10px;height:10px;border-radius:50%;flex:none}
+.dot-red{background:#E53935}
+.dot-green{background:#159B65}
+.doc-bar{height:7px;border-radius:99px;background:#EDEDE8;overflow:hidden;margin-bottom:8px}
+.doc-bar span{display:block;height:100%;width:67%;background:#159B65;border-radius:99px}
+.upload-btn{margin-left:auto;border:1.5px solid #159B65;background:#fff;color:#078B59;font-weight:700;border-radius:10px;padding:8px 14px}
 @media(max-width:390px){
 .location-setup,.verify,.auth{padding:18px 12px}
 .location-role{font-size:10px;gap:3px}
@@ -155,6 +196,9 @@ button{font-family:inherit;cursor:pointer}
 .location-university-copy strong{font-size:14px}
 .institution-seal{width:49px;height:49px}
 .composer-actions{padding-left:0;gap:12px}
+.tracker-heading h1{font-size:19px}
+.progress-ring{width:88px;height:88px}
+.progress-ring span{width:68px;height:68px;font-size:18px}
 }
 </style>
 </head>
@@ -194,6 +238,10 @@ check:'<path d="M20 6 9 17l-5-5"/>',
 users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5a3.5 3.5 0 0 1 0 6.6M17.5 15.3c2 .6 3.5 2.2 4 4.7"/>',
 award:'<circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/>',
 "arrow-right":'<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+"arrow-left":'<path d="M19 12H5"/><path d="m11 18-6-6 6-6"/>',
+ellipsis:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
 "shield-check":'<path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4"/>',
 home:'<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22v-8h6v8"/>',
 compass:'<circle cx="12" cy="12" r="10"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"/>',
@@ -474,36 +522,82 @@ function notifications(){
  </section>${bottomNav("notifications")}`;
 }
 function tracker(){
- const steps=[["Applied","done"],["Shortlisted","done"],["Interview","now"],["Decision",""]];
- return `${header()}
- <section class="home">
-  <button class="mark-read" data-view="notifications">← Notifications</button>
-  <h1 style="font-size:30px;margin:12px 0 16px">Application Tracker</h1>
-  <div class="tracker-card" style="background:#EAF7EF">
-   <small style="color:#078B59;font-weight:800;letter-spacing:1px">MY APPLICATIONS</small>
-   <h3 style="font-size:26px">3 Active</h3>
-   <small>Keep going, ${esc((state.verifyName||"friend").split(" ")[0])}, you are on track. 67% complete.</small>
+ const applications=[
+  {id:"mastercard",logo:"●●",title:"Mastercard Foundation Scholarship",org:"Undergraduate · 2025 Cohort",status:"✓ Shortlisted",step:2,deadline:"Deadline in 5 days",date:"Jan 28, 2025",color:"gold"},
+  {id:"undp",logo:"UNDP",title:"UNDP Fellowship",org:"Youth Innovation · Remote",status:"Applied",step:1,deadline:"Submitted Jan 12, 2025",date:"",color:"blue"},
+  {id:"andela",logo:"A",title:"Andela Internship",org:"Software Engineering · Hybrid",status:"Interview",step:3,deadline:"Interview: Jan 30, 10:00 GMT",date:"",color:"purple"}
+ ];
+ const stages=["Applied","Shortlisted","Interview","Decision"];
+ const first=applications[0];
+ return `
+ <section class="home kijara-tracker">
+  <div class="tracker-heading">
+   <button class="icon-button" data-view="notifications" aria-label="Back">${icon("arrow-left")}</button>
+   <h1>Application Tracker</h1>
+   <button class="icon-button" data-action="tracker-menu" aria-label="More">${icon("ellipsis")}</button>
   </div>
-  <div class="tracker-card">
-   <h3>Mastercard Foundation Scholarship</h3>
-   <small>Undergraduate · 2025 Cohort · Shortlisted</small>
-   <div class="steps">
-    ${steps.map((s,i)=>`${i?`<span class="step-line ${s[1]==="done"||s[1]==="now"?"done":""}"></span>`:""}<span class="step-dot ${s[1]}">${s[1]==="done"?"✓":""}</span>`).join("")}
+  <div class="tracker-hero">
+   <div>
+    <small>MY APPLICATIONS</small>
+    <h2>3 Active</h2>
+    <p>Keep going, ${esc((state.verifyName||"friend").split(" ")[0])}, you are on track!</p>
    </div>
-   <div class="step-labels">${steps.map(s=>`<span>${s[0]}</span>`).join("")}</div>
-   <p style="color:#B3261E;font-weight:700;font-size:13px;margin:14px 0 0">⏰ Deadline in 5 days · Jan 28, 2025</p>
+   <div class="progress-ring"><span>67%<small>Complete</small></span></div>
   </div>
-  <div class="tracker-card">
-   <h3>UNDP Fellowship</h3><small>Youth Innovation · Remote · Applied Jan 12, 2025</small>
+  <div class="section-row">
+   <h2>My Applications</h2>
+   <button class="mark-read" data-action="all-applications">View all</button>
   </div>
-  <div class="tracker-card">
-   <h3>Andela Internship</h3><small>Software Engineering · Hybrid · Interview Jan 30, 10:00 GMT</small>
+  <div class="app-card">
+   <div class="app-top">
+    <span class="app-logo" style="color:#E53935">${first.logo}</span>
+    <div><h3>${first.title}</h3><small>${first.org}</small></div>
+    <span class="status ${first.color}">${first.status}</span>
+   </div>
+   <div class="steps">
+    ${stages.map((s,i)=>`${i?`<span class="step-line ${i<=first.step?"done":""}"></span>`:""}<span class="step-dot ${i<first.step?"done":i===first.step?"now":""}">${i<first.step?"✓":""}</span>`).join("")}
+   </div>
+   <div class="step-labels">${stages.map(s=>`<span>${s}</span>`).join("")}</div>
+   <div class="deadline-row"><span>${icon("clock")}${first.deadline}</span><span>${first.date}</span></div>
+   <div class="deadline-bar"><span></span></div>
   </div>
+  ${applications.slice(1).map(a=>`
+  <div class="app-card" style="border-left-color:#EAEAE5">
+   <div class="app-top">
+    <span class="app-logo">${a.logo}</span>
+    <div><h3>${a.title}</h3><small>${a.org}</small></div>
+    <span class="status ${a.color}">${a.status}</span>
+   </div>
+   <div class="deadline-row">
+    <span>${icon(a.id==="andela"?"calendar":"clock")}${a.deadline}</span>
+    <button class="mark-read" data-action="tracker-menu" aria-label="More">${icon("ellipsis")}</button>
+   </div>
+  </div>`).join("")}
+  <div class="countdown">
+   <span class="countdown-icon">${icon("clock")}</span>
+   <div style="flex:1">
+    <h3>Deadline Countdown</h3>
+    <div class="countdown-row">
+     <span class="dot-red"></span>
+     <div><strong>Mastercard Foundation</strong><small>Closes in 5 days · Jan 28</small></div>
+     <span class="days red">5d</span>
+    </div>
+    <div class="countdown-row">
+     <span class="dot-green"></span>
+     <div><strong>UNDP Fellowship</strong><small>Decision expected Feb 14</small></div>
+     <span class="days green">20d</span>
+    </div>
+   </div>
+  </div>
+  <div class="section-row">
+   <h2>Documents Checklist</h2>
+   <span style="color:#078B59;font-weight:700;font-size:13px">2 of 3 ready</span>
+  </div>
+  <div class="doc-bar"><span></span></div>
   <div class="tracker-card">
-   <h3>Documents Checklist</h3><small>2 of 3 ready</small>
-   <div class="doc-row"><span class="doc-check done">✓</span><div><strong>Academic Transcript</strong><br><small>Uploaded Jan 10</small></div><span style="margin-left:auto;color:#078B59;font-weight:700">Done</span></div>
-   <div class="doc-row"><span class="doc-check done">✓</span><div><strong>CV / Resume</strong><br><small>Uploaded Jan 11</small></div><span style="margin-left:auto;color:#078B59;font-weight:700">Done</span></div>
-   <div class="doc-row"><span class="doc-check"></span><div><strong>Recommendation Letter</strong><br><small>Add a PDF or doc</small></div><button class="mark-read" style="margin-left:auto" data-action="verify-upload">↑ Upload</button></div>
+   <div class="doc-row"><span class="doc-check done">✓</span><div><strong>Academic Transcript</strong><br><small>Uploaded · Jan 10</small></div><span style="margin-left:auto;color:#078B59;font-weight:700">Done</span></div>
+   <div class="doc-row"><span class="doc-check done">✓</span><div><strong>CV / Resume</strong><br><small>Uploaded · Jan 11</small></div><span style="margin-left:auto;color:#078B59;font-weight:700">Done</span></div>
+   <div class="doc-row"><span class="doc-check"></span><div><strong>Recommendation Letter</strong><br><small>Add a PDF or doc</small></div><button class="upload-btn" data-action="verify-upload">↑ Upload</button></div>
   </div>
   <button class="location-continue" data-action="all-applications">View All Applications ${icon("arrow-right")}</button>
  </section>${bottomNav("notifications")}`;
@@ -567,6 +661,7 @@ document.addEventListener("click",e=>{
   setView(n.target);return;
  }
  if(action==="all-applications"){notice("All applications coming next");return;}
+ if(action==="tracker-menu"){notice("Application options coming next");return;}
  if(action==="comment"){notice("Comments are coming next");return;}
  if(action==="follow"){
   state.following.has(id)?state.following.delete(id):state.following.add(id);
