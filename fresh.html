@@ -334,6 +334,7 @@ function header(){
  return `<header class="phone-header kijara-feed-header">
   <div class="brand"><span class="brand-mark">K</span>Kijara</div>
   <div class="header-tools">
+  ${state.view==="external"?`<button class="menu-btn" data-action="go-view" data-id="home">← Home</button>`:""}
   <button class="menu-btn" data-action="open-menu">☰ All</button>
    <button class="icon-button" data-view="discover" aria-label="Search">${icon("search")}</button>
    <button class="icon-button notification-bell" data-view="notifications" aria-label="Notifications">
