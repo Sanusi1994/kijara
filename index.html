@@ -115,7 +115,7 @@
 .signin .roles{display:flex;gap:8px;justify-content:center;margin:22px 0}
 .signin .roles span{padding:8px 12px;border-radius:999px;background:#e9f3ec;color:#065f3d;font-size:12px;font-weight:700}
 .signin .links{text-align:center;font-size:13px;color:#065f3d}
-.splash{padding:0;max-width:none;margin:0;background:#043d28}.splash img{width:100%;height:100%;object-fit:cover;display:block}.splash-art{width:230px;height:230px;margin-bottom:8px}
+.splash{padding:0;max-width:none;margin:0;background:#043d28}.splash img{width:100%;height:100%;object-fit:cover;display:block}.splash-art{width:230px;height:230px;margin-bottom:8px}body:has(.splash),body:has(.signin){background:#043d28}body:has(.splash) .masthead,body:has(.splash) .screen-picker,body:has(.signin) .masthead,body:has(.signin) .screen-picker{display:none}.stage:has(.splash),.stage:has(.signin){display:block}.splash,.signin{max-width:430px;margin:auto}
 .splash .divider{color:#d9a441;margin:16px 0 0}
 .splash .dots{color:#d9a441;letter-spacing:6px;margin-top:36px}
 .splash .dots span{display:inline-block;width:22px;height:5px;border-radius:3px;background:#d9a441;vertical-align:middle;margin-right:8px}
@@ -126,6 +126,7 @@
 <script>
 window._kStep=0;
 const splashHTML=`<section class="splash" id="splash"><img src="splash.jpg" alt="Kijara"></section>`;function showK(){const old=document.querySelector('.welcome-screen');if(old)old.outerHTML=window._kStep?signinHTML:splashHTML;}
+  const signinHTML=`<section class="signin"><div class="logo">✦ KIJARA</div><h2>Welcome back</h2><p>Sign in to continue to your community.</p><label>PHONE OR EMAIL</label><input placeholder="you@example.com"><label>PASSWORD</label><input type="password" placeholder="••••••••"><button class="continue" data-view="learner">Continue →</button><button class="google" data-view="learner">G&nbsp; Continue with Google</button><div class="roles"><span>Students</span><span>Lecturers</span><span>Alumni</span></div><p class="links">Forgot password? &nbsp;·&nbsp; <b>Create account</b></p><p class="links" style="color:#999">Demo sign in, no real password is checked.</p></section>`;
 new MutationObserver(showK).observe(document.getElementById('phone-inner'),{childList:true});
 showK();
 document.addEventListener('click',e=>{if(e.target.closest('#splash')){window._kStep=1;document.getElementById('splash').outerHTML=signinHTML;}});
