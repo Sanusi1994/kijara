@@ -118,12 +118,13 @@
 </style>
 <script>
 window._kStep=0;
-welcome=function(){
- if(!window._kStep)return `<section class="splash" id="splash"><div class="k-emblem">K</div><h1>KIJARA</h1><p class="motto">I am because you are</p><p class="origin">THE HOME OF AFRICAN NATIONS</p><p class="tap">TAP TO CONTINUE</p></section>`;
- return `<section class="signin"><div class="logo">✦ KIJARA</div><h2>Welcome back</h2><p>Sign in to continue to your community.</p><label>PHONE OR EMAIL</label><input placeholder="you@example.com"><label>PASSWORD</label><input type="password" placeholder="••••••••"><button class="continue" data-view="learner">Continue →</button><button class="google" data-view="learner">G&nbsp; Continue with Google</button><div class="roles"><span>Students</span><span>Lecturers</span><span>Alumni</span></div><p class="links">Forgot password? &nbsp;·&nbsp; <b>Create account</b></p><p class="links" style="color:#999">Demo sign in, no real password is checked.</p></section>`;
-};
-document.addEventListener('click',e=>{if(e.target.closest('#splash')){window._kStep=1;render();}});
-setTimeout(()=>{if(state.view==='welcome'&&!window._kStep){window._kStep=1;render();}},2500);
+const splashHTML=`<section class="splash" id="splash"><div class="k-emblem">K</div><h1>KIJARA</h1><p class="motto">I am because you are</p><p class="origin">THE HOME OF AFRICAN NATIONS</p><p class="tap">TAP TO CONTINUE</p></section>`;
+const signinHTML=`<section class="signin"><div class="logo">✦ KIJARA</div><h2>Welcome back</h2><p>Sign in to continue to your community.</p><label>PHONE OR EMAIL</label><input placeholder="you@example.com"><label>PASSWORD</label><input type="password" placeholder="••••••••"><button class="continue" data-view="learner">Continue →</button><button class="google" data-view="learner">G&nbsp; Continue with Google</button><div class="roles"><span>Students</span><span>Lecturers</span><span>Alumni</span></div><p class="links">Forgot password? &nbsp;·&nbsp; <b>Create account</b></p><p class="links" style="color:#999">Demo sign in, no real password is checked.</p></section>`;
+function showK(){const old=document.querySelector('.welcome-screen');if(old)old.outerHTML=window._kStep?signinHTML:splashHTML;}
+new MutationObserver(showK).observe(document.getElementById('phone-inner'),{childList:true});
+showK();
+document.addEventListener('click',e=>{if(e.target.closest('#splash')){window._kStep=1;document.getElementById('splash').outerHTML=signinHTML;}});
+setTimeout(()=>{const s=document.getElementById('splash');if(s){window._kStep=1;s.outerHTML=signinHTML;}},2500);
 </script>
  </body>
 </html>
