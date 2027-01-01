@@ -35,6 +35,73 @@ body{background:var(--cream);font-size:14px;line-height:1.5}a:focus-visible,sele
 @media(max-width:800px){.stage{display:block;padding:0}.masthead,.screen-picker{display:none}.phone{width:100%;min-height:100vh}.phone-inner{min-height:100vh}.bottom-nav{left:0;right:0;width:100%;transform:none;gap:0;justify-content:space-around}.content,.feature-content{padding:24px 18px 40px}.phone-header{height:64px;padding:10px 18px}.brand{font-size:22px}.profile-cover{height:170px}.profile-body{width:calc(100% - 28px);padding:18px}.institution-tabs,.institution-content{width:calc(100% - 28px)}.post-image{height:180px}.feature-head{padding:22px 18px}.welcome-screen{min-height:100vh}.status{right:12px;left:12px;bottom:82px;max-width:none}}
 @media(max-width:420px){.page-title{font-size:30px}.card{padding:16px}.quick-grid button{font-size:11px;min-height:78px}.stats strong{font-size:17px}.stats small{font-size:9px}.post-tools{gap:10px}.post-tools button{font-size:11px}.bottom-nav button{min-width:50px}.dashboard-grid{gap:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+/* KIJARA — Report scam and organisation dashboard */
+.scam-alert{display:flex;gap:12px;align-items:flex-start;background:#fff0ec;border:1px solid #e9b5a9;border-radius:13px;padding:15px;color:#a52f29}
+.scam-alert>svg{width:34px;height:34px;flex:none}
+.scam-alert strong{display:block;font-size:13px;color:#922e27}
+.scam-alert p{font-size:11px;color:#77433e;margin:5px 0 0}
+.scam-post{display:flex;gap:12px;align-items:center}
+.scam-thumbnail{width:76px;height:82px;border-radius:10px;background:linear-gradient(145deg,#123d68,#0b2548);color:#f4d879;display:grid;place-items:center;text-align:center;font-size:10px;font-weight:900;line-height:1.25;flex:none;padding:6px}
+.scam-thumbnail svg{width:25px;height:25px}
+.scam-post h3{font-size:13px;margin:0 0 5px}
+.scam-post p{font-size:10px;margin:3px 0}
+.scam-reasons{display:grid;gap:8px}
+.scam-reason{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:11px;background:white;cursor:pointer}
+.scam-reason.selected{background:#fff0ed;border:1.5px solid #d99c91}
+.scam-reason input{width:18px;height:18px;accent-color:#c53b32;flex:none}
+.scam-reason .reason-copy{flex:1;min-width:0}
+.scam-reason strong{font-size:12px;display:block}
+.scam-reason small{font-size:10px;color:var(--muted);display:block;margin-top:3px}
+.scam-reason>svg{width:21px;height:21px;color:#a34a40;flex:none}
+.scam-details{min-height:80px!important}
+.block-card{display:flex;align-items:center;gap:12px}
+.block-icon{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:#102d22;color:white;flex:none}
+.block-copy{flex:1}
+.block-copy strong{font-size:12px}
+.block-copy small{display:block;font-size:10px;color:var(--muted)}
+.toggle{appearance:none;width:45px;height:26px;border-radius:20px;background:#cbd5ce;position:relative;cursor:pointer;flex:none;padding:0}
+.toggle:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:white;transition:.2s}
+.toggle:checked{background:var(--green)}
+.toggle:checked:after{left:22px}
+.safety-box{background:#edf8ef;border:1px solid #cce4d1;border-radius:13px;padding:14px}
+.safety-box h3{color:#256447;margin:0 0 10px;font-size:13px}
+.safety-item{display:flex;gap:8px;margin:9px 0;align-items:flex-start;font-size:10px;line-height:1.5;color:#315c47}
+.safety-item svg{width:16px;height:16px;flex:none;color:#25865c}
+.submit-report{background:#d92f27;color:white;width:100%;padding:14px;border-radius:10px;font-size:13px;font-weight:800}
+.submit-report:hover{background:#b9221c!important}
+.report-footnote{text-align:center;font-size:10px;color:var(--muted);margin:8px 0}
+.org-welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.org-welcome h1{font-size:clamp(22px,3vw,31px);margin:4px 0}
+.org-badge{display:inline-flex;gap:5px;align-items:center;background:#e1f1e4;color:#236a43;border-radius:7px;padding:5px 9px;font-size:10px;font-weight:800}
+.org-banner{position:relative;overflow:hidden;background:linear-gradient(115deg,#087247,#06452f);color:white;border-radius:16px;padding:24px;min-height:145px;margin-bottom:16px}
+.org-banner h2{font-size:19px;margin:0 0 7px;color:white}
+.org-banner p{color:#e3f2e7;font-size:12px;max-width:245px}
+.org-banner .cap-art{position:absolute;right:20px;top:22px;width:95px;height:95px;color:#d4b65d;opacity:.9}
+.org-banner .btn{position:relative;z-index:1;background:white;color:var(--forest);margin-top:7px}
+.org-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.org-metric{background:white;border:1px solid var(--line);border-radius:14px;padding:15px}
+.org-metric .metric-icon{width:32px;height:32px;border-radius:9px;background:#e7f3e8;color:#24734d;display:grid;place-items:center;margin-bottom:10px}
+.org-metric strong{display:block;font-size:23px;color:#152d22;line-height:1.2}
+.org-metric small{font-size:10px;color:var(--muted)}
+.metric-change{font-size:10px;color:#26885c;background:#e6f4e9;padding:4px 6px;border-radius:6px;margin-left:5px}
+.analytics-chart{width:100%;height:auto;display:block;margin-top:12px}
+.country-row{display:flex;align-items:center;gap:9px;margin:12px 0}
+.country-flag{font-size:19px;width:25px}
+.country-name{width:65px;font-size:11px}
+.country-bar{height:9px;background:#e8ece8;border-radius:9px;overflow:hidden;flex:1}
+.country-bar span{height:100%;display:block;border-radius:9px;background:#26966a}
+.country-row:nth-of-type(3) .country-bar span{background:#c6a45d}
+.country-percent{font-size:10px;font-weight:800;width:30px;text-align:right}
+.org-list-item{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.org-list-item:last-child{border:0}
+.org-thumb{width:48px;height:48px;border-radius:9px;background:#0b4a35;color:#e3c66e;display:grid;place-items:center;font-size:17px;font-weight:800;flex:none}
+.org-list-item h3{font-size:12px;margin:0 0 4px}
+.org-list-item p{font-size:10px;margin:0}
+.org-partners{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+.org-partner{min-width:0;padding:9px 3px}
+.org-partner-mark{height:43px;width:43px;margin:0 auto 7px;border-radius:50%;background:white;border:1px solid #edf0e9;display:grid;place-items:center;color:var(--green);font-family:"Playfair Display",serif;font-weight:800;font-size:13px}
+.org-partner small{font-size:9px;line-height:1.3;display:block}
+@media(max-width:520px){.org-banner{padding:19px}.org-banner .cap-art{right:9px;width:72px}.scam-reason{padding:10px}.org-partner-mark{width:37px;height:37px}}
 </style>
 </head>
 <body>
