@@ -148,23 +148,1107 @@ button{cursor:pointer}
       </div>
     </section>
 
-    <section class="hidden" id="screen-discover">
-      <div class="content">
-        <div class="eyebrow">CONNECTING AFRICA</div><h1 class="page-title">Discover & Search</h1>
-        <p class="small muted">Find people, institutions and opportunities across Africa.</p>
-        <div class="field"><input id="discoverSearch" placeholder="Search people, institutions, organisations..."></div>
-        <div class="tabs"><button class="active">All</button><button>People</button><button>Institutions</button><button>Organisations</button><button>Opportunities</button></div>
-        <div class="card"><h3>Trending searches in Africa</h3><div class="row" style="flex-wrap:wrap"><span class="pill">Scholarships 2027</span><span class="pill">Youth in Tech</span><span class="pill">Gambia Universities</span><span class="pill">Internships</span></div></div>
-        <h3 style="font-size:12px">Institutions near you in Gambia</h3>
-        <div class="card">
-          <div class="item"><div class="stat"><strong>UTG</strong></div><div class="item-main"><strong>University of The Gambia</strong><small>Public university · The Gambia</small></div><button class="action" data-go="institution">View</button></div>
-          <div class="item"><div class="stat"><strong>GC</strong></div><div class="item-main"><strong>Gambia College</strong><small>Higher education · The Gambia</small></div><button class="action">View</button></div>
-          <div class="item"><div class="stat"><strong>MDI</strong></div><div class="item-main"><strong>Management Development Institute</strong><small>Higher education · The Gambia</small></div><button class="action">View</button></div>
+    <style>
+/* =====================================
+   KIJARA DISCOVER & SEARCH
+===================================== */
+
+#screen-discover {
+    background: #faf9f3;
+    color: #173b2b;
+    min-height: 100%;
+}
+
+#screen-discover .discover-content {
+    padding: 15px 12px 90px;
+}
+
+#screen-discover .discover-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+#screen-discover .discover-brand {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #075638;
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+#screen-discover .discover-brand-mark {
+    font-size: 28px;
+    color: #b99b48;
+}
+
+#screen-discover .discover-brand small {
+    display: block;
+    font-family: "DM Sans", sans-serif;
+    font-size: 7px;
+    letter-spacing: .4px;
+    color: #687b6d;
+    font-weight: 500;
+    margin-top: -3px;
+}
+
+#screen-discover .discover-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+#screen-discover .discover-icon-button {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    background: transparent;
+    color: #315442;
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+#screen-discover .notification-dot {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    background: #dc6749;
+    border-radius: 50%;
+    top: 5px;
+    right: 5px;
+}
+
+#screen-discover .discover-avatar {
+    width: 39px;
+    height: 39px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #e6e0ca;
+}
+
+#screen-discover .discover-heading {
+    margin-bottom: 17px;
+}
+
+#screen-discover .discover-heading h1 {
+    font-size: 36px;
+    letter-spacing: -1.8px;
+    line-height: 1;
+    color: #075638;
+    margin: 0;
+    font-weight: 800;
+}
+
+#screen-discover .search-script {
+    display: block;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 28px;
+    color: #b59a4e;
+    margin-top: 3px;
+}
+
+#screen-discover .discover-heading p {
+    color: #596b60;
+    font-size: 10px;
+    margin: 9px 0 0;
+}
+
+#screen-discover .discover-search-row {
+    display: flex;
+    gap: 7px;
+    margin-bottom: 12px;
+}
+
+#screen-discover .discover-search-box {
+    flex: 1;
+    height: 43px;
+    border-radius: 24px;
+    border: 1px solid #d8dfd5;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0 13px;
+    gap: 9px;
+    box-shadow: 0 3px 9px #153c2510;
+}
+
+#screen-discover .discover-search-box i {
+    color: #0b7852;
+    width: 17px;
+    height: 17px;
+}
+
+#screen-discover .discover-search-box input {
+    border: 0;
+    outline: 0;
+    background: transparent;
+    min-width: 0;
+    flex: 1;
+    font-size: 10px;
+    color: #244332;
+}
+
+#screen-discover .discover-filter {
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    background: #15945d;
+    color: white;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 3px 8px #15945d35;
+}
+
+#screen-discover .discover-categories {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+#screen-discover .discover-categories::-webkit-scrollbar {
+    display: none;
+}
+
+#screen-discover .discover-category {
+    flex-shrink: 0;
+    border: 1px solid #e2e6de;
+    border-radius: 18px;
+    background: white;
+    color: #4c6255;
+    padding: 8px 10px;
+    font-size: 9px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+#screen-discover .discover-category.active {
+    background: #08734a;
+    color: white;
+    border-color: #08734a;
+}
+
+#screen-discover .discover-category i {
+    width: 12px;
+    height: 12px;
+}
+
+#screen-discover .discover-section {
+    margin-top: 17px;
+    margin-bottom: 15px;
+}
+
+#screen-discover .discover-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    margin-bottom: 9px;
+}
+
+#screen-discover .discover-section-heading h3 {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 800;
+    color: #263e30;
+}
+
+#screen-discover .discover-see-all {
+    border: 0;
+    background: none;
+    color: #08734a;
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#screen-discover .trending-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+#screen-discover .trend-chip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 9px;
+    border-radius: 20px;
+    border: 1px solid #e8e9e1;
+    background: #fff;
+    color: #46594b;
+    font-size: 9px;
+    cursor: pointer;
+}
+
+#screen-discover .trend-chip:first-child {
+    background: #edf5e9;
+    color: #08734a;
+}
+
+#screen-discover .trend-chip i {
+    width: 12px;
+    height: 12px;
+}
+
+#screen-discover .institution-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 6px;
+}
+
+#screen-discover .institution-card {
+    background: white;
+    border: 1px solid #e9e9e1;
+    border-radius: 11px;
+    padding: 8px 5px;
+    min-width: 0;
+    box-shadow: 0 3px 9px #173b2b0b;
+}
+
+#screen-discover .institution-logo {
+    width: 49px;
+    height: 49px;
+    border-radius: 50%;
+    margin: 0 auto 7px;
+    display: grid;
+    place-items: center;
+    font-family: "Playfair Display",serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: #075638;
+    border: 3px double #bba45c;
+    background: #f4f5e9;
+}
+
+#screen-discover .institution-logo.mdi {
+    border-radius: 4px;
+    background: #092e67;
+    color: #e6bd4b;
+    border: 0;
+    font-size: 18px;
+}
+
+#screen-discover .institution-card h4 {
+    font-size: 10px;
+    margin: 0 0 4px;
+    line-height: 1.2;
+}
+
+#screen-discover .institution-card p {
+    font-size: 8px;
+    line-height: 1.35;
+    color: #6e796f;
+    min-height: 28px;
+    margin: 0 0 6px;
+}
+
+#screen-discover .institution-type {
+    width: 100%;
+    border: 0;
+    border-radius: 14px;
+    background: #0c8253;
+    color: white;
+    padding: 5px 2px;
+    font-size: 7px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#screen-discover .institution-card:nth-child(2) .institution-type {
+    background: #149b91;
+}
+
+#screen-discover .organization-list {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #ecece5;
+    overflow: hidden;
+}
+
+#screen-discover .organization-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px;
+    border-bottom: 1px solid #eeeee8;
+}
+
+#screen-discover .organization-item:last-child {
+    border-bottom: 0;
+}
+
+#screen-discover .organization-logo {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 900;
+    border-radius: 5px;
+    background: #f0f1e8;
+    color: #08734a;
+}
+
+#screen-discover .organization-logo.mastercard {
+    color: #e04a38;
+    font-size: 20px;
+    background: #fff;
+}
+
+#screen-discover .organization-logo.undp {
+    background: #17649b;
+    color: white;
+    font-size: 9px;
+}
+
+#screen-discover .organization-logo.andela {
+    color: #151515;
+    font-size: 23px;
+    background: white;
+}
+
+#screen-discover .organization-info {
+    flex: 1;
+    min-width: 0;
+}
+
+#screen-discover .organization-info strong {
+    display: block;
+    font-size: 10px;
+    color: #253e2e;
+}
+
+#screen-discover .organization-info small {
+    display: block;
+    color: #7b867d;
+    font-size: 8px;
+    margin-top: 2px;
+}
+
+#screen-discover .follow-button {
+    flex-shrink: 0;
+    min-width: 66px;
+    border: 0;
+    border-radius: 20px;
+    padding: 7px 12px;
+    background: #087c50;
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+#screen-discover .follow-button.following {
+    background: #e8f1e8;
+    color: #08734a;
+    border: 1px solid #bcd6c3;
+}
+
+#screen-discover .people-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 6px;
+}
+
+#screen-discover .person-card {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 5px;
+    border-radius: 11px;
+    background: white;
+    border: 1px solid #e9e9e1;
+    min-width: 0;
+}
+
+#screen-discover .person-photo-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+#screen-discover .person-photo {
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+#screen-discover .person-add {
+    position: absolute;
+    right: -3px;
+    bottom: -2px;
+    width: 16px;
+    height: 16px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: #078c58;
+    color: white;
+}
+
+#screen-discover .person-add i {
+    width: 10px;
+    height: 10px;
+}
+
+#screen-discover .person-info {
+    min-width: 0;
+}
+
+#screen-discover .person-info strong {
+    display: block;
+    font-size: 8px;
+    line-height: 1.2;
+}
+
+#screen-discover .person-info small {
+    display: block;
+    font-size: 7px;
+    line-height: 1.3;
+    color: #768278;
+    margin-top: 3px;
+}
+
+#screen-discover .scholarship-banner {
+    min-height: 122px;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    padding: 12px;
+    color: white;
+    background: linear-gradient(90deg,#075436,#087448 53%,#06452d);
+}
+
+#screen-discover .scholarship-banner::after {
+    content: "";
+    position: absolute;
+    width: 125px;
+    height: 125px;
+    right: -12px;
+    top: 0;
+    border-radius: 50%;
+    background: url("https://images.pexels.com/photos/8197526/pexels-photo-8197526.jpeg") center/cover;
+    border: 3px solid #d7b65d;
+}
+
+#screen-discover .scholarship-banner h3 {
+    position: relative;
+    z-index: 1;
+    font-size: 16px;
+    margin: 0 0 4px;
+}
+
+#screen-discover .scholarship-banner p {
+    position: relative;
+    z-index: 1;
+    font-size: 8px;
+    max-width: 195px;
+    margin: 0 0 6px;
+    line-height: 1.4;
+}
+
+#screen-discover .closing-label {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    font-size: 8px;
+    border: 1px solid #c9b76c;
+    border-radius: 12px;
+    padding: 4px 7px;
+}
+
+#screen-discover .apply-button {
+    position: relative;
+    z-index: 2;
+    display: block;
+    border: 0;
+    border-radius: 20px;
+    background: #e5bf55;
+    color: #173b2b;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 7px 13px;
+    margin-top: 7px;
+}
+
+#screen-discover .country-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 7px;
+}
+
+#screen-discover .africa-map {
+    min-height: 120px;
+    background: #e8f0df;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    padding: 8px;
+    overflow: hidden;
+}
+
+#screen-discover .africa-map svg {
+    width: 100%;
+    max-height: 105px;
+}
+
+#screen-discover .country-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+}
+
+#screen-discover .country-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 4px;
+    border-radius: 8px;
+    background: white;
+    border: 1px solid #eeeee7;
+    min-width: 0;
+}
+
+#screen-discover .country-flag {
+    font-size: 17px;
+}
+
+#screen-discover .country-item strong {
+    display: block;
+    font-size: 8px;
+}
+
+#screen-discover .country-item small {
+    display: block;
+    color: #758178;
+    font-size: 7px;
+    margin-top: 2px;
+}
+
+#screen-discover .discover-empty {
+    display: none;
+    padding: 18px;
+    text-align: center;
+    font-size: 11px;
+    color: #718477;
+    background: white;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+@media(max-width:380px) {
+    #screen-discover .discover-heading h1 {
+        font-size: 32px;
+    }
+
+    #screen-discover .institution-grid {
+        gap: 4px;
+    }
+
+    #screen-discover .institution-card {
+        padding: 6px 3px;
+    }
+
+    #screen-discover .institution-card h4 {
+        font-size: 9px;
+    }
+
+    #screen-discover .people-grid {
+        gap: 3px;
+    }
+
+    #screen-discover .person-photo {
+        width: 32px;
+        height: 32px;
+    }
+}
+</style>
+
+<section class="hidden" id="screen-discover">
+
+<div class="discover-content">
+
+    <header class="discover-header">
+        <div class="discover-brand">
+            <span class="discover-brand-mark">❧</span>
+            <div>
+                Kijara.
+                <small>Connect • Learn • Grow</small>
+            </div>
         </div>
-        <h3 style="font-size:12px">People you may know</h3>
-        <div class="card"><div class="item"><img class="avatar" src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg" alt="Person"><div class="item-main"><strong>Aisha Bah</strong><small>Student · University of The Gambia</small></div><button class="secondary">Follow</button></div><div class="item"><img class="avatar" src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg" alt="Person"><div class="item-main"><strong>Kwame Mensah</strong><small>Lecturer · Ghana</small></div><button class="secondary">Follow</button></div></div>
-      </div>
+
+        <div class="discover-header-actions">
+            <button class="discover-icon-button"
+                    type="button"
+                    aria-label="Notifications"
+                    data-go="notifications">
+                <i data-lucide="bell"></i>
+                <span class="notification-dot"></span>
+            </button>
+
+            <button class="discover-icon-button"
+                    type="button"
+                    aria-label="My profile"
+                    data-go="profile">
+                <img class="discover-avatar"
+                     src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg"
+                     alt="Profile photo">
+            </button>
+        </div>
+    </header>
+
+    <div class="discover-heading">
+        <h1>Discover</h1>
+        <span class="search-script">& Search</span>
+        <p>Find people, institutions & opportunities across Africa.</p>
+    </div>
+
+    <div class="discover-search-row">
+        <div class="discover-search-box">
+            <i data-lucide="search"></i>
+            <input type="search"
+                   id="kijaraDiscoverSearch"
+                   placeholder="Search people, institutions, organizations..."
+                   autocomplete="off">
+        </div>
+
+        <button class="discover-filter"
+                id="discoverFilterButton"
+                type="button"
+                aria-label="Search filters">
+            <i data-lucide="sliders-horizontal"></i>
+        </button>
+    </div>
+
+    <div class="discover-categories" id="discoverCategories">
+        <button class="discover-category active" data-category="all">
+            <i data-lucide="users"></i> All
+        </button>
+        <button class="discover-category" data-category="people">
+            <i data-lucide="user-round"></i> People
+        </button>
+        <button class="discover-category" data-category="institutions">
+            <i data-lucide="building-2"></i> Institutions
+        </button>
+        <button class="discover-category" data-category="organizations">
+            <i data-lucide="globe"></i> Organizations
+        </button>
+        <button class="discover-category" data-category="opportunities">
+            <i data-lucide="briefcase-business"></i> Opportunities
+        </button>
+        <button class="discover-category" data-category="groups">
+            <i data-lucide="users-round"></i> Groups
+        </button>
+    </div>
+
+    <section class="discover-section" data-discover-type="trending">
+        <div class="discover-section-heading">
+            <h3>🔥 Trending searches in Africa</h3>
+            <button class="discover-see-all" type="button">See all</button>
+        </div>
+
+        <div class="trending-grid">
+            <button class="trend-chip" data-search="Scholarships 2027">
+                <i data-lucide="trending-up"></i> Scholarships 2027
+            </button>
+            <button class="trend-chip" data-search="Youth in Tech">
+                <i data-lucide="briefcase-business"></i> Youth in Tech
+            </button>
+            <button class="trend-chip" data-search="Gambia Universities">
+                <i data-lucide="clock"></i> Gambia Universities
+            </button>
+            <button class="trend-chip" data-search="UNDP Internships">
+                <i data-lucide="flame"></i> UNDP Internships
+            </button>
+            <button class="trend-chip" data-search="Study in Ghana">
+                <i data-lucide="graduation-cap"></i> Study in Ghana
+            </button>
+            <button class="trend-chip" data-search="African Startups">
+                <i data-lucide="building-2"></i> African Startups
+            </button>
+        </div>
     </section>
+
+    <section class="discover-section" data-discover-type="institutions">
+        <div class="discover-section-heading">
+            <h3>📍 Institutions near you in Gambia</h3>
+            <button class="discover-see-all" type="button">See all</button>
+        </div>
+
+        <div class="institution-grid">
+            <article class="institution-card" data-searchable="UTG University of The Gambia">
+                <div class="institution-logo">UTG</div>
+                <h4>UTG</h4>
+                <p>University of<br>The Gambia</p>
+                <button class="institution-type" type="button" data-go="institution">🎓 University</button>
+            </article>
+
+            <article class="institution-card" data-searchable="Gambia College Public College Banjul">
+                <div class="institution-logo">GC</div>
+                <h4>Gambia College</h4>
+                <p>Public College • Banjul</p>
+                <button class="institution-type" type="button" data-go="institution">◉ College</button>
+            </article>
+
+            <article class="institution-card" data-searchable="MDI Management Development Institute">
+                <div class="institution-logo mdi">MDI</div>
+                <h4>MDI</h4>
+                <p>Management Development Institute</p>
+                <button class="institution-type" type="button" data-go="institution">🎓 Institute</button>
+            </article>
+
+            <article class="institution-card" data-searchable="GTTI Gambia Technical Training Institute">
+                <div class="institution-logo">GTTI</div>
+                <h4>GTTI</h4>
+                <p>Gambia Technical Training Institute</p>
+                <button class="institution-type" type="button" data-go="institution">🎓 Technical</button>
+            </article>
+        </div>
+    </section>
+
+    <section class="discover-section" data-discover-type="organizations">
+        <div class="discover-section-heading">
+            <h3>Organizations to follow</h3>
+            <button class="discover-see-all" type="button">See all</button>
+        </div>
+
+        <div class="organization-list">
+            <div class="organization-item" data-searchable="Mastercard Foundation Nonprofit Education">
+                <div class="organization-logo mastercard">●●</div>
+                <div class="organization-info">
+                    <strong>Mastercard Foundation</strong>
+                    <small>Nonprofit • Education</small>
+                </div>
+                <button class="follow-button" type="button">Follow</button>
+            </div>
+
+            <div class="organization-item" data-searchable="UNDP United Nations Development Programme">
+                <div class="organization-logo undp">UNDP</div>
+                <div class="organization-info">
+                    <strong>UNDP</strong>
+                    <small>United Nations Development Programme</small>
+                </div>
+                <button class="follow-button" type="button">Follow</button>
+            </div>
+
+            <div class="organization-item" data-searchable="Andela Technology Talent">
+                <div class="organization-logo andela">A</div>
+                <div class="organization-info">
+                    <strong>Andela</strong>
+                    <small>Technology • Talent</small>
+                </div>
+                <button class="follow-button" type="button">Follow</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="discover-section" data-discover-type="people">
+        <div class="discover-section-heading">
+            <h3>People you may know</h3>
+            <button class="discover-see-all" type="button">See all</button>
+        </div>
+
+        <div class="people-grid">
+            <article class="person-card" data-searchable="Aisha Bah Student UTG Gambia">
+                <div class="person-photo-wrap">
+                    <img class="person-photo"
+                         src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg"
+                         alt="Aisha Bah">
+                    <button class="person-add" type="button" aria-label="Connect with Aisha">
+                        <i data-lucide="plus"></i>
+                    </button>
+                </div>
+                <div class="person-info">
+                    <strong>Aisha Bah</strong>
+                    <small>Student • UTG, Gambia</small>
+                </div>
+            </article>
+
+            <article class="person-card" data-searchable="Kwame Mensah Student Ghana">
+                <div class="person-photo-wrap">
+                    <img class="person-photo"
+                         src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg"
+                         alt="Kwame Mensah">
+                    <button class="person-add" type="button" aria-label="Connect with Kwame">
+                        <i data-lucide="plus"></i>
+                    </button>
+                </div>
+                <div class="person-info">
+                    <strong>Kwame Mensah</strong>
+                    <small>Student • Ghana</small>
+                </div>
+            </article>
+
+            <article class="person-card" data-searchable="Zainab Diallo Student Senegal">
+                <div class="person-photo-wrap">
+                    <img class="person-photo"
+                         src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg"
+                         alt="Zainab Diallo">
+                    <button class="person-add" type="button" aria-label="Connect with Zainab">
+                        <i data-lucide="plus"></i>
+                    </button>
+                </div>
+                <div class="person-info">
+                    <strong>Zainab Diallo</strong>
+                    <small>Student • Senegal</small>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="discover-section" data-discover-type="opportunities">
+        <div class="discover-section-heading">
+            <h3>Opportunities closing soon</h3>
+            <button class="discover-see-all" type="button" data-go="opportunities">◷ View all</button>
+        </div>
+
+        <div class="scholarship-banner">
+            <h3>Scholarships</h3>
+            <p>Mastercard Foundation Scholars Program 2027</p>
+            <span class="closing-label">◷ Check official deadline</span>
+            <button class="apply-button" type="button" data-go="opportunities">Apply now&nbsp; ›</button>
+        </div>
+    </section>
+
+    <section class="discover-section" data-discover-type="countries">
+        <div class="discover-section-heading">
+            <h3>Explore by country</h3>
+            <button class="discover-see-all" type="button">See all</button>
+        </div>
+
+        <div class="country-layout">
+            <div class="africa-map">
+                <svg viewBox="0 0 220 160" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M73 8 L100 13 121 7 145 19 162 33 183 39 193 57 183 72 192 86 176 102 169 119 157 136 144 152 131 145 121 127 105 111 90 96 74 81 62 64 48 47 54 29 Z"
+                          fill="#178052" stroke="#e8f0df" stroke-width="2"/>
+                    <path d="M82 21 L110 34 138 27 M57 48 L91 56 120 51 M72 75 L108 81 151 72 M91 102 L121 109 161 98 M111 125 L137 131"
+                          fill="none" stroke="#e2ead5" stroke-width="1.2"/>
+                    <g fill="#e8bd53" stroke="#fff" stroke-width="1">
+                        <circle cx="72" cy="68" r="4"/>
+                        <circle cx="111" cy="85" r="4"/>
+                        <circle cx="140" cy="106" r="4"/>
+                        <circle cx="125" cy="126" r="4"/>
+                    </g>
+                    <path d="M182 130 Q194 133 187 146" fill="none" stroke="#178052" stroke-width="4"/>
+                </svg>
+            </div>
+
+            <div class="country-list">
+                <div class="country-item">
+                    <span class="country-flag">🇬🇭</span>
+                    <div><strong>Ghana</strong><small>12.4k members</small></div>
+                </div>
+                <div class="country-item">
+                    <span class="country-flag">🇳🇬</span>
+                    <div><strong>Nigeria</strong><small>18.2k members</small></div>
+                </div>
+                <div class="country-item">
+                    <span class="country-flag">🇰🇪</span>
+                    <div><strong>Kenya</strong><small>9.7k members</small></div>
+                </div>
+                <div class="country-item">
+                    <span class="country-flag">🇸🇳</span>
+                    <div><strong>Senegal</strong><small>6.1k members</small></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="discover-empty" id="discoverEmpty">
+        No matching results found.
+    </div>
+
+</div>
+</section>
+
+<script>
+/* =====================================
+   KIJARA DISCOVER INTERACTIONS
+===================================== */
+
+(function () {
+    const screen = document.getElementById("screen-discover");
+
+    if (!screen || screen.dataset.initialized === "true") return;
+
+    screen.dataset.initialized = "true";
+
+    const searchInput = document.getElementById("kijaraDiscoverSearch");
+    const categoryButtons = screen.querySelectorAll(".discover-category");
+    const sections = screen.querySelectorAll("[data-discover-type]");
+    const emptyMessage = document.getElementById("discoverEmpty");
+
+    let activeCategory = "all";
+
+    function filterDiscover() {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleResults = 0;
+
+        sections.forEach(section => {
+            const type = section.dataset.discoverType;
+
+            const categoryMatches =
+                activeCategory === "all" ||
+                type === activeCategory;
+
+            const searchableItems = section.querySelectorAll("[data-searchable]");
+            let sectionMatches = 0;
+
+            searchableItems.forEach(item => {
+                const searchableText = item.dataset.searchable.toLowerCase();
+                const matches = !query || searchableText.includes(query);
+
+                item.style.display = matches ? "" : "none";
+
+                if (matches) sectionMatches++;
+            });
+
+            const hasSearchableItems = searchableItems.length > 0;
+            const searchMatches =
+                !query || !hasSearchableItems || sectionMatches > 0;
+
+            const showSection = categoryMatches && searchMatches;
+
+            section.style.display = showSection ? "" : "none";
+
+            if (showSection) visibleResults++;
+        });
+
+        emptyMessage.style.display =
+            visibleResults === 0 ? "block" : "none";
+    }
+
+    categoryButtons.forEach(button => {
+        button.addEventListener("click", function () {
+            categoryButtons.forEach(item => item.classList.remove("active"));
+            this.classList.add("active");
+            activeCategory = this.dataset.category;
+            filterDiscover();
+        });
+    });
+
+    searchInput.addEventListener("input", filterDiscover);
+
+    screen.querySelectorAll(".trend-chip").forEach(chip => {
+        chip.addEventListener("click", function () {
+            searchInput.value = this.dataset.search;
+
+            categoryButtons.forEach(item => item.classList.remove("active"));
+            categoryButtons[0].classList.add("active");
+
+            activeCategory = "all";
+            filterDiscover();
+            searchInput.focus();
+        });
+    });
+
+    screen.querySelectorAll(".follow-button").forEach(button => {
+        button.addEventListener("click", function () {
+            const following = this.classList.toggle("following");
+            this.textContent = following ? "Following" : "Follow";
+        });
+    });
+
+    screen.querySelectorAll(".person-add").forEach(button => {
+        button.addEventListener("click", function () {
+            const connected = this.dataset.connected === "true";
+            this.dataset.connected = connected ? "false" : "true";
+
+            this.innerHTML = connected
+                ? '<i data-lucide="plus"></i>'
+                : '<i data-lucide="check"></i>';
+
+            this.setAttribute(
+                "aria-label",
+                connected ? "Connect with person" : "Connection requested"
+            );
+
+            if (window.lucide) lucide.createIcons();
+        });
+    });
+
+    document.getElementById("discoverFilterButton")
+        .addEventListener("click", function () {
+            const existing = document.getElementById("discoverFilterPanel");
+
+            if (existing) {
+                existing.remove();
+                return;
+            }
+
+            const panel = document.createElement("div");
+            panel.id = "discoverFilterPanel";
+
+            panel.style.cssText = `
+                background:#ffffff;
+                border:1px solid #dce7d9;
+                border-radius:12px;
+                padding:13px;
+                margin-bottom:12px;
+                font-size:11px;
+                box-shadow:0 4px 14px #173b2b12;
+            `;
+
+            panel.innerHTML = `
+                <strong>Discover filters</strong>
+                <p style="color:#718477;margin:7px 0">
+                    Search across KIJARA's communities.
+                </p>
+                <label style="display:block;margin:8px 0">
+                    Country
+                    <select id="discoverCountryFilter"
+                        style="display:block;width:100%;padding:8px;
+                        margin-top:5px;border:1px solid #dce7d9;
+                        border-radius:8px;background:white">
+                        <option value="">All countries</option>
+                        <option>Gambia</option>
+                        <option>Ghana</option>
+                        <option>Nigeria</option>
+                        <option>Kenya</option>
+                        <option>Senegal</option>
+                    </select>
+                </label>
+                <button type="button" id="clearDiscoverFilters"
+                    style="border:0;background:#08734a;color:white;
+                    border-radius:18px;padding:8px 14px;
+                    font-size:10px;font-weight:700">
+                    Clear filters
+                </button>
+            `;
+
+            screen.querySelector(".discover-search-row").after(panel);
+
+            panel.querySelector("#clearDiscoverFilters")
+                .addEventListener("click", function () {
+                    searchInput.value = "";
+
+                    categoryButtons.forEach(item =>
+                        item.classList.remove("active")
+                    );
+
+                    categoryButtons[0].classList.add("active");
+                    activeCategory = "all";
+
+                    filterDiscover();
+                    panel.remove();
+                });
+        });
+
+    if (window.lucide) lucide.createIcons();
+})();
+</script>
 
     <section class="hidden" id="screen-opportunities">
       <div class="content"><div class="eyebrow">GROW YOUR FUTURE</div><h1 class="page-title">Opportunities</h1>
