@@ -1516,6 +1516,269 @@ button{cursor:pointer}
     background:#fbe6ec;
     color:#a43c59;
 }
+
+/* EMPLOYER AND GOVERNMENT PROFILE DESIGN */
+.role-cover {
+    height:260px;
+    position:relative;
+    background-size:cover;
+    background-position:center;
+}
+.role-cover.employer-cover {
+    background-image:
+      linear-gradient(0deg,#063d2dcc,transparent 75%),
+      url("https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg");
+}
+.role-cover.government-cover {
+    background-image:
+      linear-gradient(0deg,#063d2dcc,transparent 75%),
+      url("https://images.pexels.com/photos/256490/pexels-photo-256490.jpeg");
+}
+.role-cover .cover-back {
+    width:38px;
+    height:38px;
+    top:20px;
+    left:20px;
+}
+.role-cover .role-cover-brand {
+    position:absolute;
+    top:18px;
+    left:50%;
+    transform:translateX(-50%);
+    color:white;
+    font-size:22px;
+    font-weight:800;
+}
+.role-cover .role-cover-camera {
+    position:absolute;
+    right:18px;
+    bottom:18px;
+    background:#ffffffdf;
+    color:var(--forest);
+    border-radius:50%;
+    width:36px;
+    height:36px;
+}
+.role-profile {
+    width:min(calc(100% - 32px),900px);
+    margin:-25px auto 0;
+    position:relative;
+    background:white;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:18px;
+    box-shadow:0 12px 30px #123c2810;
+}
+.role-profile .role-logo {
+    width:65px;
+    height:65px;
+    border-radius:15px;
+    background:#f0f5ed;
+    border:2px solid white;
+    box-shadow:0 3px 12px #0002;
+    display:grid;
+    place-items:center;
+    color:var(--forest);
+    font-size:28px;
+    font-weight:900;
+    margin-top:-48px;
+    margin-bottom:12px;
+}
+.role-profile .role-name {
+    font-size:25px;
+    line-height:1.2;
+    margin:0 0 7px;
+    color:var(--forest);
+}
+.role-profile .role-description {
+    color:#526b5d;
+    font-size:13px;
+    line-height:1.6;
+    margin:10px 0;
+}
+.role-meta {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    color:var(--muted);
+    font-size:12px;
+    margin:13px 0;
+}
+.role-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-top:17px;
+}
+.role-actions .btn {
+    min-width:105px;
+    border-radius:25px;
+    padding:11px 18px;
+}
+.role-section {
+    width:min(calc(100% - 32px),900px);
+    margin:20px auto;
+}
+.role-section-title {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:22px 0 12px;
+}
+.role-section-title h2 {
+    font-size:18px;
+    margin:0;
+    color:var(--forest);
+}
+.role-section-title button {
+    background:none;
+    color:var(--green);
+    font-size:12px;
+    font-weight:800;
+}
+.role-job {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:14px;
+    margin-bottom:10px;
+    border:1px solid var(--line);
+    border-radius:13px;
+    background:white;
+}
+.role-job-icon {
+    width:42px;
+    height:42px;
+    flex:none;
+    display:grid;
+    place-items:center;
+    border-radius:11px;
+    background:#edf4e9;
+    color:var(--green);
+    font-weight:900;
+}
+.role-job h3 {
+    font-size:14px;
+    margin:0 0 4px;
+}
+.role-job p {
+    font-size:11px;
+    color:var(--muted);
+    margin:0;
+}
+.role-job .btn {
+    margin-left:auto;
+    flex:none;
+}
+.role-people {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:10px;
+}
+.role-person {
+    text-align:center;
+    min-width:0;
+}
+.role-person img {
+    width:62px;
+    height:62px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid white;
+    box-shadow:0 2px 8px #0002;
+}
+.role-person strong {
+    display:block;
+    font-size:11px;
+    margin-top:5px;
+}
+.role-person small {
+    display:block;
+    font-size:9px;
+    color:var(--muted);
+}
+.role-info-banner {
+    padding:16px;
+    border-radius:13px;
+    background:#edf5eb;
+    border:1px solid #d5e5d1;
+    color:#28563b;
+    font-size:12px;
+    line-height:1.6;
+    margin-top:18px;
+}
+.gov-notice {
+    padding:17px;
+    border-radius:13px;
+    border:1px solid #e4d49b;
+    background:#fff8df;
+    margin-bottom:14px;
+}
+.gov-notice .gov-label {
+    color:#927324;
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:.7px;
+}
+.gov-notice h3 {
+    font-size:17px;
+    margin:9px 0 5px;
+}
+.gov-notice p {
+    color:#5f5b48;
+    font-size:12px;
+    line-height:1.6;
+}
+.gov-announcement {
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:14px;
+    border-radius:12px;
+    background:white;
+    border:1px solid var(--line);
+    margin-bottom:10px;
+}
+.gov-announcement .gov-icon {
+    width:40px;
+    height:40px;
+    flex:none;
+    display:grid;
+    place-items:center;
+    border-radius:10px;
+    background:#e8f1ed;
+    color:var(--green);
+    font-size:19px;
+}
+.gov-announcement h3 {
+    font-size:13px;
+    margin:0 0 4px;
+}
+.gov-announcement p {
+    color:var(--muted);
+    font-size:11px;
+    margin:0;
+    line-height:1.5;
+}
+.gov-trust {
+    background:linear-gradient(110deg,#075638,#0d754b);
+    color:white;
+    border-radius:13px;
+    padding:17px;
+    font-size:12px;
+    font-weight:700;
+    margin-top:18px;
+}
+@media(max-width:520px) {
+    .role-cover {height:240px}
+    .role-profile .role-name {font-size:21px}
+    .role-people {grid-template-columns:repeat(4,minmax(0,1fr))}
+    .role-person img {width:52px;height:52px}
+    .role-job {gap:8px;padding:10px}
+    .role-job h3 {font-size:12px}
+    .role-job .btn {padding:8px 10px;font-size:10px}
+}
+
 </style>
 
 <div class="utg-cover">
