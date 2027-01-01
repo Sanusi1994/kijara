@@ -638,12 +638,45 @@ function tracker(){
    <p>Everything joined in one place.</p>
 
    <h3>HOME</h3>
-   <div class="menu-grid">
-    ${own("home","🏠 Home Feed","fresh")}
-    ${own("notifications","🔔 Notifications","fresh")}
-    ${own("tracker","📋 Application Tracker","fresh")}
-    ${own("locationSetup","🎓 Where do you study?","fresh")}
-   </div>
+<div class="menu-grid">
+ ${own("home","🏠 Home Feed","Posts from your community")}
+ ${own("notifications","🔔 Notifications","Likes, replies and updates")}
+ ${own("tracker","📋 Application Tracker","Deadlines and progress")}
+ ${own("locationSetup","🎓 Where do you study?","Country and institution")}
+</div>
+
+<h3>INSTITUTION</h3>
+<div class="menu-grid">
+ ${item("fresh2.html","🎓 Institution","University page and news")}
+ ${item("fresh2.html","💬 Messages","Chats and study groups")}
+ ${item("fresh2.html","📅 Events","Campus events and RSVP")}
+ ${item("fresh3.html","🏛️ Department","Department home")}
+ ${item("fresh3.html","👥 Society","Clubs and societies")}
+ ${item("fresh3.html","📚 Course CSC 301","Notes, assignments and forum")}
+</div>
+
+<h3>OPPORTUNITIES</h3>
+<div class="menu-grid">
+ ${item("fresh3.html","🎓 Mastercard Foundation","Scholarships and funding")}
+ ${item("fresh3.html","💼 Employer · Andela","Jobs and internships")}
+ ${item("fresh3.html","🇬🇲 Government","Public programmes")}
+ ${item("fresh2.html","🏢 Organisation","Organisation dashboard")}
+</div>
+
+<h3>SAFETY</h3>
+<div class="menu-grid">
+ ${item("fresh2.html","🚨 Report Scam","Report fraud and scams")}
+ ${item("fresh2.html","🛡️ Privacy & Safety","Privacy controls")}
+ ${item("fresh3.html","✅ Verification","Verify your identity")}
+</div>
+
+<h3>PEOPLE</h3>
+<div class="menu-grid">
+ ${item("index.html","🧑🏾 Learner","Student home")}
+ ${item("index.html","👩🏾‍🏫 Lecturer","Teaching home")}
+ ${item("index.html","🤝 Alumni Mentor","Mentoring home")}
+ ${item("index.html","🏫 Campus Feed","Life on campus")}
+</div>
 
    <h3>INSTITUTION</h3>
    <div class="menu-grid">
