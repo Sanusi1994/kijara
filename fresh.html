@@ -813,7 +813,7 @@ function discover(){
     ['⚽','Campus Football','Sports · 1,980 members']
   ];
   return `${header()}
-<div class="groups" style="max-width:760px;margin:auto">    <h2>Groups</h2>
+<div class="groups" style="max-width:650px;margin:auto">    <h2>Groups</h2>
     <input class="group-search" placeholder="Search groups..." oninput="filterGroups(this.value)">
     <div id="groupList">
       ${groups.map(g=>`
@@ -837,7 +837,7 @@ function filterGroups(q){
   });
 }function profile(){
   return `${header()}
-<div class="profile" style="max-width:760px;margin:auto">    <div class="profile-cover"></div>
+<div class="profile" style="max-width:650px;margin:auto">    <div class="profile-cover"></div>
     <div class="profile-head">
       <div class="profile-avatar">SC</div>
       <h2>Sanusi Camara</h2>
@@ -951,7 +951,7 @@ function institution(){
  <div class="post-actions"><span>♥ 89</span><span>💬 12</span><span>↗ 6</span></div></article>`;
  else content=`<div class="empty-card"><h3>${instTab}</h3><p>This section is coming next.</p></div>`;
  return `${header()}
-<div style="max-width:760px;margin:auto"><div class="inst-cover"><div class="inst-cover-btns"> <button class="round-btn" onclick="setView('home')">←</button>
+<div style="max-width:650px;margin:auto"><div class="inst-cover"><div class="inst-cover-btns"> <button class="round-btn" onclick="setView('home')">←</button>
  <div class="right"><button class="round-btn">↗</button><button class="round-btn">•••</button></div>
  </div></div>
  <div class="inst-head"><span class="inst-logo">🎓</span><div><h1>University of The Gambia <span class="verified-dot">✔</span></h1><small>🎓 <b>UTG</b> · Brikama, The Gambia</small></div></div>
