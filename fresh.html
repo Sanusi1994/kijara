@@ -254,6 +254,36 @@ button{font-family:inherit;cursor:pointer}
 .conv-side small{color:#64707C;font-size:12px;display:block}
 .verified-dot{color:#1D9BF0}
 .unread{display:inline-grid;place-items:center;min-width:23px;height:23px;padding:0 6px;border-radius:99px;background:#078B59;color:#fff;font-size:12px;font-weight:800;margin-top:7px}
+.events-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.events-head h1{font-size:32px;margin:0;color:#102B4A}
+.calendar-add{width:48px;height:48px;border-radius:50%;border:1.5px solid #BFE3CD;background:#fff;color:#078B59;font-size:22px}
+.event-filters{display:flex;gap:9px;margin:0 0 18px;overflow-x:auto;padding-bottom:4px}
+.event-filters button{border:1px solid #DDE2DC;background:#fff;border-radius:99px;padding:9px 17px;font-size:14px;font-weight:600;color:#26364C;white-space:nowrap}
+.event-filters button.active{background:#078B59;border-color:#078B59;color:#fff}
+.event-card{background:#fff;border:1px solid #EAEAE5;border-radius:16px;overflow:hidden;margin-bottom:16px;box-shadow:0 4px 13px #00000008}
+.event-banner{height:104px;display:grid;place-items:center;font-size:40px;color:#fff}
+.event-banner.tech{background:linear-gradient(140deg,#123B7A,#159B65)}
+.event-banner.hack{background:linear-gradient(140deg,#1B1B4B,#7B2CBF)}
+.event-banner.solar{background:linear-gradient(140deg,#E07B39,#F5C542)}
+.event-banner.expo{background:linear-gradient(140deg,#0B5FA5,#38B6A5)}
+.event-banner.conf{background:linear-gradient(140deg,#7A4A21,#D4A62A)}
+.event-body{display:flex;gap:14px;padding:0 15px 15px}
+.date-badge{background:#fff;border-radius:12px;box-shadow:0 4px 14px #00000022;text-align:center;padding:8px 4px;width:58px;height:66px;margin-top:-30px;flex:none;position:relative}
+.date-badge small{display:block;color:#078B59;font-weight:800;font-size:12px;letter-spacing:1px}
+.date-badge strong{font-size:26px;line-height:1.1}
+.event-copy{flex:1;min-width:0;padding-top:10px}
+.event-copy h3{margin:0;font-size:16px;color:#102B4A}
+.event-copy small{display:block;color:#64707C;font-size:12.5px;margin-top:4px}
+.attendance{display:flex;align-items:center;gap:8px;margin-top:9px;color:#4B5A68;font-size:13px}
+.face-stack{display:flex}
+.face-stack span{width:26px;height:26px;border-radius:50%;background:#F2C49B;border:2px solid #fff;display:grid;place-items:center;font-size:12px;margin-left:-7px}
+.face-stack span:first-child{margin-left:0}
+.event-chevron{margin-left:auto;color:#8A949E;border:0;background:none;font-size:20px}
+.event-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:0 15px 15px 87px}
+@media(max-width:420px){.event-actions{padding-left:15px}}
+.rsvp-btn{min-height:42px;border-radius:11px;font-size:14px;font-weight:700;border:1.5px solid #159B65;background:#fff;color:#078B59}
+.rsvp-btn.soft{background:#EAF7EF;border-color:#EAF7EF}
+.rsvp-btn.active{background:#078B59;border-color:#078B59;color:#fff}
 </style>
 </head>
 <body>
@@ -834,8 +864,40 @@ function messages(){
 }
 function setMsgFilter(f){msgFilter=f;render();}
 function filterMessages(q){q=q.toLowerCase();document.querySelectorAll(".conversation").forEach(c=>{c.style.display=c.dataset.search.includes(q)?"flex":"none";});}
-const pages={welcome,locationSetup,verification,auth,home,discover,notifications,tracker,profile,messages,external};
- try{const saved=JSON.parse(localStorage.getItem("kijaraPage")||"null");if(saved&&pages[saved.view]){state.view=saved.view;state.externalFile=saved.externalFile||state.externalFile;state.externalTitle=saved.externalTitle||state.externalTitle;}}catch(e){}
+let eventFilter="All";
+let eventResponses={"utg-tech-day":"Going","knust-expo":"Going"};
+function events(){
+ const filters=["All","My University","Conferences","Hackathons","Sports","Culture"];
+ const eventData=[
+  {id:"utg-tech-day",month:"JUN",day:"14",title:"UTG Tech Innovation Day",location:"Brikama Campus",organisation:"University of The Gambia",attendance:"248 going",category:"My University",banner:"tech",emoji:"💻🎓",buttons:["Going","Interested"]},
+  {id:"pan-african-hackathon",month:"JUL",day:"05",title:"Pan-African Student Hackathon",location:"Virtual",organisation:"Online",attendance:"Teams from 20 countries",category:"Hackathons",banner:"hack",emoji:"🌍💻",buttons:["Interested","RSVP"]},
+  {id:"solar-showcase",month:"JUL",day:"05",title:"Solar Innovation Showcase",location:"Brikama Campus",organisation:"University of The Gambia",attendance:"1.2k going",category:"My University",banner:"solar",emoji:"☀️🔋",buttons:["Interested","Going"]},
+  {id:"knust-expo",month:"JUL",day:"19",title:"KNUST Engineering Expo",location:"Kumasi, Ghana 🇬🇭",organisation:"KNUST",attendance:"186 going",category:"Conferences",banner:"expo",emoji:"⚙️🏗️",buttons:["Going","Interested"]},
+  {id:"west-africa-conference",month:"AUG",day:"08",title:"West Africa Research Conference",location:"Dakar, Senegal 🇸🇳",organisation:"UCAD",attendance:"342 going",category:"Conferences",banner:"conf",emoji:"🏛️📚",buttons:["Interested","Going"]}];
+ const list=eventData.filter(e=>eventFilter==="All"||e.category===eventFilter);
+ return `${header()}
+ <div style="padding:14px 17px 110px">
+  <div class="events-head"><h1>Events</h1><button class="calendar-add">＋</button></div>
+  <div class="event-filters">${filters.map(f=>`<button class="${eventFilter===f?"active":""}" onclick="setEventFilter('${f}')">${f}</button>`).join("")}</div>
+  ${list.length?list.map(e=>`
+  <article class="event-card">
+   <div class="event-banner ${e.banner}">${e.emoji}</div>
+   <div class="event-body">
+    <div class="date-badge"><small>${e.month}</small><strong>${e.day}</strong></div>
+    <div class="event-copy"><h3>${e.title}</h3>
+    <small>📍 ${e.location} · ${e.organisation}</small>
+    <div class="attendance"><span class="face-stack"><span>🧑🏾</span><span>👩🏾</span><span>🧑🏿</span></span>${e.attendance}
+    <button class="event-chevron">›</button></div>
+    </div></div>
+   <div class="event-actions">
+   ${e.buttons.map((label,i)=>`<button class="rsvp-btn ${i===1?"soft":""} ${eventResponses[e.id]===label?"active":""}" onclick="rsvpEvent('${e.id}','${label}')">${eventResponses[e.id]===label?"✓ ":""}${label}</button>`).join("")}
+   </div></article>`).join(""):`<p style="text-align:center;color:#64707C">No events here yet. Try another filter.</p>`}
+ </div>
+ ${bottomNav("discover")}`;
+}
+function setEventFilter(f){eventFilter=f;render();}
+function rsvpEvent(id,label){eventResponses[id]=eventResponses[id]===label?null:label;render();}
+const pages={welcome,locationSetup,verification,auth,home,discover,notifications,tracker,profile,messages,events,external}; try{const saved=JSON.parse(localStorage.getItem("kijaraPage")||"null");if(saved&&pages[saved.view]){state.view=saved.view;state.externalFile=saved.externalFile||state.externalFile;state.externalTitle=saved.externalTitle||state.externalTitle;}}catch(e){}
  history.replaceState({view:state.view,externalFile:state.externalFile,externalTitle:state.externalTitle},"");
 function render(){
  const page=pages[state.view]||welcome;
@@ -851,7 +913,7 @@ document.addEventListener("click",e=>{
    if(action==="open-menu"){state.menuOpen=true;render();return;}
   if(action==="close-menu"){state.menuOpen=false;render();return;}
   if(action==="go-view"){state.menuOpen=false;setView(id);return;}
-    if(action==="go-external"){state.menuOpen=false;if(id.includes("Messages")){setView("messages");return;}const routes={"🎓 Institution":"fresh2.html#institution","💬 Messages":"fresh2.html#messages","📅 Events":"fresh2.html#events","🏛️ Department":"fresh3.html#department","👥 Society":"fresh3.html#society","📚 Course CSC 301":"fresh3.html#course","🎓 Mastercard Foundation":"fresh3.html#foundation","💼 Employer · Andela":"fresh3.html#employer","🇬🇲 Government":"fresh3.html#government","🏢 Organisation":"fresh2.html#orgDashboard","🚨 Report Scam":"fresh2.html#reportPage","🛡️ Privacy & Safety":"fresh2.html#privacy","✅ Verification":"fresh3.html#verification","🧑🏾 Learner":"index.html#learner","👩🏾‍🏫 Lecturer":"index.html#lecturer","🤝 Alumni Mentor":"index.html#mentor","🏫 Campus Feed":"index.html#campus","🔎 Discover":"index.html#discover","📊 Dashboard":"index.html#dashboard"};state.externalFile=routes[id]||actionButton.dataset.file;state.externalTitle=id;setView("external");return;}
+    if(action==="go-external"){state.menuOpen=false;if(id.includes("Messages")){setView("messages");return;}if(id.includes("Events")){setView("events");return;}const routes={"🎓 Institution":"fresh2.html#institution","💬 Messages":"fresh2.html#messages","📅 Events":"fresh2.html#events","🏛️ Department":"fresh3.html#department","👥 Society":"fresh3.html#society","📚 Course CSC 301":"fresh3.html#course","🎓 Mastercard Foundation":"fresh3.html#foundation","💼 Employer · Andela":"fresh3.html#employer","🇬🇲 Government":"fresh3.html#government","🏢 Organisation":"fresh2.html#orgDashboard","🚨 Report Scam":"fresh2.html#reportPage","🛡️ Privacy & Safety":"fresh2.html#privacy","✅ Verification":"fresh3.html#verification","🧑🏾 Learner":"index.html#learner","👩🏾‍🏫 Lecturer":"index.html#lecturer","🤝 Alumni Mentor":"index.html#mentor","🏫 Campus Feed":"index.html#campus","🔎 Discover":"index.html#discover","📊 Dashboard":"index.html#dashboard"};state.externalFile=routes[id]||actionButton.dataset.file;state.externalTitle=id;setView("external");return;}
  if(action==="join-university"){state.joinUniversity=id;render();return;}
  if(action==="join-role"){state.joinRole=id;render();return;}
  if(action==="join-continue"){setView("verification");return;}
