@@ -885,7 +885,7 @@ function messages(){
  const filters=["All","Students","Lecturers","Alumni","Groups"];
  const list=conversations.filter(c=>msgFilter==="All"||c.type===msgFilter);
  return `${header()}
- <div style="padding:14px 17px 110px">
+ <div style="max-width:650px;margin:auto;padding:92px 17px 110px">
   <div class="msg-head"><h1>Messages</h1><button class="compose-btn">✎</button></div>
   <label class="msg-search">🔍<input type="search" placeholder="Search messages, people, groups..." oninput="filterMessages(this.value)"></label>
   <div class="msg-filters">${filters.map(f=>`<button class="${msgFilter===f?"active":""}" onclick="setMsgFilter('${f}')">${f}</button>`).join("")}</div>
@@ -912,7 +912,7 @@ function events(){
   {id:"west-africa-conference",month:"AUG",day:"08",title:"West Africa Research Conference",location:"Dakar, Senegal 🇸🇳",organisation:"UCAD",attendance:"342 going",category:"Conferences",banner:"conf",emoji:"🏛️📚",buttons:["Interested","Going"]}];
  const list=eventData.filter(e=>eventFilter==="All"||e.category===eventFilter);
  return `${header()}
- <div style="padding:14px 17px 110px">
+ <div style="max-width:650px;margin:auto;padding:92px 17px 110px">
   <div class="events-head"><h1>Events</h1><button class="calendar-add">＋</button></div>
   <div class="event-filters">${filters.map(f=>`<button class="${eventFilter===f?"active":""}" onclick="setEventFilter('${f}')">${f}</button>`).join("")}</div>
   ${list.length?list.map(e=>`
