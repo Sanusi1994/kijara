@@ -284,6 +284,42 @@ button{font-family:inherit;cursor:pointer}
 .rsvp-btn{min-height:42px;border-radius:11px;font-size:14px;font-weight:700;border:1.5px solid #159B65;background:#fff;color:#078B59}
 .rsvp-btn.soft{background:#EAF7EF;border-color:#EAF7EF}
 .rsvp-btn.active{background:#078B59;border-color:#078B59;color:#fff}
+.inst-cover{height:190px;border-radius:0 0 22px 22px;background:linear-gradient(160deg,#7EC8E3,#2E9E6B 55%,#075638);position:relative;overflow:hidden}
+.inst-cover::after{content:"UNIVERSITY OF THE GAMBIA";position:absolute;right:14px;top:34px;color:#fff;font-weight:900;font-size:15px;text-align:right;text-shadow:0 2px 8px #00000060}
+.inst-cover-btns{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;z-index:2}
+.inst-cover-btns .right{display:flex;gap:9px}
+.round-btn{width:42px;height:42px;border-radius:50%;border:0;background:#fffffff2;color:#26364C;font-size:18px}
+.inst-head{display:flex;gap:14px;align-items:flex-end;margin-top:-46px;padding:0 17px;position:relative;z-index:2}
+.inst-logo{width:92px;height:92px;border-radius:50%;background:#075638;border:4px solid #fff;display:grid;place-items:center;font-size:34px;flex:none}
+.inst-head h1{font-size:21px;margin:0;line-height:1.25;color:#102B4A}
+.inst-head small{color:#64707C;font-size:13px}.inst-head b{color:#078B59}
+.inst-stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:20px 17px 16px;color:#102B4A}
+.inst-stats strong{display:block;font-size:20px}.inst-stats small{color:#64707C;font-size:12px}
+.inst-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:0 17px}
+.join-btn,.follow-btn{min-height:52px;border-radius:99px;font-size:15px;font-weight:800}
+.join-btn{border:0;background:#078B59;color:#fff}
+.follow-btn{border:2px solid #159B65;background:#fff;color:#078B59}
+.inst-tabs{display:flex;gap:22px;padding:18px 17px 0;border-bottom:1px solid #EAEAE5;overflow-x:auto}
+.inst-tabs button{border:0;background:none;padding:0 0 12px;font-size:15px;font-weight:600;color:#64707C;white-space:nowrap;border-bottom:3px solid transparent}
+.inst-tabs button.active{color:#078B59;border-bottom-color:#078B59}
+.inst-body{padding:16px 17px 110px}
+.post-card{background:#fff;border:1px solid #EAEAE5;border-radius:16px;padding:15px;margin-bottom:14px;color:#102B4A}
+.pinned{color:#078B59;font-size:12px;font-weight:700;margin-bottom:11px}
+.post-author{display:flex;align-items:center;gap:11px}
+.post-author .avatar{width:44px;height:44px;font-size:15px}
+.post-author strong{display:block;font-size:14px}.post-author small{color:#64707C;font-size:12px}
+.post-menu{margin-left:auto;border:0;background:none;color:#64707C;font-size:18px}
+.post-card h3{font-size:16px;margin:13px 0 7px}
+.post-card p{font-size:14px;line-height:1.55;color:#33475B;margin:0}
+.post-image{height:150px;border-radius:13px;margin-top:13px;display:grid;place-items:center;font-size:38px;background:linear-gradient(150deg,#7EC8E3,#2E9E6B 60%,#075638)}
+.post-image.fair{background:linear-gradient(150deg,#F5C542,#E07B39 60%,#8E4A1F)}
+.post-actions{display:flex;gap:22px;margin-top:13px;color:#4B5A68;font-size:13px;font-weight:600}
+.faculty-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+.faculty-chip{border:0;border-radius:99px;padding:9px 14px;font-size:13px;font-weight:700}
+.chip-blue{background:#E3EFFC;color:#1D6FB8}.chip-purple{background:#EFE7FB;color:#6D3FC0}
+.chip-gold{background:#FBF0D3;color:#9A6B00}.chip-green{background:#EAF7EF;color:#078B59}.chip-pink{background:#FCE7F0;color:#C2185B}
+.empty-card{text-align:center;background:#fff;border:1px solid #EAEAE5;border-radius:16px;padding:28px 18px}
+.empty-card h3{margin:0 0 7px}.empty-card p{color:#64707C;font-size:13px}
 </style>
 </head>
 <body>
@@ -897,7 +933,41 @@ function events(){
 }
 function setEventFilter(f){eventFilter=f;render();}
 function rsvpEvent(id,label){eventResponses[id]=eventResponses[id]===label?null:label;render();}
-const pages={welcome,locationSetup,verification,auth,home,discover,notifications,tracker,profile,messages,events,external}; try{const saved=JSON.parse(localStorage.getItem("kijaraPage")||"null");if(saved&&pages[saved.view]){state.view=saved.view;state.externalFile=saved.externalFile||state.externalFile;state.externalTitle=saved.externalTitle||state.externalTitle;}}catch(e){}
+let instTab="Feed",instJoined=false,instFollowing=false;
+function institution(){
+ const tabs=["Feed","Faculties","Groups","Events","About"];
+ const faculties=[["🧪 Science","blue"],["💼 Business","purple"],["⚖️ Law","gold"],["📚 Education","green"],["🏥 Medicine","pink"]];
+ let content="";
+ if(instTab==="Feed")content=`
+ <article class="post-card"><div class="pinned">📌 Pinned</div>
+ <div class="post-author"><span class="avatar">🎓</span><div><strong>University of The Gambia <span class="verified-dot">✔</span></strong><small>2h · Official Announcement</small></div><button class="post-menu">•••</button></div>
+ <h3>Second semester registration closes Friday</h3>
+ <p>All continuing students are reminded to complete course registration and fee payment by Friday, 5PM at the Registry, Brikama Campus.</p>
+ <div class="post-image">🏫🌴</div>
+ <div class="post-actions"><span>♥ 342</span><span>💬 58</span><span>↗ 41</span></div></article>
+ <article class="post-card"><strong>Faculties:</strong><div class="faculty-chips">
+ ${faculties.map(f=>`<button class="faculty-chip chip-${f[1]}">${f[0]}</button>`).join("")}</div></article>
+ <article class="post-card">
+ <div class="post-author"><span class="avatar">AS</span><div><strong>Amadou Sarr</strong><small>3h · Computer Science · Year 3</small></div><button class="post-menu">•••</button></div>
+ <p style="margin-top:13px">Great turnout at the UTG Science Fair today!<br>Proud of our team from Faculty of Science. 🇬🇲🇬🇲</p>
+ <div class="post-image fair">🔬👩🏾‍🔬👨🏾‍🔬</div>
+ <div class="post-actions"><span>♥ 89</span><span>💬 12</span><span>↗ 6</span></div></article>`;
+ else content=`<div class="empty-card"><h3>${instTab}</h3><p>This section is coming next.</p></div>`;
+ return `${header()}
+ <div class="inst-cover"><div class="inst-cover-btns">
+ <button class="round-btn" onclick="setView('home')">←</button>
+ <div class="right"><button class="round-btn">↗</button><button class="round-btn">•••</button></div>
+ </div></div>
+ <div class="inst-head"><span class="inst-logo">🎓</span><div><h1>University of The Gambia <span class="verified-dot">✔</span></h1><small>🎓 <b>UTG</b> · Brikama, The Gambia</small></div></div>
+ <div class="inst-stats"><div><strong>12.4k</strong><small>Students</small></div><div><strong>3.1k</strong><small>Alumni</small></div><div><strong>420</strong><small>Lecturers</small></div></div>
+ <div class="inst-actions">
+ <button class="join-btn" onclick="instJoined=!instJoined;render()">${instJoined?"✓ Joined":"＋ Join"}</button>
+ <button class="follow-btn" onclick="instFollowing=!instFollowing;render()">${instFollowing?"✓ Following":"＋ Follow"}</button></div>
+ <div class="inst-tabs">${tabs.map(t=>`<button class="${instTab===t?"active":""}" onclick="instTab='${t}';render()">${t}</button>`).join("")}</div>
+ <div class="inst-body">${content}</div>
+ ${bottomNav("discover")}`;
+}
+ const pages={welcome,locationSetup,verification,auth,home,discover,notifications,tracker,profile,messages,events,institution,external}; try{const saved=JSON.parse(localStorage.getItem("kijaraPage")||"null");if(saved&&pages[saved.view]){state.view=saved.view;state.externalFile=saved.externalFile||state.externalFile;state.externalTitle=saved.externalTitle||state.externalTitle;}}catch(e){}
  history.replaceState({view:state.view,externalFile:state.externalFile,externalTitle:state.externalTitle},"");
 function render(){
  const page=pages[state.view]||welcome;
@@ -913,8 +983,7 @@ document.addEventListener("click",e=>{
    if(action==="open-menu"){state.menuOpen=true;render();return;}
   if(action==="close-menu"){state.menuOpen=false;render();return;}
   if(action==="go-view"){state.menuOpen=false;setView(id);return;}
-    if(action==="go-external"){state.menuOpen=false;if(id.includes("Messages")){setView("messages");return;}if(id.includes("Events")){setView("events");return;}const routes={"🎓 Institution":"fresh2.html#institution","💬 Messages":"fresh2.html#messages","📅 Events":"fresh2.html#events","🏛️ Department":"fresh3.html#department","👥 Society":"fresh3.html#society","📚 Course CSC 301":"fresh3.html#course","🎓 Mastercard Foundation":"fresh3.html#foundation","💼 Employer · Andela":"fresh3.html#employer","🇬🇲 Government":"fresh3.html#government","🏢 Organisation":"fresh2.html#orgDashboard","🚨 Report Scam":"fresh2.html#reportPage","🛡️ Privacy & Safety":"fresh2.html#privacy","✅ Verification":"fresh3.html#verification","🧑🏾 Learner":"index.html#learner","👩🏾‍🏫 Lecturer":"index.html#lecturer","🤝 Alumni Mentor":"index.html#mentor","🏫 Campus Feed":"index.html#campus","🔎 Discover":"index.html#discover","📊 Dashboard":"index.html#dashboard"};state.externalFile=routes[id]||actionButton.dataset.file;state.externalTitle=id;setView("external");return;}
- if(action==="join-university"){state.joinUniversity=id;render();return;}
+if(action==="go-external"){state.menuOpen=false;if(id.includes("Messages")){setView("messages");return;}if(id.includes("Events")){setView("events");return;}if(id.includes("Institution")){setView("institution");return;}const routes={"🎓 Institution":"fresh2.html#institution","💬 Messages":"fresh2.html#messages","📅 Events":"fresh2.html#events","🏛️ Department":"fresh3.html#department","👥 Society":"fresh3.html#society","📚 Course CSC 301":"fresh3.html#course","🎓 Mastercard Foundation":"fresh3.html#foundation","💼 Employer · Andela":"fresh3.html#employer","🇬🇲 Government":"fresh3.html#government","🏢 Organisation":"fresh2.html#orgDashboard","🚨 Report Scam":"fresh2.html#reportPage","🛡️ Privacy & Safety":"fresh2.html#privacy","✅ Verification":"fresh3.html#verification","🧑🏾 Learner":"index.html#learner","👩🏾‍🏫 Lecturer":"index.html#lecturer","🤝 Alumni Mentor":"index.html#mentor","🏫 Campus Feed":"index.html#campus","🔎 Discover":"index.html#discover","📊 Dashboard":"index.html#dashboard"};state.externalFile=routes[id]||actionButton.dataset.file;state.externalTitle=id;setView("external");return;} if(action==="join-university"){state.joinUniversity=id;render();return;}
  if(action==="join-role"){state.joinRole=id;render();return;}
  if(action==="join-continue"){setView("verification");return;}
  if(action==="verify-upload"){notice("Upload comes with accounts. Skip for now.");return;}
