@@ -813,8 +813,7 @@ function discover(){
     ['⚽','Campus Football','Sports · 1,980 members']
   ];
   return `${header()}
-  <div class="groups">
-    <h2>Groups</h2>
+<div class="groups" style="max-width:760px;margin:auto">    <h2>Groups</h2>
     <input class="group-search" placeholder="Search groups..." oninput="filterGroups(this.value)">
     <div id="groupList">
       ${groups.map(g=>`
