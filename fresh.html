@@ -953,8 +953,7 @@ function institution(){
  <div class="post-actions"><span>♥ 89</span><span>💬 12</span><span>↗ 6</span></div></article>`;
  else content=`<div class="empty-card"><h3>${instTab}</h3><p>This section is coming next.</p></div>`;
  return `${header()}
- <div class="inst-cover"><div class="inst-cover-btns">
- <button class="round-btn" onclick="setView('home')">←</button>
+<div style="max-width:760px;margin:auto"><div class="inst-cover"><div class="inst-cover-btns"> <button class="round-btn" onclick="setView('home')">←</button>
  <div class="right"><button class="round-btn">↗</button><button class="round-btn">•••</button></div>
  </div></div>
  <div class="inst-head"><span class="inst-logo">🎓</span><div><h1>University of The Gambia <span class="verified-dot">✔</span></h1><small>🎓 <b>UTG</b> · Brikama, The Gambia</small></div></div>
@@ -963,8 +962,7 @@ function institution(){
  <button class="join-btn" onclick="instJoined=!instJoined;render()">${instJoined?"✓ Joined":"＋ Join"}</button>
  <button class="follow-btn" onclick="instFollowing=!instFollowing;render()">${instFollowing?"✓ Following":"＋ Follow"}</button></div>
  <div class="inst-tabs">${tabs.map(t=>`<button class="${instTab===t?"active":""}" onclick="instTab='${t}';render()">${t}</button>`).join("")}</div>
- <div class="inst-body">${content}</div>
- ${bottomNav("discover")}`;
+<div class="inst-body">${content}</div></div> ${bottomNav("discover")}`;
 }
  const pages={welcome,locationSetup,verification,auth,home,discover,notifications,tracker,profile,messages,events,institution,external}; try{const saved=JSON.parse(localStorage.getItem("kijaraPage")||"null");if(saved&&pages[saved.view]){state.view=saved.view;state.externalFile=saved.externalFile||state.externalFile;state.externalTitle=saved.externalTitle||state.externalTitle;}}catch(e){}
  history.replaceState({view:state.view,externalFile:state.externalFile,externalTitle:state.externalTitle},"");
