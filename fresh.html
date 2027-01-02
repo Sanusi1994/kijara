@@ -911,7 +911,7 @@ function events(){
   {id:"west-africa-conference",month:"AUG",day:"08",title:"West Africa Research Conference",location:"Dakar, Senegal 🇸🇳",organisation:"UCAD",attendance:"342 going",category:"Conferences",banner:"conf",emoji:"🏛️📚",buttons:["Interested","Going"]}];
  const list=eventData.filter(e=>eventFilter==="All"||e.category===eventFilter);
  return `${header()}
- <div style="max-width:650px;margin:auto;padding:92px 17px 110px">
+ <div style="max-width:650px;margin:auto;padding:14px 17px 110px">
   <div class="events-head"><h1>Events</h1><button class="calendar-add">＋</button></div>
   <div class="event-filters">${filters.map(f=>`<button class="${eventFilter===f?"active":""}" onclick="setEventFilter('${f}')">${f}</button>`).join("")}</div>
   ${list.length?list.map(e=>`
