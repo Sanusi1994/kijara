@@ -885,8 +885,7 @@ function messages(){
  const filters=["All","Students","Lecturers","Alumni","Groups"];
  const list=conversations.filter(c=>msgFilter==="All"||c.type===msgFilter);
  return `${header()}
- <div style="max-width:650px;margin:auto;padding:92px 17px 110px">
-  <div class="msg-head"><h1>Messages</h1><button class="compose-btn">✎</button></div>
+<div style="max-width:650px;margin:auto;padding:14px 17px 110px">  <div class="msg-head"><h1>Messages</h1><button class="compose-btn">✎</button></div>
   <label class="msg-search">🔍<input type="search" placeholder="Search messages, people, groups..." oninput="filterMessages(this.value)"></label>
   <div class="msg-filters">${filters.map(f=>`<button class="${msgFilter===f?"active":""}" onclick="setMsgFilter('${f}')">${f}</button>`).join("")}</div>
   ${list.map(c=>`
