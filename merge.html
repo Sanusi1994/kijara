@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join Kijara files</title>
+<style>
+body{font-family:sans-serif;padding:24px;max-width:520px;margin:auto}
+label{display:block;margin:18px 0 6px;font-weight:bold}
+button{margin-top:24px;padding:14px 22px;font-size:16px;border:0;border-radius:10px;background:#1b7a43;color:#fff;width:100%}
+#status{margin-top:16px;color:#444}
+</style>
+</head>
+<body>
+<h1>Join into fresh.html</h1>
+
+<label>1. fresh.html</label>
+<input type="file" id="main" accept=".html,.txt">
+
+<label>2. fresh2.html</label>
+<input type="file" id="f2" accept=".html,.txt">
+
+<label>3. fresh3.html</label>
+<input type="file" id="f3" accept=".html,.txt">
+
+<label>4. index.html</label>
+<input type="file" id="idx" accept=".html,.txt">
+
+<button onclick="joinFiles()">Join and download</button>
+<p id="status"></p>
+
+<script>
+function toBase64(buffer){
+  const bytes = new Uint8Array(buffer);
+  let binary = "";
+  const chunk = 32768;
+  for(let i = 0; i < bytes.length; i += chunk){
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+
+async function joinFiles(){
+  const status = document.getElementById("status");
+  const mainFile = document.getElementById("main").files[0];
+  const files = {
+    "fresh2.html": document.getElementById("f2").files[0],
+    "fresh3.html": document.getElementById("f3").files[0],
+    "index.html": document.getElementById("idx").files[0]
+  };
+
+  if(!mainFile || !files["fresh2.html"] || !files["fresh3.html"] || !files["index.html"]){
+    status.textContent = "Select all 4 files first.";
+    return;
+  }
+
+  status.textContent = "Joining...";
+
+  let main = await mainFile.text();
+
+  const embedded = {};
+  for(const name in files){
+    embedded[name] = toBase64(await files[name].arrayBuffer());
+  }
+
+  const helper =
+    "const EMBEDDED=" + JSON.stringify(embedded) + ";\n" +
+    "const _blobUrls={};\n" +
+    "function embeddedSrc(route){" +
+    "const parts=route.split('#');const file=parts[0];const hash=parts[1];" +
+    "if(!EMBEDDED[file])return route;" +
+    "if(!_blobUrls[file]){" +
+    "const bin=atob(EMBEDDED[file]);" +
+    "const bytes=new Uint8Array(bin.length);" +
+    "for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);" +
+    "_blobUrls[file]=URL.createObjectURL(new Blob([bytes],{type:'text/html'}));}" +
+    "return _blobUrls[file]+(hash?'#'+hash:'');}\n";
+
+  if(!main.includes("function external(){")){
+    status.textContent = "Error: function external() not found in fresh.html";
+    return;
+  }
+  if(!main.includes('src="${state.externalFile}"')){
+    status.textContent = "Error: iframe src not found in fresh.html";
+    return;
+  }
+
+  main = main.replace("function external(){", helper + "function external(){");
+  main = main.replace(
+    'src="${state.externalFile}"',
+    'src="${embeddedSrc(state.externalFile)}"'
+  );
+
+  const blob = new Blob([main], {type: "text/html"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "fresh-joined.html";
+  a.click();
+  URL.revokeObjectURL(a.href);
+
+  status.textContent = "Done. Downloaded fresh-joined.html (" +
+    Math.round(blob.size / 1024) + " KB). Rename it to fresh.html.";
+}
+</script>
+</body>
+</html>
