@@ -223,6 +223,15 @@ button{font-family:inherit;cursor:pointer}
 .profile-actions{display:flex;gap:10px}
 .profile-actions button{flex:1;padding:10px;border-radius:10px;border:0;font-weight:700}
 .profile-section{padding:16px}
+.groups{padding:16px 16px 90px;background:#FAF9F3}
+.groups h2{color:#10233F;margin-bottom:12px}
+.group-search{width:100%;padding:12px;border:1px solid #E3E0D2;border-radius:12px;margin-bottom:12px;background:#fff}
+.group-card{display:flex;gap:12px;background:#fff;border:1px solid #ECE9DB;border-radius:16px;padding:14px;margin-bottom:12px;align-items:center}
+.group-avatar{width:52px;height:52px;border-radius:14px;background:#E7F3EC;color:#0B7A43;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.group-card h3{margin:0 0 3px;font-size:16px;color:#10233F}
+.group-card p{margin:0;color:#6B7280;font-size:13px}
+.join-btn{margin-left:auto;border:0;border-radius:999px;padding:8px 16px;background:#0B7A43;color:#fff;font-weight:700;cursor:pointer}
+.join-btn.joined{background:#ECE9DB;color:#10233F}
 </style>
 </head>
 <body>
@@ -707,8 +716,39 @@ function external(){
  function placeholder(title,tab){
  return `${header()}<section class="home"><h1>${title}</h1><p class="location-intro">Coming next.</p></section>${bottomNav(tab)}`;
 }
-function discover(){return placeholder("Groups","discover");}
-function profile(){
+function discover(){
+  const groups=[
+    ['🌍','Geography Students Association','UTG · 1,240 members'],
+    ['💻','UTG Tech Society','UTG · 860 members'],
+    ['🎓','Mastercard Foundation Scholars','Scholarships · 430 members'],
+    ['📚','CSC 301 Study Group','Course · 215 members'],
+    ['⚽','Campus Football','Sports · 1,980 members']
+  ];
+  return `${header()}
+  <div class="groups">
+    <h2>Groups</h2>
+    <input class="group-search" placeholder="Search groups..." oninput="filterGroups(this.value)">
+    <div id="groupList">
+      ${groups.map(g=>`
+        <div class="group-card" data-name="${g[1].toLowerCase()}">
+          <div class="group-avatar">${g[0]}</div>
+          <div><h3>${g[1]}</h3><p>${g[2]}</p></div>
+          <button class="join-btn" onclick="toggleJoin(this)">Join</button>
+        </div>`).join('')}
+    </div>
+  </div>
+  ${bottomNav("discover")}`;
+}
+function toggleJoin(btn){
+  const joined=btn.classList.toggle('joined');
+  btn.textContent=joined?'Joined':'Join';
+}
+function filterGroups(q){
+  q=q.toLowerCase();
+  document.querySelectorAll('.group-card').forEach(c=>{
+    c.style.display=c.dataset.name.includes(q)?'flex':'none';
+  });
+}function profile(){
   return `${header()}
   <div class="profile">
     <div class="profile-cover"></div>
