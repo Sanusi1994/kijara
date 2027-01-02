@@ -1,0 +1,31 @@
+import base64, json
+
+main = open("fresh.html", encoding="utf-8").read()
+
+embedded = {}
+for name in ["fresh2.html", "fresh3.html", "index.html"]:
+    embedded[name] = base64.b64encode(open(name, "rb").read()).decode()
+
+helper = (
+    "const EMBEDDED=" + json.dumps(embedded) + ";\n"
+    "const _blobUrls={};\n"
+    "function embeddedSrc(route){"
+    "const [file,hash]=route.split('#');"
+    "if(!EMBEDDED[file])return route;"
+    "if(!_blobUrls[file]){"
+    "const bin=atob(EMBEDDED[file]);"
+    "const bytes=new Uint8Array(bin.length);"
+    "for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);"
+    "_blobUrls[file]=URL.createObjectURL(new Blob([bytes],{type:'text/html'}));}"
+    "return _blobUrls[file]+(hash?'#'+hash:'');}\n"
+)
+
+main = main.replace("function external(){", helper + "function external(){", 1)
+main = main.replace(
+    'src="${state.externalFile}"',
+    'src="${embeddedSrc(state.externalFile)}"',
+    1,
+)
+
+open("fresh-joined.html", "w", encoding="utf-8").write(main)
+print("Done:", len(main.encode()), "bytes")
