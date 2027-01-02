@@ -211,7 +211,19 @@ button{font-family:inherit;cursor:pointer}
 .menu-grid button{text-align:left;border:1px solid #EAEAE5;background:#FAF9F3;border-radius:13px;padding:13px;font-weight:700;color:#102B4A}
 .menu-grid small{display:block;color:#64707C;font-weight:500;margin-top:3px}
 .menu-close{float:right;width:38px;height:38px;border:0;border-radius:50%;background:#EFF1EC;font-size:17px}
-.external-frame{display:block;width:100%;height:calc(100dvh - 72px);border:0;background:#FAF9F3}</style>
+.external-frame{display:block;width:100%;height:calc(100dvh - 72px);border:0;background:#FAF9F3}
+.profile{padding-bottom:90px}
+.profile-cover{height:110px;background:#0f766e}
+.profile-head{padding:0 16px;margin-top:-36px}
+.profile-avatar{width:76px;height:76px;border-radius:50%;background:#ccfbf1;border:4px solid #fff;display:flex;align-items:center;justify-content:center;font-size:32px}
+.profile-head h2{margin:8px 0 2px}
+.profile-stats{display:flex;gap:22px;margin:14px 0}
+.profile-stats b{display:block;font-size:16px}
+.profile-stats span{color:#6b7280;font-size:12px}
+.profile-actions{display:flex;gap:10px}
+.profile-actions button{flex:1;padding:10px;border-radius:10px;border:0;font-weight:700}
+.profile-section{padding:16px}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -696,8 +708,40 @@ function external(){
  return `${header()}<section class="home"><h1>${title}</h1><p class="location-intro">Coming next.</p></section>${bottomNav(tab)}`;
 }
 function discover(){return placeholder("Groups","discover");}
-function profile(){return placeholder("Profile","profile");}
-
+function profile(){
+  return `${header()}
+  <div class="profile">
+    <div class="profile-cover"></div>
+    <div class="profile-head">
+      <div class="profile-avatar">👤</div>
+      <h2>Sanusi Camara</h2>
+      <p>Assistant Lecturer, Geography · University of The Gambia</p>
+      <p>📍 Sukuta, The Gambia</p>
+      <div class="profile-stats">
+        <div><b>128</b><span>Posts</span></div>
+        <div><b>4,210</b><span>Followers</span></div>
+        <div><b>312</b><span>Following</span></div>
+      </div>
+      <div class="profile-actions">
+        <button style="background:#0f766e;color:#fff">Edit Profile</button>
+        <button style="background:#e5e7eb">Share</button>
+      </div>
+    </div>
+    <div class="profile-section">
+      <h3>About</h3>
+      <p style="margin-top:6px;color:#6b7280">
+        Geography lecturer and writer. Mastercard Foundation Scholar, University of Cambridge.
+        PhD commencing at the University of Sydney in 2027. Author of Call Me Abou.
+      </p>
+    </div>
+    <div class="profile-section" style="padding-top:0">
+      <h3>My Groups</h3>
+      <p style="margin-top:10px">🌍 Geography Students Association</p>
+      <p style="margin-top:8px">🎓 Mastercard Foundation Scholars</p>
+    </div>
+  </div>
+  ${bottomNav("profile")}`;
+}
 const pages={welcome,locationSetup,verification,auth,home,discover,notifications,tracker,profile,external};
  try{const saved=JSON.parse(localStorage.getItem("kijaraPage")||"null");if(saved&&pages[saved.view]){state.view=saved.view;state.externalFile=saved.externalFile||state.externalFile;state.externalTitle=saved.externalTitle||state.externalTitle;}}catch(e){}
  history.replaceState({view:state.view,externalFile:state.externalFile,externalTitle:state.externalTitle},"");
